@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.336"
+    "value": "2.1.337"
   },
   "models": {
     "fail": 0,
@@ -14,10 +14,10 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 3, 2026"
+    "value": "December 4, 2026"
   },
   "app": {
-    "fail": 2,
+    "fail": 3,
     "value": "December 1, 2026"
   },
   "summary": {
