@@ -7,7 +7,8 @@ release_watch.py ― Claude の「新しい版」と「モデルの更新」を�
     1. Claude Code 本体の版       … npm の @anthropic-ai/claude-code の latest ＋ CHANGELOG.md の箇条書き
     2. モデルの顔ぶれ             … モデル一覧ページの表「Claude API ID」の行。増えた＝新モデル、消えた＝一覧から外れた
     3. API（Claude Platform）の更新 … リリースノートの一番新しい日付の節（新モデル発表・値下げ・廃止予定もここに出る）
-    4. Claude アプリ（デスクトップ・Web・スマホ）の更新 … ヘルプセンターのリリースノートの一番新しい日付
+    4. Claude アプリ（デスクトップ・Web・スマホ）の更新 … claude.com/changelog の一番新しい日付
+       （2026-12-06 ヘルプセンターのリリースノートから移った。アプリのタグが付いた項目だけを見る）
     5. 使用上限のリセットの配布（2026-11-11 追加・ユーザー「トークンのリセットが新たに配布されたら LINE で」）
        … 追跡サイト claude-resets.com の JSON。公式の告知は X だけで機械で読めないため、告知を集めている
          非公式サイトを読む（カードには原文の X の URL を必ず添える）。全員の枠をその場で戻すリセットと、
@@ -22,7 +23,7 @@ release_watch.py ― Claude の「新しい版」と「モデルの更新」を�
 
 【初回】控えが無い見張り先は「今の値を控えるだけ」で知らせない（一度に4通の「新版」が飛ばないように）。
 【取得失敗】その見張り先は前回の値のまま（失敗を「変化」と数えない）。連続 FETCH_FAIL_NOTIFY_AT 回で1回だけ知らせ、
-           戻ったときも1回知らせる。
+           戻ったときも1回知らせる。知らせた後も読めない間は毎回ジョブを失敗（赤）にする（2026-12-06〜。緑のまま黙って止まらないように）。
 【環境変数】
   LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID … 通知先（無ければ本文を出すだけ）
   DRY_RUN=1                                … 送信せず本文を標準出力（手元で試すときは必ずこれ）
@@ -48,6 +49,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html import unescape as html_unescape
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -64,8 +66,10 @@ MODELS_URL = "https://platform.claude.com/docs/en/models/overview.md"
 MODELS_PAGE = "https://platform.claude.com/docs/en/models/overview"
 API_NOTES_URL = "https://platform.claude.com/docs/en/release-notes/overview.md"
 API_NOTES_PAGE = "https://platform.claude.com/docs/en/release-notes/overview"
-APP_NOTES_URL = "https://platform.claude.com/docs/en/release-notes/claude-apps.md"   # ヘルプセンターへ転送される
-APP_NOTES_PAGE = "https://support.claude.com/en/articles/12138966-release-notes"
+# 2026-12-04ごろ、旧URL（platform の claude-apps.md・ヘルプセンターの記事）はどちらも全製品まとめの変更履歴へ転送されるようになった
+APP_NOTES_URL = "https://claude.com/changelog"
+APP_NOTES_PAGE = "https://claude.com/changelog"
+APP_PRODUCT_TAG = "product=claude"   # 変更履歴の項目のうち、Claude アプリ（デスクトップ・Web・スマホ）のタグ
 # 使用上限のリセットの配布（2026-11-11 追加）。公式は X（@ClaudeDevs 等）でしか告知せず、X は機械で読めないため、
 # 告知を集めて JSON で公開している追跡サイト claude-resets.com を読む（非公式。原文の X の URL を必ず添える）
 RESETS_URL = "https://claude-resets.com/data/resets.json"
@@ -184,16 +188,38 @@ def read_api_notes() -> dict | None:
     return {"value": sections[0][0], "sections": sections} if sections else None
 
 
+_MONTHS = {m[:3]: m for m in ("January", "February", "March", "April", "May", "June", "July",
+                                "August", "September", "October", "November", "December")}
+
+
+def _full_date(s: str) -> str | None:
+    """「Dec 4, 2026」→「December 4, 2026」（旧ページの控えと同じ書き方にそろえ、控えとの突き合わせを崩さない）"""
+    m = re.fullmatch(r"\s*([A-Z][a-z]+)\.? (\d{1,2}), (\d{4})\s*", s or "")
+    if not m or m.group(1)[:3] not in _MONTHS:
+        return None
+    return f"{_MONTHS[m.group(1)[:3]]} {int(m.group(2))}, {m.group(3)}"
+
+
 def read_app_notes() -> dict | None:
-    """Claude アプリのリリースノート（HTML）：<h3>日付</h3> の節ごとに、太字の小見出しを箇条書きとして取る"""
+    """Claude の変更履歴（claude.com/changelog・HTML）：<article> 1つ＝1項目（日付・見出し・要約・タグ）。
+    節は日付ごと（新しい順）。全製品の項目で節を作る（控えの日付が必ず見つかるように）が、
+    箇条書きに入れるのはアプリのタグ（APP_PRODUCT_TAG）が付いた項目だけ（API の話は API の更新情報の側で出す）"""
     html = fetch(APP_NOTES_URL)
     if not html:
         return None
-    sections = []
-    pat = r"<h3[^>]*>\s*([A-Z][a-z]+ \d{1,2}, \d{4})\s*</h3>(.*?)(?=<h[23][ >]|\Z)"
-    for m in re.finditer(pat, html, re.S):
-        bullets = [short(b) for b in re.findall(r"<p><b>(.*?)</b></p>", m.group(2), re.S)]
-        sections.append((m.group(1), [b for b in bullets if b]))
+    sections: list[tuple[str, list[str]]] = []
+    for art in re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S):
+        d = re.search(r'class="[^"]*postDate[^"]*"[^>]*>([^<]+)<', art)
+        t = re.search(r"<h2[^>]*>\s*<a [^>]*>(.*?)</a>", art, re.S)
+        date = _full_date(d.group(1)) if d else None
+        if not date or not t:
+            continue                           # 形が違う項目は飛ばす（全部飛んだら下で None＝読めない）
+        if not sections or sections[-1][0] != date:
+            sections.append((date, []))
+        if f'href="/changelog?{APP_PRODUCT_TAG}"' in art:
+            s = re.search(r'class="[^"]*summary[^"]*"[^>]*>(.*?)</div>', art, re.S)
+            text = short(t.group(1), 10**6) + (". " + short(s.group(1), 10**6) if s else "")
+            sections[-1][1].append(html_unescape(text))
     return {"value": sections[0][0], "sections": sections} if sections else None
 
 
@@ -233,7 +259,11 @@ MODEL_EVENT_PATTERNS = {
     # 使えなくなる：「deprecation of the Claude Sonnet 4.5 model」「retired the Claude Opus 4.1 model」
     #               「Access to Claude Fable 5 ... suspended」
     "stop": re.compile(rf"(?:deprecat\w*|retire\w*|discontinu\w*)(?: of)? the {_FAMILY} [\d.]+[^.]{{0,40}}? model"
-                       rf"|access to {_FAMILY}[^.]{{0,60}}?\bsuspended|suspend\w* access to {_FAMILY}", re.I),
+                       rf"|access to {_FAMILY}[^.]{{0,60}}?\bsuspended|suspend\w* access to {_FAMILY}"
+                       # 2026-12 の変更履歴の見出しの書き方：「Claude Sonnet 4.5 is now retired」
+                       #   「Claude Sonnet 4.6 leaves the model selector December 8」
+                       rf"|{_FAMILY} [\d.]+ (?:is (?:now )?(?:retired|deprecated|suspended|unavailable)"
+                       rf"|leaves the model (?:selector|picker))", re.I),
     # また使える：「We’ve restored access to Claude Fable 5」「Access to Claude Fable 5 ... restored」
     "back": re.compile(rf"restor\w* access to {_FAMILY}|access to {_FAMILY}[^.]{{0,60}}?\brestored", re.I),
 }
@@ -701,11 +731,12 @@ def main() -> int:
 
     if lines or notes:
         only_reset = bool(blocks) and all(b[0].startswith("■ 使用上限のリセット") for b in blocks)
-        level_mark = ("🎁" if only_reset else "🆕") if lines else "⚠"
+        recovered_only = not lines and all("また読めるように" in n for n in notes)   # 戻った知らせだけの回
+        level_mark = ("🎁" if only_reset else "🆕") if lines else ("✅" if recovered_only else "⚠")
         title = "Claude 使用上限のリセット" if only_reset else "Claude 新版"
         text = "\n".join([f"{level_mark}【{title}】{now:%m/%d %H:%M}",
                           ("使用上限のリセットが配られました" if only_reset else "新しい版・モデルの更新が出ました")
-                          if lines else "見張り先が読めません",
+                          if lines else ("見張り先がまた読めるようになりました" if recovered_only else "見張り先が読めません"),
                           "", *lines, *(([""] + notes) if notes else [])])
         if not send_line(text):
             if os.environ.get("DRY_RUN") == "1" or not _clean_secret(os.environ.get("LINE_CHANNEL_ACCESS_TOKEN")):
@@ -717,7 +748,16 @@ def main() -> int:
     if state != prev:
         save_state(state)
         log("控えを更新しました")
-    return 2 if any_fail and not current else 0   # 全部取れなかった回だけ失敗にする（緑にしない）
+    if any_fail and not current:
+        return 2                               # 全部取れなかった回は失敗にする（緑にしない）
+    # 1つでも FETCH_FAIL_NOTIFY_AT 回以上続けて読めない見張り先があれば、読めるようになるまで毎回失敗にする。
+    # LINE の知らせは1回きりなので、緑のままだと見張りが黙って止まっていることに誰も気づけない（2026-12-06 アプリの更新情報で実発生）。
+    # 赤になればヘルス監視（GH Claude新版の見張り）が「直近の実行が失敗」として毎日拾う
+    stuck = [SOURCE_JA[k] for k in READERS if int(state.get(k, {}).get("fail", 0)) >= FETCH_FAIL_NOTIFY_AT]
+    if stuck:
+        print(f"::error::読めない状態が続いています：{'・'.join(stuck)}（ページの形が変わった可能性）", flush=True)
+        return 4
+    return 0
 
 
 if __name__ == "__main__":
