@@ -17,8 +17,8 @@
     "value": "December 4, 2026"
   },
   "app": {
-    "fail": 6,
-    "value": "December 1, 2026"
+    "fail": 0,
+    "value": "December 4, 2026"
   },
   "summary": {
     "date": "2026-12-01",
