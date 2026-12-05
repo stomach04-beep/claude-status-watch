@@ -8,7 +8,8 @@ release_watch.py ― Claude の「新しい版」と「モデルの更新」を�
     2. モデルの顔ぶれ             … モデル一覧ページの表「Claude API ID」の行。増えた＝新モデル、消えた＝一覧から外れた
     3. API（Claude Platform）の更新 … リリースノートの一番新しい日付の節（新モデル発表・値下げ・廃止予定もここに出る）
     4. Claude アプリ（デスクトップ・Web・スマホ）の更新 … claude.com/changelog の一番新しい日付
-       （2026-12-06 ヘルプセンターのリリースノートから移った。アプリのタグが付いた項目だけを見る）
+       （2026-12-06 ヘルプセンターのリリースノートから移った。全製品まとめのページなので、
+        控えは項目の名前の一覧にし、新しく載った項目のうち利用停止・再開の文型のものだけ知らせる）
     5. 使用上限のリセットの配布（2026-11-11 追加・ユーザー「トークンのリセットが新たに配布されたら LINE で」）
        … 追跡サイト claude-resets.com の JSON。公式の告知は X だけで機械で読めないため、告知を集めている
          非公式サイトを読む（カードには原文の X の URL を必ず添える）。全員の枠をその場で戻すリセットと、
@@ -69,7 +70,6 @@ API_NOTES_PAGE = "https://platform.claude.com/docs/en/release-notes/overview"
 # 2026-12-04ごろ、旧URL（platform の claude-apps.md・ヘルプセンターの記事）はどちらも全製品まとめの変更履歴へ転送されるようになった
 APP_NOTES_URL = "https://claude.com/changelog"
 APP_NOTES_PAGE = "https://claude.com/changelog"
-APP_PRODUCT_TAG = "product=claude"   # 変更履歴の項目のうち、Claude アプリ（デスクトップ・Web・スマホ）のタグ
 # 使用上限のリセットの配布（2026-11-11 追加）。公式は X（@ClaudeDevs 等）でしか告知せず、X は機械で読めないため、
 # 告知を集めて JSON で公開している追跡サイト claude-resets.com を読む（非公式。原文の X の URL を必ず添える）
 RESETS_URL = "https://claude-resets.com/data/resets.json"
@@ -201,26 +201,34 @@ def _full_date(s: str) -> str | None:
 
 
 def read_app_notes() -> dict | None:
-    """Claude の変更履歴（claude.com/changelog・HTML）：<article> 1つ＝1項目（日付・見出し・要約・タグ）。
-    節は日付ごと（新しい順）。全製品の項目で節を作る（控えの日付が必ず見つかるように）が、
-    箇条書きに入れるのはアプリのタグ（APP_PRODUCT_TAG）が付いた項目だけ（API の話は API の更新情報の側で出す）"""
+    """Claude の変更履歴（claude.com/changelog・HTML）：<article> 1つ＝1項目（日付・見出し・要約）。
+    value は項目の名前（URL の slug）の一覧（並べ替え済み）。前回の控えに無い slug＝新しく載った項目。
+    （日付を鍵にすると、同じ日付に後から足された項目を拾えないため。1日に何件も載るページ）
+    タグでは絞らない：画面のタグは先頭3個だけで残りは「+N」の裏に隠れ、アプリの項目を黙って落とすため。
+    どの項目を知らせるかは diff_source 側の「利用停止・再開」の文型だけで決める"""
     html = fetch(APP_NOTES_URL)
     if not html:
         return None
-    sections: list[tuple[str, list[str]]] = []
+    items: dict[str, dict] = {}
     for art in re.findall(r"<article\b[^>]*>(.*?)</article>", html, re.S):
         d = re.search(r'class="[^"]*postDate[^"]*"[^>]*>([^<]+)<', art)
-        t = re.search(r"<h2[^>]*>\s*<a [^>]*>(.*?)</a>", art, re.S)
+        t = re.search(r'<h2[^>]*>\s*<a href="/changelog/([^"?#]+)"[^>]*>(.*?)</a>', art, re.S)
         date = _full_date(d.group(1)) if d else None
         if not date or not t:
             continue                           # 形が違う項目は飛ばす（全部飛んだら下で None＝読めない）
-        if not sections or sections[-1][0] != date:
-            sections.append((date, []))
-        if f'href="/changelog?{APP_PRODUCT_TAG}"' in art:
-            s = re.search(r'class="[^"]*summary[^"]*"[^>]*>(.*?)</div>', art, re.S)
-            text = short(t.group(1), 10**6) + (". " + short(s.group(1), 10**6) if s else "")
-            sections[-1][1].append(html_unescape(text))
-    return {"value": sections[0][0], "sections": sections} if sections else None
+        s = re.search(r'class="[^"]*summary[^"]*"[^>]*>(.*?)</div>', art, re.S)
+        text = short(t.group(2), 10**6) + (". " + short(s.group(1), 10**6) if s else "")
+        items[t.group(1)] = {"date": date, "text": html_unescape(text)}
+    return {"value": sorted(items), "items": items} if items else None
+
+
+def new_app_items(prev_val, cur: dict) -> list[dict]:
+    """前回の控えに無い項目を、ページの並び（新しい順）で返す。
+    控えが旧い形（日付の文字列＝2026-12-06 以前）のときは、今の一覧を控えるだけ（過去分を一斉に新着にしない）"""
+    if not isinstance(prev_val, list):
+        return []
+    seen = set(prev_val)
+    return [it for slug, it in cur["items"].items() if slug not in seen]
 
 
 def read_resets() -> dict | None:
@@ -370,14 +378,11 @@ def diff_source(key: str, prev_val, cur: dict) -> list[str]:
         out.append(f"※ {API_NOTES_PAGE}")
     elif key == "app":
         # アプリ側は「利用停止・再開」だけ（新モデルの発表は API 側と同じ日に出るので重ねない。新機能の話は黙る）
-        hits = [(d, [b for b in bs if model_event(b) in ("stop", "back")])
-                for d, bs in newer_sections(cur["sections"], prev_val, limit=NOTES_LOOKBACK)]
-        hits = [(d, bs) for d, bs in hits if bs]
+        hits = [it for it in new_app_items(prev_val, cur) if model_event(it["text"]) in ("stop", "back")]
         if not hits:
             return []
-        out.append("■ Claude アプリでのモデルの利用停止・再開")
-        for d, bs in hits:
-            out += [f"・{EVENT_MARK[model_event(b)]} {d}：{b}" for b in bs[:MAX_BULLETS]]
+        out.append("■ モデルの利用停止・再開（Claude の変更履歴）")
+        out += [f"・{EVENT_MARK[model_event(it['text'])]} {it['date']}：{it['text']}" for it in hits[:MAX_BULLETS]]
         out.append(f"※ {APP_NOTES_PAGE}")
     elif key == "resets":
         fresh = new_resets(prev_val, cur)
@@ -399,13 +404,13 @@ def source_material(key: str, prev_val, cur: dict) -> str:
     if key == "resets":                        # 告知の英語の説明だけを渡す（種類・対象・期限はカードの行で出す）
         return "\n".join(f"- {short(e.get('note', ''), 400)}"
                          for e in new_resets(prev_val, cur)[:MAX_BULLETS] if e.get("note"))
+    if key == "app":                           # カードと同じく利用停止・再開の項目だけ
+        return "\n".join(f"[{it['date']}]\n- {short(it['text'], 400)}" for it in new_app_items(prev_val, cur)
+                         if model_event(it["text"]) in ("stop", "back"))
     if key == "cli":
         secs = newer_sections(cur["sections"], prev_val)
-    elif key == "api":
+    else:                                      # api：カードと同じくモデルの話だけ
         secs = [(d, [b for b in bs if is_model_news(b)])
-                for d, bs in newer_sections(cur["sections"], prev_val, limit=NOTES_LOOKBACK)]
-    else:                                      # app：カードと同じく利用停止・再開の行だけ
-        secs = [(d, [b for b in bs if model_event(b) in ("stop", "back")])
                 for d, bs in newer_sections(cur["sections"], prev_val, limit=NOTES_LOOKBACK)]
     parts = []
     for head, bullets in secs:
@@ -686,13 +691,15 @@ def main() -> int:
             notes.append(f"・{SOURCE_JA[key]}がまた読めるようになりました")
         ent["fail"] = 0
         current[key] = cur
-        log(f"{SOURCE_JA[key]}：{len(cur['value'])}件" if key == "resets" else f"{SOURCE_JA[key]}：{cur['value']}")
+        log(f"{SOURCE_JA[key]}：{len(cur['value'])}件" if key in ("resets", "app") else f"{SOURCE_JA[key]}：{cur['value']}")
 
     if os.environ.get("FORCE_TEST") == "1":
         def _show(k: str, c: dict) -> str:
             if k == "resets":                  # 告知 ID の羅列は読めないので件数と最新の日付だけ
                 last = max((str(e.get("date", "")) for e in c["items"].values()), default="")
                 return f"{len(c['value'])}件（最新 {_jst(last, '%Y/%m/%d')}）"
+            if k == "app":                     # 項目の slug の羅列は読めないので件数と最新の日付だけ
+                return f"{len(c['value'])}件（最新 {next(iter(c['items'].values()))['date']}）"
             return ", ".join(c["value"]) if isinstance(c["value"], list) else str(c["value"])
         body = [f"・{SOURCE_JA[k]}：{_show(k, c)}" for k, c in current.items()]
         ok = send_line("\n".join([f"【Claude 新版の見張り】配線テスト {now:%m/%d %H:%M}", "いま控えている版", *body]))
