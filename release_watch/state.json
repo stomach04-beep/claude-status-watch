@@ -18,7 +18,28 @@
   },
   "app": {
     "fail": 0,
-    "value": "December 4, 2026"
+    "value": [
+      "background-mcp-tasks-come-to-claude-code-on-the-web",
+      "cards-come-to-iphone-and-android",
+      "claude-auto-connect-is-generally-available",
+      "claude-comes-to-apple-watch",
+      "claude-design-has-moved-into-claude",
+      "claude-managed-agents-on-amazon-bedrock",
+      "claude-projects-beta-team-enterprise",
+      "claude-science-moving-into-claude",
+      "claude-security-plugin-triages-findings",
+      "claude-sonnet-4-5-retired",
+      "claude-sonnet-4-6-leaves-the-model-selector",
+      "control-claude-mobile-access",
+      "inference-hooks-check-uploaded-files",
+      "install-claude-artifacts-as-apps",
+      "manage-claude-platform-with-terraform",
+      "mcp-elicitation",
+      "mcp-servers-now-deliver-skills",
+      "monthly-recap-comes-to-phones",
+      "plugins-page-reaches-team-enterprise",
+      "sensitivity-label-blocking-generally-available"
+    ]
   },
   "summary": {
     "date": "2026-12-01",
