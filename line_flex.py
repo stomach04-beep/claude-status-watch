@@ -458,12 +458,39 @@ def lint(flex: dict) -> list[str]:
 
 
 # ───── 送る ─────
-def push(token: str, user: str, text: str, flex: dict | None = None, timeout: float = 15) -> tuple[bool, str]:
-    """文章（＋Flex）を1回の push で送る。Flex が形式で断られた（400）ときだけ文章だけで送り直す"""
-    text_msg = {"type": "text", "text": text[:4800]}
-    tries = [[flex], [text_msg]] if flex else [[text_msg]]     # カードだけ。断られたら文章だけで送り直す
+def safe_card(build, *args, **kwargs) -> dict | None:
+    """第2版のカードを作る。作る途中の例外・LINE に断られる形・大きすぎるときは None（送り手は第1版の形に戻す）。
+    2026-12-07 残りの送り手を第2版にするときの決まり：カードの失敗で知らせを落とさない"""
+    try:
+        flex = build(*args, **kwargs)
+    except Exception:  # noqa: BLE001
+        return None
+    if not flex or lint(flex) or not fits(flex):
+        return None
+    return flex
+
+
+def tries_v2(text: str, flex: dict | None, route: str = "INVEST", level: str | None = None,
+             with_text: bool = False, limit: int = 4800) -> list[list[dict]]:
+    """送る候補を順に並べる：①第2版のカード（with_text なら全文の文章も同じ1回で添える）②第1版の messages(text)。
+    カードで見せきれない明細がある送り手は with_text=True（同じ push の中なので送信数は増えない）"""
+    out: list[list[dict]] = []
+    if flex:
+        out.append([flex, {"type": "text", "text": str(text)[:limit]}] if with_text else [flex])
+    out.append(messages(text, route, level, limit))
+    # ③全文の文章だけ（第1版の messages はカードだけを返すため、無いと最後の送り直しが altText の1行になる）
+    if out[-1] != [{"type": "text", "text": str(text)[:limit]}]:
+        out.append([{"type": "text", "text": str(text)[:limit]}])
+    return out
+
+
+def push_tries(token: str, user: str, tries: list[list[dict]], timeout: float = 15) -> tuple[bool, str]:
+    """候補を順に push する。カードが形式で断られた（HTTP 400）ときだけ次の候補へ。最後は文章だけでもう1回"""
+    tries = list(tries) + [[{"type": "text", "text": _first_text(tries)[:4800]}]]
     why = ""
     for msgs in tries:
+        if not msgs:
+            continue
         body = json.dumps({"to": user, "messages": msgs}).encode("utf-8")
         req = urllib.request.Request(LINE_PUSH_URL, data=body, method="POST",
                                      headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
@@ -472,11 +499,30 @@ def push(token: str, user: str, text: str, flex: dict | None = None, timeout: fl
                 return (200 <= r.status < 300), f"HTTP {r.status}" + ("（カード）" if msgs[0].get("type") == "flex" else "（文章）")
         except urllib.error.HTTPError as e:
             why = f"HTTP {e.code} {e.read().decode('utf-8', 'replace')[:200]}"
-            if e.code != 400 or msgs[0].get("type") != "flex":
+            if e.code != 400 or not any(m.get("type") == "flex" for m in msgs):
                 return False, why
         except Exception as e:  # noqa: BLE001
             return False, f"{type(e).__name__}: {e}"
     return False, why
+
+
+def _first_text(tries: list[list[dict]]) -> str:
+    """候補の中の文章（無ければカードの altText）＝最後の送り直し用"""
+    for msgs in tries:
+        for m in msgs:
+            if m.get("type") == "text":
+                return m["text"]
+    for msgs in tries:
+        for m in msgs:
+            if m.get("altText"):
+                return m["altText"]
+    return "通知"
+
+
+def push(token: str, user: str, text: str, flex: dict | None = None, timeout: float = 15) -> tuple[bool, str]:
+    """文章（＋Flex）を1回の push で送る。Flex が形式で断られた（400）ときだけ文章だけで送り直す"""
+    text_msg = {"type": "text", "text": text[:4800]}
+    return push_tries(token, user, [[flex], [text_msg]] if flex else [[text_msg]], timeout)
 
 
 def save_preview(flex: dict, path: Path) -> None:
