@@ -367,7 +367,8 @@ def row(left: str, right: str = "", right_color: str | None = None, left_color: 
         dot: str | None = None, right_pill: bool = False, sub: str = "", ratio: tuple[int, int] = (6, 4)) -> dict:
     """左右2列の1行（左＝名前、右＝数字・時刻・状態）。dot＝頭の色の丸、right_pill＝右を黄色の印にする、
     sub＝左の下に添える控えめの1行"""
-    left_box: list[dict] = [_text(left, "xs", left_color or TEXT, flex=1)]
+    # 左の字は縦の箱の中なので flex を付けない（付けると添え書きと高さを分け合い、上の行が欠けることがある）
+    left_box: list[dict] = [_text(left, "xs", left_color or TEXT)]
     if sub:
         left_box.append(_text(sub, "xxs", GRAY))
     lcol = {"type": "box", "layout": "vertical", "flex": ratio[0], "contents": left_box}
