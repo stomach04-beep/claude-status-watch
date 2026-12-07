@@ -221,7 +221,7 @@ def incident_change(old: dict | None, inc: dict) -> str | None:
 
 
 def build_messages(prev: dict, cur: dict, now: datetime,
-                   ai_ja: dict | None = None) -> tuple[list[tuple[str, str]], dict]:
+                   ai_ja: dict | None = None, cards: dict | None = None) -> tuple[list[tuple[str, str]], dict]:
     """前回(prev)と今回(cur)を比べ、送るべき LINE 本文（本文, カードの札）のリストと新しい state を返す。
     札は line_flex の level（act=要対応・look=見ておく・info=報告だけ）。本文の語で色が変わらないよう明示する。
 
@@ -230,6 +230,9 @@ def build_messages(prev: dict, cur: dict, now: datetime,
        "degraded": [...], "fetch_fail": int, "checked_at": ISO}
     """
     msgs: list[tuple[str, str]] = []
+    # cards を渡されたら、本文と同じ事実から第2版のカードを作って cards[本文] に入れる（2026-12-07）。
+    # 作れない・見本に無い種類（一部機能の不調など）は入れない＝送るときは第1版のカードになる
+    cards = cards if cards is not None else {}
     prev_incs: dict = prev.get("incidents", {}) or {}
     cur_incs: dict = cur["incidents"]
 
@@ -259,7 +262,11 @@ def build_messages(prev: dict, cur: dict, now: datetime,
             lines += [f"公式の説明: {ai['update']}（自動翻訳）"]
         lines += [f"開始: {fmt_jst(parse_iso(inc['started']))} 日本時間",
                   f"※ 詳細 {incident_url(iid)}"]
-        msgs.append(("\n".join(lines), "act"))
+        text = "\n".join(lines)
+        msgs.append((text, "act"))
+        card = _card(_card_incident, kind, inc, title, ai.get("update"), iid)
+        if card:
+            cards[text] = card
 
     # ── incident は無いが部品だけ黄色（degraded）になった場合 ──
     prev_deg = set(prev.get("degraded", []) or [])
@@ -276,11 +283,14 @@ def build_messages(prev: dict, cur: dict, now: datetime,
         # 復旧時刻はページ側の resolved_at のほうが正確だが、
         # summary.json には解決済み incident が残らないので「今回の観測時刻」で代用する
         names = "／".join(recovered_name_ja(v) for v in prev_incs.values()) or "部品の不調"
-        msgs.append((
-            "✅ Claude 復旧\n"
-            f"内容: {names}\n"
-            f"発生: {fmt_jst(since)} → 復旧確認: {fmt_jst(now)}（日本時間）\n"
-            f"所要: 約{fmt_duration(now - since if since else None)}\n※ 詳細 {STATUS_PAGE_URL}", "info"))
+        text = ("✅ Claude 復旧\n"
+                f"内容: {names}\n"
+                f"発生: {fmt_jst(since)} → 復旧確認: {fmt_jst(now)}（日本時間）\n"
+                f"所要: 約{fmt_duration(now - since if since else None)}\n※ 詳細 {STATUS_PAGE_URL}")
+        msgs.append((text, "info"))
+        card = _card(_card_recovered, names, since, now)
+        if card:
+            cards[text] = card
 
     # ── 新しい state ──
     if cur["is_down"]:
@@ -449,6 +459,59 @@ def log_rows(prev: dict, new_state: dict, now: datetime) -> list[list[str]]:
 # ─────────────────────────────────────────────
 # 5) LINE 送信（戻り値を必ず見る＝虚偽ログ防止）
 # ─────────────────────────────────────────────
+def _lf():
+    """共通部品 line_flex（claud-code の line-accounts/line_flex.py の写し）を読む。読めなければ None"""
+    import os as _os
+    import sys as _sys
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    for _ in range(3):
+        if _os.path.isfile(_os.path.join(d, "line_flex.py")):
+            if d not in _sys.path:
+                _sys.path.insert(0, d)
+            break
+        d = _os.path.dirname(d)
+    try:
+        import line_flex
+        return line_flex
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _card(build, *args):
+    """第2版のカードを作る（作れない・形が悪いときは None＝第1版で送る）"""
+    F = _lf()
+    return F.safe_card(build, F, *args) if F and hasattr(F, "safe_card") else None
+
+
+def _card_incident(F, kind, inc, title, update, iid):
+    """障害の発生・悪化のカード（2026-12-07 第2版：結論＝どこに障害か・影響度と状況と開始を横に並べる）"""
+    comps = comps_ja(inc["components"])
+    word = "障害" if kind == "発生" else "障害が悪化"
+    status = status_ja.status_ja(inc["status"])
+    body = [F.lead(f"{comps} に{word}"),
+            F.kpis([("影響度", IMPACT_JA.get(inc["impact"], inc["impact"]), F.TEXT),
+                    ("状況", status, F.MINUS),
+                    ("開始", fmt_jst(parse_iso(inc["started"])), F.TEXT)])]
+    if title:
+        body.append(F.plain(f"内容：{title}"))
+    else:
+        body.append(F.plain("公式の件名が見慣れない型のため訳せませんでした（公式ページで確認）", F.SUB))
+    if update:
+        body.append(F.plain(f"公式の説明：{update}（自動翻訳）", F.SUB))
+    body.append(F.note(f"詳細 {incident_url(iid)}"))
+    head = "Claude 障害" if kind == "発生" else "Claude 障害が悪化"
+    return F.card(head, "SYSTEM", "act", fmt_jst(parse_iso(inc["started"])), f"{comps} に{word}・{status}", body)
+
+
+def _card_recovered(F, names, since, now):
+    """障害の復旧のカード（2026-12-07 第2版：結論＝何が復旧したか・発生と復旧確認とかかった時間）"""
+    dur = fmt_duration(now - since if since else None)
+    body = [F.lead("", [(f"{names}が", None), ("復旧", F.PLUS)]),
+            F.kpis([("発生", fmt_jst(since), F.TEXT), ("復旧確認", fmt_jst(now), F.TEXT), ("かかった時間", f"約{dur}", F.TEXT)]),
+            F.note(f"詳細 {STATUS_PAGE_URL}")]
+    return F.card("Claude 復旧", "SYSTEM", "info", fmt_jst(now), f"{names}が復旧", body)
+
+
 def _line_messages(text, route, level=None):
     """LINE の messages：文章＋共通のカード（色の帯・横線）。line_flex.py は claud-code の line-accounts/line_flex.py の写し
     （2026-10-19）。部品が読めない・カードが大きすぎるときは文章だけ（通知そのものは落とさない）"""
@@ -468,7 +531,7 @@ def _line_messages(text, route, level=None):
         return [{"type": "text", "text": str(text)[:4800]}]
 
 
-def send_line(text: str, level: str | None = None) -> bool:
+def send_line(text: str, level: str | None = None, flex: dict | None = None) -> bool:
     """LINE Messaging API に push。成功なら True。DRY_RUN や未設定なら本文を出して False。
     level はカードの札（None なら本文の語から自動判定）"""
     token = _clean_secret(os.environ.get("LINE_CHANNEL_ACCESS_TOKEN"))
@@ -477,6 +540,12 @@ def send_line(text: str, level: str | None = None) -> bool:
         why = "DRY_RUN" if os.environ.get("DRY_RUN") == "1" else "LINE secrets 未設定"
         log(f"（{why}のため送信せず）本文↓\n{text}")
         return False
+    F = _lf()
+    if flex and F and hasattr(F, "push_tries"):
+        # 第2版のカード → 断られたら（400）第1版 → 文章だけ（2026-12-07）
+        ok, why = F.push_tries(token, user_id, F.tries_v2(text[:4800], flex, "SYSTEM", level), timeout=20)
+        log(f"LINE送信: {why}" if ok else f"LINE送信失敗: {why}")
+        return ok
     payload = json.dumps({"to": user_id, "messages": _line_messages(text[:4800], "SYSTEM", level)}).encode("utf-8")
     req = urllib.request.Request(
         LINE_API_URL, data=payload, method="POST",
@@ -532,14 +601,15 @@ def main() -> int:
         ok = all([send_line(m, lv) for m, lv in msgs])
         return 0 if ok or os.environ.get("DRY_RUN") == "1" else 1
     ai_ja = ai_translate(prev, cur, counter, now)
-    msgs, new_state = build_messages(prev, cur, now, ai_ja)
+    cards: dict = {}
+    msgs, new_state = build_messages(prev, cur, now, ai_ja, cards)
     new_state["ai_ja"] = counter
     if prev.get("fetch_fail", 0) >= FETCH_FAIL_NOTIFY_AT:
         msgs.insert(0, (f"ℹ️ Claude の公式の状況ページに再び届くようになりました（{fmt_jst(now)} 日本時間）", "info"))
 
     sent_all = True
     for m, level in msgs:
-        if not send_line(m, level):
+        if not send_line(m, level, cards.get(m)):
             sent_all = False
     if not msgs:
         log("変化なし（通知なし）")

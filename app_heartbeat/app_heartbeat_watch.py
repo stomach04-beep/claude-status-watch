@@ -114,6 +114,24 @@ def _post_json(url: str, headers: dict, body: dict, timeout: int) -> tuple[int, 
         return e.code, e.read().decode("utf-8", "replace")
 
 
+def _lf():
+    """共通部品 line_flex（claud-code の line-accounts/line_flex.py の写し）を読む。読めなければ None"""
+    import os as _os
+    import sys as _sys
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    for _ in range(3):
+        if _os.path.isfile(_os.path.join(d, "line_flex.py")):
+            if d not in _sys.path:
+                _sys.path.insert(0, d)
+            break
+        d = _os.path.dirname(d)
+    try:
+        import line_flex
+        return line_flex
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _line_messages(text, route):
     """LINE の messages：文章＋共通のカード（色の帯・横線）。line_flex.py は claud-code の line-accounts/line_flex.py の写し
     （2026-10-19）。部品が読めない・カードが大きすぎるときは文章だけ（通知そのものは落とさない）"""
@@ -134,10 +152,11 @@ def _line_messages(text, route):
 
 
 def send_line(env: dict, text: str, dry_run: bool = False,
-              test_mode: bool = False) -> bool:
+              test_mode: bool = False, flex: dict | None = None) -> bool:
     # テスト送信は本物と見分けが付くようにする（紛らわしい通知は事故のもと）
     if test_mode:
         text = TEST_BANNER + text
+        flex = None                     # テスト送信は見分けが付くよう文章の頭に印を付ける＝第1版で送る
     if dry_run:
         print("\n----- LINE送信内容（dry-run） -----")
         print(text)
@@ -148,6 +167,12 @@ def send_line(env: dict, text: str, dry_run: bool = False,
     if not token or not user_id:
         _log("LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID が無いため送信スキップ")
         return False
+    F = _lf()
+    if flex and F and hasattr(F, "push_tries"):
+        # 第2版のカード → 断られたら（400）第1版 → 文章だけ（2026-12-07）。公開ログなので応答本文は出さない
+        ok, why = F.push_tries(token, user_id, F.tries_v2(text[:4800], flex, "SYSTEM"), timeout=LINE_TIMEOUT_SEC)
+        _log("LINE送信: 成功" if ok else "LINE送信失敗: " + " ".join(why.split()[:2]))
+        return ok
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     body = {"to": user_id, "messages": _line_messages(text[:4800], "SYSTEM")}
     try:
@@ -242,6 +267,25 @@ def msg_stale(last: datetime, hours: float) -> str:
     )
 
 
+def card_stale(last: datetime, hours: float) -> dict | None:
+    """停止疑いの第2版カード（2026-12-07）。msg_stale と同じ事実から組む。作れなければ None＝第1版で送る"""
+    F = _lf()
+    if not F or not hasattr(F, "safe_card"):
+        return None
+
+    def build():
+        body = [F.lead(f"買い時アラートが {hours:.1f}時間 同期していません"),
+                F.alert("この間、押し目が来ても通知は出ていません"),
+                F.plain(f"最終同期 {_fmt_jst(last)}（正常なら毎時0分に1回）", F.SUB)]
+        body += F.heading("確認すること")
+        body += F.rows([F.row("1. アプリを開いて右上の更新ボタンを押す"),
+                        F.row("2. 設定タブの「電池最適化の除外」が除外済みか"),
+                        F.row("3. 直らなければ Notion のトークンの失効を疑う")])
+        return F.card("買い時アラート", "SYSTEM", "act", _fmt_jst(datetime.now(JST)),
+                      f"{hours:.1f}時間 同期していません", body)
+    return F.safe_card(build)
+
+
 def msg_recovered(last: datetime) -> str:
     return (
         "【買い時アラート復帰】\n\n"
@@ -318,7 +362,7 @@ def main() -> int:
                 elapsed = (datetime.now(JST) - _parse_jst(last_alert)).total_seconds() / 3600
                 due = elapsed >= REALERT_HOURS
             if due:
-                if send_line(env, msg_stale(hb, age_h), args.dry_run, test_mode):
+                if send_line(env, msg_stale(hb, age_h), args.dry_run, test_mode, card_stale(hb, age_h)):
                     sent += 1
                     st["stale_fired"] = True
                     st["last_alert_at"] = datetime.now(JST).isoformat(timespec="seconds")
