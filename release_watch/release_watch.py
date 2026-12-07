@@ -624,6 +624,42 @@ def save_state(state: dict) -> None:
 # ─────────────────────────────────────────────
 # 4) LINE 送信（戻り値を必ず見る＝虚偽ログ防止）
 # ─────────────────────────────────────────────
+def _lf():
+    """共通部品 line_flex（claud-code の line-accounts/line_flex.py の写し・リポジトリ直下）。読めなければ None"""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    try:
+        import line_flex
+        return line_flex
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _card(build, *args):
+    """第2版のカードを作る（作れない・形が悪いときは None＝第1版で送る）"""
+    F = _lf()
+    return F.safe_card(build, F, *args) if F and hasattr(F, "safe_card") else None
+
+
+def _card_release(F, blocks: list[list[str]], now: datetime) -> dict | None:
+    """新しい版・モデルの更新のカード（2026-12-07 第2版）。まとまりが4つ以上なら作らない（小見出しは3つまで）"""
+    if not blocks or len(blocks) > 3:
+        return None
+    body: list[dict] = []
+    items = 0
+    for b in blocks:
+        body += F.heading(b[0].lstrip("■ ").strip())
+        rows = [F.row(F.strip_emoji(l.lstrip("・ "))) for l in b[1:] if l.startswith("・")]
+        items += len(rows)
+        body += F.rows(rows)
+        body += [F.note(l.lstrip("※ ")) for l in b if l.startswith("※")]
+    heads = "・".join(b[0].lstrip("■ ").strip() for b in blocks)
+    conclusion = blocks[0][0].lstrip("■ ").strip() if len(blocks) == 1 else f"更新 {len(blocks)}種類"
+    return F.card("Claude 新版", "SYSTEM", "info", f"{now:%m/%d %H:%M}", conclusion,
+                  [F.lead(f"新しい版・モデルの更新 {items}件"), F.plain(heads, F.SUB)] + body)
+
+
 def _line_messages(text: str) -> list[dict]:
     """共通のカード（line_flex.py は claud-code の line-accounts/line_flex.py の写し・リポジトリ直下）。
     新版のお知らせは「報告だけ」の色にする（英語の本文に引きずられて要対応の色にならないよう level を渡す）"""
@@ -637,7 +673,7 @@ def _line_messages(text: str) -> list[dict]:
         return [{"type": "text", "text": text[:4800]}]
 
 
-def send_line(text: str) -> bool:
+def send_line(text: str, flex: dict | None = None) -> bool:
     """LINE に push。成功なら True。DRY_RUN・鍵なしなら本文を出して False"""
     token = _clean_secret(os.environ.get("LINE_CHANNEL_ACCESS_TOKEN"))
     user_id = _clean_secret(os.environ.get("LINE_USER_ID"))
@@ -645,6 +681,12 @@ def send_line(text: str) -> bool:
         why = "DRY_RUN" if os.environ.get("DRY_RUN") == "1" else "LINE secrets 未設定"
         log(f"（{why}のため送信せず）本文↓\n{text}")
         return False
+    F = _lf()
+    if flex and F and hasattr(F, "push_tries"):
+        # 第2版のカード → 断られたら（400）第1版 → 文章だけ（2026-12-07）
+        ok, why = F.push_tries(token, user_id, F.tries_v2(text[:4800], flex, "SYSTEM", "info"), timeout=20)
+        log(f"LINE送信: {why}" if ok else f"LINE送信失敗: {why}")
+        return ok
     payload = json.dumps({"to": user_id, "messages": _line_messages(text[:4800])}).encode("utf-8")
     req = urllib.request.Request(
         LINE_API_URL, data=payload, method="POST",
@@ -707,6 +749,7 @@ def main() -> int:
 
     preview = os.environ.get("PREVIEW") == "1"
     blocks: list[list[str]] = []               # ■ のまとまりごとの行
+    merged_blocks: list[list[str]] = []        # 要約を差し込んだ後のまとまり（第2版のカード用・2026-12-07）
     materials: list[str] = []                  # まとまりごとの要約用の原文
     for key, cur in current.items():
         ent = state[key]
@@ -729,7 +772,9 @@ def main() -> int:
     if blocks:
         summaries = summarize_ja(blocks, materials, state, now) or [None] * len(blocks)
         for block, summ in zip(blocks, summaries):
-            lines += merge_summary(block, summ)
+            merged = merge_summary(block, summ)
+            merged_blocks.append(merged)
+            lines += merged
 
     if preview:
         text = "\n".join([f"🆕【Claude 新版】要約の試運転 {now:%m/%d %H:%M}", "", *lines]) if lines else "（試運転：材料なし）"
@@ -745,7 +790,10 @@ def main() -> int:
                           ("使用上限のリセットが配られました" if only_reset else "新しい版・モデルの更新が出ました")
                           if lines else ("見張り先がまた読めるようになりました" if recovered_only else "見張り先が読めません"),
                           "", *lines, *(([""] + notes) if notes else [])])
-        if not send_line(text):
+        flex = None
+        if lines and not notes and not only_reset:
+            flex = _card(_card_release, merged_blocks, now)
+        if not send_line(text, flex):
             if os.environ.get("DRY_RUN") == "1" or not _clean_secret(os.environ.get("LINE_CHANNEL_ACCESS_TOKEN")):
                 return 0                       # 試運転・鍵なし：控えは進めない（本番で改めて知らせる）
             return 3                           # 送れなかった：控えを進めず次の回でもう一度送る
