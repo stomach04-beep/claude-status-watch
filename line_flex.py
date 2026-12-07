@@ -307,6 +307,155 @@ def messages(text: str, route: str = "INVEST", level: str | None = None, limit: 
     return [text_msg]
 
 
+# ───── 見た目 第2版（2026-12-07 利用者「ごちゃごちゃしすぎず、必要な情報は保ち、色で見やすく」→ Fable・アドバイザー相談） ─────
+# 送り手が部品を直接組む（文章から推測しない）。暗い背景・カードだけ・字を1段大きく・横線は第1版のまま。
+# 決まり：①最初に大きい字の結論1行（通知一覧には「題｜結論」）②本文の色は緑・赤・白・灰の4色＋締切の黄色の印だけ
+# ③絵文字は帯の札の丸1つだけ（題・小見出し・行頭に置かない）④小見出しは3つまで・全行同じ文は1行にまとめる
+# ⑤要対応の注意は灰色の注記にせず赤い本文にする ⑥札（level）は送り手が渡す
+# 使う人：health-watchdog-local（異常）・papertrade 実弾の15:40速報・stock-ladder-watch（到達）・sbi-ipo-reminder・morning-reminder
+AMBER, AMBER_INK = "#FBBF24", "#412402"     # 締切・今日の印（黄色の地に濃い茶の字）
+DOT_COLOR = {"red": "#EF4444", "orange": "#F59E0B", "yellow": "#FACC15", "gray": "#9CA3AF", "green": "#22C55E"}
+
+
+# 落とす文字の範囲：絵文字・国旗・記号（晴れ・警告・チェック・時計など）・異体字セレクタ。★(2605)☆(2606) は星の評価に使うので残す
+# （ファイルに絵文字そのものを書かず、文字コードで組む：編集の道具が \u の書き方を実際の文字に変えてしまうため）
+import re as _re
+_EMOJI = _re.compile("[" + "".join(f"{chr(a)}-{chr(b)}" for a, b in (
+    (0x1F000, 0x1FAFF), (0x2600, 0x2604), (0x2607, 0x26FF), (0x2700, 0x27BF), (0x23F0, 0x23FA), (0x1F1E6, 0x1F1FF)))
+    + chr(0xFE0F) + chr(0x200D) + chr(0x2B50) + "]")
+
+
+def strip_emoji(s: str) -> str:
+    """先頭・途中の絵文字と飾りの記号を落とす（決まり③）。★☆◎○△ などの字はそのまま残す"""
+    import re
+    s = _EMOJI.sub("", str(s))
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
+def _dot(color: str) -> dict:
+    """行の頭の小さい色の丸（絵文字の代わり。8px の箱）"""
+    return {"type": "box", "layout": "vertical", "width": "8px", "height": "8px", "flex": 0, "cornerRadius": "4px",
+            "backgroundColor": DOT_COLOR.get(color, color), "contents": []}
+
+
+def pill(label: str, bg: str = AMBER, ink: str = AMBER_INK) -> dict:
+    """黄色の印（「明日 締切」「今日」など）。字の幅だけ取る"""
+    t = _text(label, "xs", ink, bold=True)
+    t["wrap"] = False
+    return {"type": "box", "layout": "vertical", "flex": 0, "backgroundColor": bg, "cornerRadius": "4px",
+            "paddingStart": "6px", "paddingEnd": "6px", "contents": [t]}
+
+
+def kpis(items: list[tuple[str, str, str | None]]) -> dict:
+    """② 結論を数字で横に並べる（例 [("今日", "+10,000円", PLUS), ("累計", "+48,300円", PLUS)]）。ラベルは小さい灰色"""
+    cols = [{"type": "box", "layout": "vertical", "flex": 1, "contents": [
+        _text(lab, "xxs", GRAY), _text(val, "lg", col or TEXT, bold=True)]} for lab, val, col in items]
+    return {"type": "box", "layout": "horizontal", "spacing": "lg", "contents": cols}
+
+
+def lead(text: str, parts: list[tuple[str, str | None]] | None = None) -> dict:
+    """② 結論1行（大きい字）。parts を渡すと数字だけ色を変える（kpi_parts と同じ）"""
+    return kpi_parts(parts) if parts else kpi(text)
+
+
+def heading(title: str) -> list[dict]:
+    """小見出し（区切り線つき・絵文字は落とす）"""
+    return [{"type": "separator", "margin": "lg", "color": "#6B7280"}, _text(strip_emoji(title), "sm", TEXT, bold=True, margin="md")]
+
+
+def row(left: str, right: str = "", right_color: str | None = None, left_color: str | None = None,
+        dot: str | None = None, right_pill: bool = False, sub: str = "", ratio: tuple[int, int] = (6, 4)) -> dict:
+    """左右2列の1行（左＝名前、右＝数字・時刻・状態）。dot＝頭の色の丸、right_pill＝右を黄色の印にする、
+    sub＝左の下に添える控えめの1行"""
+    left_box: list[dict] = [_text(left, "xs", left_color or TEXT, flex=1)]
+    if sub:
+        left_box.append(_text(sub, "xxs", GRAY))
+    lcol = {"type": "box", "layout": "vertical", "flex": ratio[0], "contents": left_box}
+    contents: list[dict] = []
+    if dot:
+        contents.append({"type": "box", "layout": "vertical", "flex": 0, "paddingTop": "7px", "contents": [_dot(dot)]})
+    contents.append(lcol)
+    if right_pill and right:
+        contents.append({"type": "box", "layout": "horizontal", "flex": ratio[1], "justifyContent": "flex-end",
+                         "contents": [pill(right)]})
+    elif right:
+        contents.append(_text(right, "xs", right_color or SUB, align="end", flex=ratio[1]))
+    return {"type": "box", "layout": "horizontal", "spacing": "sm", "contents": contents}
+
+
+def rows(items: list[dict]) -> list[dict]:
+    """row() の並びに横線を挟む（第1版の表と同じ線）"""
+    out: list[dict] = []
+    for i, r in enumerate(items):
+        if i:
+            out.append(rule())
+        out.append(r)
+    return out
+
+
+def alert(text: str) -> dict:
+    """⑤ 要対応の注意（赤い太字の本文。注記にしない）。先頭の ⚠ などは落とす"""
+    return _text(strip_emoji(text).lstrip("⚠ ").strip(), "sm", MINUS, bold=True, margin="md")
+
+
+def plain(text: str, color: str = TEXT, margin: str | None = "sm") -> dict:
+    """ふつうの本文の1行（白・折り返しあり）"""
+    return _text(strip_emoji(text), "xs", color, margin=margin)
+
+
+def deadline(label: str, text: str, sub: str = "") -> dict:
+    """締切の行：黄色の印＋太字の名前（例 deadline("明日 締切", "ABC社 ◎", "SBI・楽天")）"""
+    head = {"type": "box", "layout": "horizontal", "spacing": "md", "alignItems": "center",
+            "contents": [pill(label), _text(text, "md", TEXT, bold=True, flex=1)]}
+    if not sub:
+        return head
+    return {"type": "box", "layout": "vertical", "spacing": "xs", "contents": [head, _text(sub, "xs", SUB)]}
+
+
+def card(title: str, route: str, level: str, sub: str, conclusion: str, body: list[dict]) -> dict:
+    """第2版のカード1枚。通知一覧の1行は「題｜結論」（決まり①）。札は送り手が渡す（決まり⑥）"""
+    alt = f"{strip_emoji(title)}｜{strip_emoji(conclusion)}" if conclusion else strip_emoji(title)
+    return message(alt, bubble(header(strip_emoji(title), route, level, sub), body))
+
+
+def fits(flex: dict | None) -> bool:
+    """カードが大きすぎないか（第1版と同じ上限 MAX_CARD_BYTES）"""
+    return bool(flex) and len(json.dumps(flex, ensure_ascii=False).encode("utf-8")) <= MAX_CARD_BYTES
+
+
+_SIZES = {"xxs", "xs", "sm", "md", "lg", "xl", "xxl", "3xl", "4xl", "5xl"}
+
+
+def lint(flex: dict) -> list[str]:
+    """LINE に断られる形を機械で探す（送り手の試験が使う）。見つけた問題の文を返す（空なら問題なし）。
+    見るもの：altText の長さ・空の字・字の大きさの名前・色の書き方（#RRGGBB か #RRGGBBAA）・幅0%の箱・大きさの上限"""
+    import re
+    bad: list[str] = []
+    if flex.get("type") != "flex" or not (0 < len(flex.get("altText", "")) <= 400):
+        bad.append("altText が無いか400字を超える")
+    if not fits(flex):
+        bad.append("カードが大きすぎる")
+
+    def walk(n, path="$"):
+        if isinstance(n, dict):
+            if n.get("type") == "text":
+                if not str(n.get("text", "")):
+                    bad.append(f"{path}: 空の text")
+                if n.get("size") and n["size"] not in _SIZES and not re.fullmatch(r"\d+px", n["size"]):
+                    bad.append(f"{path}: 字の大きさ {n['size']}")
+            for k, v in n.items():
+                if k.endswith("olor") and isinstance(v, str) and not re.fullmatch(r"#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?", v):
+                    bad.append(f"{path}.{k}: 色の書き方 {v}")
+                if k == "width" and isinstance(v, str) and v.endswith("%") and float(v[:-1]) <= 0:
+                    bad.append(f"{path}: 幅0%")
+                walk(v, f"{path}.{k}")
+        elif isinstance(n, list):
+            for i, x in enumerate(n):
+                walk(x, f"{path}[{i}]")
+    walk(flex.get("contents"))
+    return bad
+
+
 # ───── 送る ─────
 def push(token: str, user: str, text: str, flex: dict | None = None, timeout: float = 15) -> tuple[bool, str]:
     """文章（＋Flex）を1回の push で送る。Flex が形式で断られた（400）ときだけ文章だけで送り直す"""
