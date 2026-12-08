@@ -14,13 +14,11 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 4, 2026"
+    "value": "December 8, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
-      "background-mcp-tasks-come-to-claude-code-on-the-web",
-      "cards-come-to-iphone-and-android",
       "claude-auto-connect-is-generally-available",
       "claude-comes-to-apple-watch",
       "claude-design-has-moved-into-claude",
@@ -30,13 +28,15 @@
       "claude-security-plugin-triages-findings",
       "claude-sonnet-4-5-retired",
       "claude-sonnet-4-6-leaves-the-model-selector",
+      "claude-tag-in-slack-is-generally-available",
       "claude-tag-read-only-github-access",
+      "claude-via-aws-ai-factories",
       "control-claude-mobile-access",
+      "cyber-safeguards-cryptanalysis",
       "inference-hooks-check-uploaded-files",
-      "install-claude-artifacts-as-apps",
+      "intuit-quickbooks-in-claude",
       "manage-claude-platform-with-terraform",
-      "mcp-elicitation",
-      "mcp-servers-now-deliver-skills",
+      "plugins-page-on-enterprise-plans",
       "plugins-page-reaches-team-enterprise",
       "sensitivity-label-blocking-generally-available"
     ]
