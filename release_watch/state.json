@@ -30,13 +30,13 @@
       "claude-security-plugin-triages-findings",
       "claude-sonnet-4-5-retired",
       "claude-sonnet-4-6-leaves-the-model-selector",
+      "claude-tag-read-only-github-access",
       "control-claude-mobile-access",
       "inference-hooks-check-uploaded-files",
       "install-claude-artifacts-as-apps",
       "manage-claude-platform-with-terraform",
       "mcp-elicitation",
       "mcp-servers-now-deliver-skills",
-      "monthly-recap-comes-to-phones",
       "plugins-page-reaches-team-enterprise",
       "sensitivity-label-blocking-generally-available"
     ]
