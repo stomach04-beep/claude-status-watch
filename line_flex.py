@@ -472,11 +472,13 @@ def safe_card(build, *args, **kwargs) -> dict | None:
 
 def tries_v2(text: str, flex: dict | None, route: str = "INVEST", level: str | None = None,
              with_text: bool = False, limit: int = 4800) -> list[list[dict]]:
-    """送る候補を順に並べる：①第2版のカード（with_text なら全文の文章も同じ1回で添える）②第1版の messages(text)。
-    カードで見せきれない明細がある送り手は with_text=True（同じ push の中なので送信数は増えない）"""
+    """送る候補を順に並べる：①第2版のカードだけ ②第1版の messages(text) ③全文の文章だけ。
+    2026-12-08 利用者「詳細版（文章）はいらない。見やすいカードだけでいい・ほかも同様に」→
+    with_text は受け取るが使わない（カードに文章を添えない）。文章は HTTP 400 でカードが断られたときの送り直しだけ"""
+    del with_text   # 送り手の呼び方は変えずに、ここ1か所で止める（単一の真実の源）
     out: list[list[dict]] = []
     if flex:
-        out.append([flex, {"type": "text", "text": str(text)[:limit]}] if with_text else [flex])
+        out.append([flex])   # カードだけ（全文の文章は添えない）
     out.append(messages(text, route, level, limit))
     # ③全文の文章だけ（第1版の messages はカードだけを返すため、無いと最後の送り直しが altText の1行になる）
     if out[-1] != [{"type": "text", "text": str(text)[:limit]}]:
