@@ -14,30 +14,30 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 8, 2026"
+    "value": "December 9, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
-      "claude-auto-connect-is-generally-available",
+      "async-tools-keep-claude-working",
+      "centralized-management-is-generally-available",
       "claude-comes-to-apple-watch",
       "claude-design-has-moved-into-claude",
       "claude-managed-agents-on-amazon-bedrock",
-      "claude-projects-beta-team-enterprise",
       "claude-science-moving-into-claude",
-      "claude-security-plugin-triages-findings",
-      "claude-sonnet-4-5-retired",
-      "claude-sonnet-4-6-leaves-the-model-selector",
       "claude-tag-in-slack-is-generally-available",
       "claude-tag-read-only-github-access",
       "claude-via-aws-ai-factories",
       "control-claude-mobile-access",
       "cyber-safeguards-cryptanalysis",
+      "explore-is-now-in-beta",
       "inference-hooks-check-uploaded-files",
       "intuit-quickbooks-in-claude",
+      "ip-allowlist-api-beta",
       "manage-claude-platform-with-terraform",
+      "microsoft-365-write-tools-turning-on",
       "plugins-page-on-enterprise-plans",
-      "plugins-page-reaches-team-enterprise",
+      "security-center-is-generally-available",
       "sensitivity-label-blocking-generally-available"
     ]
   },
