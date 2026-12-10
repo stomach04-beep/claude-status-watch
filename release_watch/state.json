@@ -21,7 +21,6 @@
     "value": [
       "async-tools-keep-claude-working",
       "centralized-management-is-generally-available",
-      "claude-comes-to-apple-watch",
       "claude-design-has-moved-into-claude",
       "claude-managed-agents-on-amazon-bedrock",
       "claude-science-moving-into-claude",
@@ -38,7 +37,8 @@
       "microsoft-365-write-tools-turning-on",
       "plugins-page-on-enterprise-plans",
       "security-center-is-generally-available",
-      "sensitivity-label-blocking-generally-available"
+      "sensitivity-label-blocking-generally-available",
+      "unified-claude-works-with-cmek"
     ]
   },
   "summary": {
