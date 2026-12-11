@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.337"
+    "value": "2.1.341"
   },
   "models": {
     "fail": 0,
@@ -14,31 +14,31 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 9, 2026"
+    "value": "December 10, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
+      "accept-artifact-invites-existing-account",
+      "admins-can-now-audit-connectors",
       "async-tools-keep-claude-working",
+      "auto-mode-for-custom-tools",
       "centralized-management-is-generally-available",
-      "claude-design-has-moved-into-claude",
-      "claude-managed-agents-on-amazon-bedrock",
-      "claude-science-moving-into-claude",
+      "claude-duet-out-of-research-preview",
       "claude-tag-in-slack-is-generally-available",
       "claude-tag-read-only-github-access",
-      "claude-via-aws-ai-factories",
-      "control-claude-mobile-access",
+      "compliance-api-sensitivity-labels-beta",
       "cyber-safeguards-cryptanalysis",
       "explore-is-now-in-beta",
-      "inference-hooks-check-uploaded-files",
       "intuit-quickbooks-in-claude",
       "ip-allowlist-api-beta",
-      "manage-claude-platform-with-terraform",
+      "lock-effort-level",
       "microsoft-365-write-tools-turning-on",
       "plugins-page-on-enterprise-plans",
       "security-center-is-generally-available",
-      "sensitivity-label-blocking-generally-available",
-      "unified-claude-works-with-cmek"
+      "unified-claude-works-with-cmek",
+      "usage-tags-desktop-third-party-clouds-beta",
+      "workload-authorization-grant-beta"
     ]
   },
   "summary": {
