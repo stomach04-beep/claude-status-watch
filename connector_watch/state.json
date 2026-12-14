@@ -1308,5 +1308,9 @@
  ],
  "pending": [],
  "last_digest": "2026-12-14",
- "baseline": "2026-12-14"
+ "baseline": "2026-12-14",
+ "translate": {
+  "date": "2026-12-14",
+  "calls": 1
+ }
 }
