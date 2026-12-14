@@ -78,8 +78,9 @@ TRANSLATE_PROMPT = (
 
 # ★を付ける語（名前＋説明に対して、単語の頭で当てる）。分類名はカードに出す日本語
 STAR_RULES = [
+    # research 単独は「Research accounts（取引先を調べる）」のような営業の文にも出るので当てない（2026-12-14 ZoomInfo で誤判定）
     ("医薬・研究", r"\b(pubmed|clinical|drug|pharma|fda|biomedical|medical|medicine|health|veterinar|animal|"
-                  r"regulatory|literature|papers?|research|scien|genom|patent|trial)"),
+                  r"regulatory|literature|research papers?|scientific|scholar|genom|patents?\b|trials?\b)"),
     ("投資・株", r"\b(stocks?|equit|financial market|market data|invest|trading|dividend|sec filings?|edgar|"
                  r"portfolio|brokerage|securities)"),
     ("日本", r"(\bjapan|japanese|日本|東京|\bjp\b)"),
@@ -107,6 +108,10 @@ def fetch(url: str) -> str | None:
         try:
             with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT_SEC) as r:
                 return r.read().decode("utf-8", errors="replace")
+        except urllib.error.HTTPError as e:
+            log(f"取得失敗（{i}回目）{url}: HTTP {e.code}")
+            if e.code == 404:                        # ページが無い＝取り直しても同じ
+                return None
         except (urllib.error.URLError, TimeoutError, ValueError, ConnectionError) as e:
             log(f"取得失敗（{i}回目）{url}: {e}")
         time.sleep(3 * i)
