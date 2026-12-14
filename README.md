@@ -74,3 +74,15 @@ python claude_status_watch.py
 - 手で試す：`set DRY_RUN=1` → `python release_watch\release_watch.py`（作業用コピーで試すと本物の LINE が飛ぶので DRY_RUN は必須）
 - Actions の Run workflow：`force_test=true` で「いま控えている版」を1通、`dry_run=true` で本文だけ
 - 限界：デスクトップアプリの版番号そのものは見ていない（配布元の番号とストア版の番号が別系統で、知らせると混乱するため。アプリの更新はリリースノートの日付で拾う）
+
+## コネクタ（MCP）の新着の見張り connector_watch（2026-12-14 追加）
+
+`connector_watch/connector_watch.py` ＋ `.github/workflows/connector_watch.yml`（毎日 07:10 JST）。
+
+- claude.com のサイトマップ（1本 約0.5MB）から `/marketplace/connectors/<名前>` の一覧を読み、控え（`connector_watch/state.json`）に無いものを新着として貯める。新着は個別ページから表示名と説明を取る
+- 前回のまとめから **7日** たったら、貯まった新着を1枚のカードで🔧システム見張りの LINE に送る（新着ゼロの週は黙る）。週1の cron は発火しない週があるので、毎日動かして日数をスクリプトで数える
+- 医薬・研究／投資・株／日本／事務に関係しそうな語を含むものは **★** を付けて先頭に並べる（語の表は `STAR_RULES`）。説明は公式ページの英語のまま
+- 初回は控えるだけ。読めない日・本数が前回の半分未満の日は控えを変えず、3日続いたら1回知らせてジョブを赤にし続け、戻ったらもう1回知らせる。送れなかった回は新着を消さない
+- 手で試す：`set DRY_RUN=1` → `python connector_watch\connector_watch.py`（控えは書き換わるので、試した後は消すか戻す）
+- Actions の Run workflow：`force_test=true` で総数と貯まっている新着を1通、`preview=5` で一覧の末尾5本を新着とみなしたカードを1通、`dry_run=true` で本文だけ
+- AI 不使用（別枠クレジットの消費なし）
