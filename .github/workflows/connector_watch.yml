@@ -5,7 +5,9 @@ name: "Claude Connector Watch (毎日読む・新しいコネクタを週1でLIN
 # 2026-12-14 新設（ユーザー「MCPの追加などをLINEで知らせてほしい」→ 週1のまとめ・関係しそうなものに★）。
 # 週1の cron は発火しない週があるため、毎日動かして「7日たったか」をスクリプトの中で判定する。
 #
-# 【安全境界】読むのは claude.com の公開ページだけ。書くのは connector_watch/state.json だけ。AI 不使用。
+# 【安全境界】読むのは claude.com の公開ページだけ。書くのは connector_watch/state.json だけ（＋使用ログ DB に1行）。
+# 2026-12-14 追加：説明の日本語訳だけ Haiku 5.5（Max 付属の API クレジット）を、まとめて送る回に1回呼ぶ。
+#             1日3回まで・api_budget の「停止」では呼ばない・訳せなければ英語を出さず説明を省く。
 # 依存パッケージなし（標準ライブラリのみ）。state は変化があった回だけコミットする。
 
 on:
@@ -63,6 +65,9 @@ jobs:
           FORCE_TEST: ${{ github.event.inputs.force_test == 'true' && '1' || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
           PREVIEW: ${{ github.event.inputs.preview || '0' }}
+          # 説明の日本語訳（無ければ説明を省いて送る）と API クレジットの予算判定・使用ログ
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: |
           if [ -z "$LINE_CHANNEL_ACCESS_TOKEN" ] || [ -z "$LINE_USER_ID" ]; then
             echo "::error::LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID が未設定です（通知が飛びません）"
