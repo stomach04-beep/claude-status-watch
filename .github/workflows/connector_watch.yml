@@ -1,0 +1,92 @@
+name: "Claude Connector Watch (毎日読む・新しいコネクタを週1でLINE通知)"
+
+# claude.com のサイトマップからコネクタ（MCP）の一覧を毎日読み、前回の控え（connector_watch/state.json）に無いものを貯め、
+# 前回のまとめから7日たったら1枚のカードで🔧システム見張りの LINE に知らせる（新着ゼロの週は黙る）。
+# 2026-12-14 新設（ユーザー「MCPの追加などをLINEで知らせてほしい」→ 週1のまとめ・関係しそうなものに★）。
+# 週1の cron は発火しない週があるため、毎日動かして「7日たったか」をスクリプトの中で判定する。
+#
+# 【安全境界】読むのは claude.com の公開ページだけ。書くのは connector_watch/state.json だけ。AI 不使用。
+# 依存パッケージなし（標準ライブラリのみ）。state は変化があった回だけコミットする。
+
+on:
+  schedule:
+    # 毎日 07:10 JST（GitHub の schedule は遅れるのが常態。時刻に意味は無い）
+    - cron: "10 22 * * *"
+  workflow_dispatch:
+    inputs:
+      force_test:
+        description: "配線テスト（いまの総数と貯まっている新着を1通LINEに送る。控えは変えない）: true/false"
+        required: false
+        default: "false"
+      dry_run:
+        description: "送信せず本文だけログに出す: true/false"
+        required: false
+        default: "false"
+      preview:
+        description: "試運転（一覧の末尾N本を新着とみなしてカードを1通。控えは変えない。0で無効）"
+        required: false
+        default: "0"
+
+# 二重起動しない
+concurrency:
+  group: claude-connector-watch
+  cancel-in-progress: false
+
+# state.json をコミットして戻すので contents: write が要る
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONIOENCODING: utf-8
+      TZ: Asia/Tokyo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          # 後で git push するのでトークンは残す（このリポジトリには機密ファイルが無く、pip install もしない）
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 新しいコネクタを確認 → 7日ごとにLINE
+        env:
+          # 宛先は🔧システム見張りアカウント（専用の Secret が空なら共通の Secret で送る）
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_TOKEN_SYSTEM || secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID_SYSTEM || secrets.LINE_USER_ID }}
+          FORCE_TEST: ${{ github.event.inputs.force_test == 'true' && '1' || '0' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+          PREVIEW: ${{ github.event.inputs.preview || '0' }}
+        run: |
+          if [ -z "$LINE_CHANNEL_ACCESS_TOKEN" ] || [ -z "$LINE_USER_ID" ]; then
+            echo "::error::LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID が未設定です（通知が飛びません）"
+            exit 1
+          fi
+          case "$PREVIEW" in ''|*[!0-9]*) echo "::error::preview は数字で指定してください"; exit 1;; esac
+          python -X utf8 connector_watch/connector_watch.py
+
+      # state.json が変わったときだけコミットして戻す（変化なしの回はコミットしない）
+      - name: 状態ファイルをコミット
+        if: always()
+        run: |
+          git add connector_watch/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "状態に変化なし（コミットしない）"
+            exit 0
+          fi
+          git config user.name "claude-connector-watch[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "connector state: $(date '+%Y-%m-%d %H:%M JST')"
+          # 同時に走った別 run（障害監視・新版の見張りの state コミット）と競合したら取り込み直してから push（3回まで）
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || true
+          done
+          echo "::error::connector_watch/state.json の push に失敗（次回、同じ新着をもう一度貯める恐れ）"
+          exit 1
