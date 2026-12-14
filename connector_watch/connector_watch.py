@@ -9,7 +9,8 @@ connector_watch.py ― Claude のコネクタ（MCP）一覧に新しく載っ�
   2. 前回の控え（state.json の slugs）に無いものを「新着」として、個別ページから表示名と説明を取り pending に貯める
   3. 最後に送ってから DIGEST_EVERY_DAYS 日たっていて、新着が1本以上あれば1枚のカードで送る（無ければ黙る）
      医薬・研究・投資・日本・事務に関係しそうな語を含むものは★を付けて先頭に並べる
-  AI は使わない（別枠クレジットの消費なし）。
+  説明の日本語訳だけ Haiku 5.5（Max 付属の API クレジット）を、まとめて送る回に1回だけ呼ぶ（2026-12-14 ユーザー承認）。
+  訳せないときは英語を出さず説明を省く（通知は日本語だけの決まり）。
 
 【初回】控えが無いときは今の一覧を控えるだけで知らせない（1,303本を「新着」として送らない）。
 【取得失敗】サイトマップが読めない・本数が前回の半分未満に減った（作りが変わった疑い）ときは控えを変えない。
@@ -60,6 +61,20 @@ DETAIL_CAP = 60             # 1回で個別ページを読む上限（大量に�
 DIGEST_EVERY_DAYS = 7       # まとめて送る間隔（日）
 CARD_MAX_ITEMS = 12         # カードに1行ずつ載せる本数（★を優先。残りは「ほか N本」）
 DESC_CHARS = 70             # 説明の長さ（LINE のカードが読みにくくならないよう切る）
+
+# 説明の日本語訳（2026-12-14 追加・ユーザー「説明も日本語にして」→ Max 付属の API クレジットで Haiku 5.5）
+#   まとめて送る回だけ、カードに載せる分をまとめて1回で訳す（週1回・1回 約$0.001）。
+#   鍵なし・失敗・1日の上限超え・予算「停止」のときは英語を出さず、説明を省いて名前だけで送る（通知は日本語だけの決まり）
+TRANSLATE_JOB = "コネクタ新着の訳"   # 使用ログの「ジョブ」（api_budget の選択肢に無いので「その他」＋備考に入る）
+TRANSLATE_DAILY_CAP = 3             # 1日に呼ぶ上限（暴走の歯止め。送信失敗の再試行や試運転を含めて数える）
+TRANSLATE_TIMEOUT_SEC = 75          # 1回の呼び出し全体の上限
+JA_CHARS = re.compile(r"[぀-ヿ一-鿿]")   # ひらがな・カタカナ・漢字
+TRANSLATE_PROMPT = (
+    "次は Claude（AI アシスタント）に追加できる「コネクタ」の名前と英語の説明です。"
+    "説明を、日本の利用者向けに自然な日本語1文（40字以内・です/ます調でなく体言止めか「〜できる」）に訳してください。"
+    "製品名・サービス名は英語のままでかまいません。説明が空なら名前から推測せず空文字にしてください。\n"
+    "返事は JSON だけ：{\"<id>\": \"<日本語の説明>\", ...}\n"
+)
 
 # ★を付ける語（名前＋説明に対して、単語の頭で当てる）。分類名はカードに出す日本語
 STAR_RULES = [
@@ -159,6 +174,84 @@ def save_state(state: dict) -> None:
 
 
 # ─────────────────────────────────────────────
+# 2.5) 説明の日本語訳（Haiku 5.5・まとめて1回）
+# ─────────────────────────────────────────────
+def translate_ja(items: list[dict], state: dict, now: datetime) -> dict:
+    """{slug: 日本語の説明} を返す。訳せなかったものは入らない（呼べないときは空の dict）"""
+    todo = [x for x in items if x.get("desc")]
+    if not todo:
+        return {}
+    api_key = _clean_secret(os.environ.get("ANTHROPIC_API_KEY"))
+    if not api_key:
+        log("訳: ANTHROPIC_API_KEY が無いので説明を省いて送ります")
+        return {}
+    # 暴走の歯止め：1日の呼び出し回数を控え（state.json）で数える
+    ent = state.setdefault("translate", {})
+    today = now.strftime("%Y-%m-%d")
+    if ent.get("date") != today:
+        ent["date"], ent["calls"] = today, 0
+    if int(ent.get("calls", 0)) >= TRANSLATE_DAILY_CAP:
+        log(f"訳: 今日はすでに{TRANSLATE_DAILY_CAP}回呼んだので説明を省いて送ります（上限）")
+        return {}
+    root = os.path.dirname(BASE_DIR)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    # API クレジットの予算判定（api_budget.py は claud-code の api-budget/api_budget.py の写し・リポジトリ直下）
+    budget = decision = None
+    try:
+        import api_budget
+        budget = api_budget
+        decision = api_budget.check_budget(TRANSLATE_JOB)
+        if decision.mode == "stop":
+            log(f"訳: 予算が「停止」なので説明を省いて送ります（{decision.reason}）")
+            return {}
+    except Exception as e:  # noqa: BLE001  予算判定の不具合で通知を落とさない
+        log(f"訳: 予算判定できず続行（{e}）")
+    try:
+        sys.path.insert(0, os.path.join(root, "release_watch"))
+        from release_watch import SUMMARY_MODEL, _ask_claude   # 呼び出し部品は新版の見張りと共用（考える機能オフ・時間切れつき）
+    except Exception as e:  # noqa: BLE001
+        log(f"訳: 呼び出し部品を読めず説明を省いて送ります（{e}）")
+        return {}
+
+    prompt = TRANSLATE_PROMPT + "\n".join(
+        json.dumps({"id": x["slug"], "name": x["name"], "desc": x["desc"]}, ensure_ascii=False) for x in todo)
+    ent["calls"] = int(ent.get("calls", 0)) + 1     # 失敗しても1回と数える（失敗の連打も歯止めの対象）
+    from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
+    ex = ThreadPoolExecutor(max_workers=1)
+    try:
+        res = ex.submit(_ask_claude, api_key, prompt).result(timeout=TRANSLATE_TIMEOUT_SEC)
+    except FutTimeout:
+        log("訳: 時間切れ（説明を省いて送ります）")
+        res = None
+    finally:
+        ex.shutdown(wait=False)
+    if not res:
+        return {}
+    usage = res.get("usage", {})
+    if budget is not None:
+        try:
+            budget.record_usage(TRANSLATE_JOB, SUMMARY_MODEL, 1, int(usage.get("input_tokens", 0)),
+                                int(usage.get("output_tokens", 0)), note=f"{len(todo)}本",
+                                mode=getattr(decision, "mode", None))
+        except Exception as e:  # noqa: BLE001  使用ログの失敗で通知を落とさない
+            log(f"訳: 使用ログに書けず（{e}）")
+    text = "".join(c.get("text", "") for c in res.get("content", []) if c.get("type") == "text")
+    m = re.search(r"\{.*\}", text, re.S)             # 前後に説明文や ``` が付いても JSON 部分だけ取る
+    try:
+        data = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        data = {}
+    out = {}
+    for x in todo:
+        ja = short(str(data.get(x["slug"]) or ""), DESC_CHARS)
+        if ja and JA_CHARS.search(ja):               # 日本語が入っていないもの（英語のまま返った等）は使わない
+            out[x["slug"]] = ja
+    log(f"訳: {len(out)}/{len(todo)} 本を日本語にした（入力 {usage.get('input_tokens')}・出力 {usage.get('output_tokens')} トークン）")
+    return out
+
+
+# ─────────────────────────────────────────────
 # 3) 通知の本文とカード
 # ─────────────────────────────────────────────
 def short(s: str, n: int = DESC_CHARS) -> str:
@@ -183,13 +276,24 @@ def digest_text(items: list[dict], since: str, total: int) -> str:
     for x in its[:CARD_MAX_ITEMS]:
         mark = f"★{star_of(x)}｜" if star_of(x) else ""
         lines.append(f"・{mark}{x['name']}")
-        if x.get("desc"):
-            lines.append(f"　{short(x['desc'])}")
+        if x.get("desc_ja"):                         # 英語の説明は出さない（訳せたものだけ）
+            lines.append(f"　{x['desc_ja']}")
     if len(its) > CARD_MAX_ITEMS:
         lines.append(f"ほか {len(its) - CARD_MAX_ITEMS}本")
     lines.append(f"※ 一覧と追加: {LIST_PAGE}")
-    lines.append("※ 説明は公式ページの英語のまま")
+    lines.append(f"※ {desc_note(its[:CARD_MAX_ITEMS])}")
     return "\n".join(lines)
+
+
+def desc_note(shown: list[dict]) -> str:
+    """説明の出どころの注記（全部訳せた／一部だけ／訳せなかった）"""
+    has = sum(1 for x in shown if x.get("desc"))
+    ja = sum(1 for x in shown if x.get("desc_ja"))
+    if not has or ja == has:
+        return "説明は公式ページの英語を自動翻訳"
+    if ja == 0:
+        return "説明は訳せなかったので省略（一覧のページで）"
+    return f"説明は自動翻訳（{has - ja}本は訳せず省略）"
 
 
 def _lf():
@@ -209,13 +313,13 @@ def _card_digest(F, items: list[dict], since: str, total: int, now: datetime) ->
     its = ordered(items)
     stars = [x for x in its if star_of(x)]
     rows = [F.row(x["name"], f"★{star_of(x)}" if star_of(x) else "", right_pill=bool(star_of(x)),
-                  sub=short(x.get("desc", ""))) for x in its[:CARD_MAX_ITEMS]]
+                  sub=x.get("desc_ja", "")) for x in its[:CARD_MAX_ITEMS]]
     body = [F.lead(f"新着 {len(its)}本"),
             F.plain(f"{since}〜 ・ 全{total}本 ・ ★関係しそうなもの {len(stars)}本", F.SUB)]
     body += F.heading("新しく載ったコネクタ") + F.rows(rows)
     if len(its) > CARD_MAX_ITEMS:
         body.append(F.note(f"ほか {len(its) - CARD_MAX_ITEMS}本は一覧のページで"))
-    body.append(F.note(f"一覧と追加: {LIST_PAGE}（説明は公式ページの英語のまま）"))
+    body.append(F.note(f"一覧と追加: {LIST_PAGE}（{desc_note(its[:CARD_MAX_ITEMS])}）"))
     conclusion = f"新着 {len(its)}本" + (f"（★{len(stars)}）" if stars else "")
     return F.card("Claude コネクタ", "SYSTEM", "info", f"{now:%m/%d}", conclusion, body)
 
@@ -251,8 +355,13 @@ def send_line(text: str, flex: dict | None = None) -> bool:
     return False
 
 
-def send_digest(items: list[dict], since: str, total: int, now: datetime) -> bool:
-    """新着のまとめを1通送る（カードが作れなければ文章で）"""
+def send_digest(items: list[dict], since: str, total: int, now: datetime, state: dict) -> bool:
+    """新着のまとめを1通送る（カードに載せる分の説明を日本語にしてから。カードが作れなければ文章で）"""
+    items = [dict(x) for x in items]                  # 訳は控えに残さない（写しに付ける）
+    ja = translate_ja(ordered(items)[:CARD_MAX_ITEMS], state, now)
+    for x in items:
+        if x["slug"] in ja:
+            x["desc_ja"] = ja[x["slug"]]
     text = digest_text(items, since, total)
     F = _lf()
     flex = F.safe_card(_card_digest, F, items, since, total, now) if F and hasattr(F, "safe_card") else None
@@ -312,7 +421,13 @@ def main() -> int:
             log("一覧が読めないので試運転できない")
             return 1
         items = [read_detail(s) for s in slugs[-preview:]]
-        return 0 if send_digest(items, f"{now:%m/%d}（試運転）", len(slugs), now) else 1
+        ok = send_digest(items, f"{now:%m/%d}（試運転）", len(slugs), now, state)
+        if prev and state.get("translate") != prev.get("translate"):
+            # 控えは変えないが、訳の呼び出し回数（暴走の歯止め）だけは残す
+            kept = json.loads(json.dumps(prev))
+            kept["translate"] = state["translate"]
+            save_state(kept)
+        return 0 if ok else 1
 
     rc = _fail_or_recover(state, slugs is not None, now)
     if slugs is None:
@@ -352,7 +467,7 @@ def main() -> int:
     log(f"総数 {len(slugs)} 本・今回の新着 {len(new)} 本・貯まっている新着 {len(pending)} 本・前回のまとめから {days} 日")
     if pending and days >= DIGEST_EVERY_DAYS:
         since = datetime.strptime(last, "%Y-%m-%d").strftime("%m/%d")
-        if send_digest(pending, since, len(slugs), now):
+        if send_digest(pending, since, len(slugs), now, state):
             state["pending"] = []
             state["last_digest"] = today
         elif os.environ.get("DRY_RUN") != "1":
