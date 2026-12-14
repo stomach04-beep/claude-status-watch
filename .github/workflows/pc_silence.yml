@@ -1,0 +1,94 @@
+name: "PC Silence Watch (平日朝・自宅PCから模擬売買の状態が届かなければLINE)"
+
+# 2026-12-14 新設。自宅 PC が朝起動していない日は、模擬売買・実弾の朝の売りが止まり、PC 発の LINE も1通も出ない
+# （12-14 は午前中 LINE なし）。スマホのアプリ「オートトレーダー」が時刻どおりに端末の通知を繰り返すのが本命で、
+# これは PC にもスマホにも頼らない「昼までに気づく」保険。1日1回だけ LINE（🔧システム見張り）へ送る。
+#
+# 【安全境界】このリポジトリは公開。Gist には持ち株・損益が入っているが、読むのは generated_at と取引日の控えだけで、
+#             ログにも通知にも出さない。Gist の ID は Secret（PAPERTRADE_DASH_GIST_ID）。
+# 【時刻】schedule は朝でも数時間遅れる・間引かれる（2026-11〜12 実測：平日 06:30〜08:20 に動いた日は20日中7日）。
+#         同じ判定を何度回しても1日1回しか送らないので、cron を朝〜昼に複数置いて取りこぼしを減らす。
+#         鳴らす窓（07:40〜15:20 JST）の外で起動した回は何もしない。
+# AI 呼び出しなし・依存パッケージなし。公開リポなので Actions の無料枠は消費しない。
+
+on:
+  schedule:
+    # UTC の日曜〜木曜 22〜23時 = JST の月曜〜金曜の朝
+    - cron: "47 22 * * 0-4"   # 07:47 JST
+    - cron: "17 23 * * 0-4"   # 08:17 JST
+    - cron: "47 23 * * 0-4"   # 08:47 JST
+    # UTC の月曜〜金曜 0〜4時 = JST の月曜〜金曜の昼まで
+    - cron: "37 0 * * 1-5"    # 09:37 JST
+    - cron: "37 1 * * 1-5"    # 10:37 JST
+    - cron: "7 3 * * 1-5"     # 12:07 JST
+    - cron: "37 4 * * 1-5"    # 13:37 JST
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "動作テスト：判定を飛ばして本文を🧪つきで送る（状態は書かない）"
+        type: boolean
+        default: false
+      dry_run:
+        description: "送らずに本文だけログに出す"
+        type: boolean
+        default: false
+
+concurrency:
+  group: pc-silence-watch
+  cancel-in-progress: false
+
+# 状態（pc_silence/state.json＝知らせた日付）をコミットして戻すので contents: write
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONIOENCODING: utf-8
+      TZ: Asia/Tokyo
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: 今朝PCから届いているかを見る → 届いていなければLINE
+        env:
+          PAPERTRADE_DASH_GIST_ID: ${{ secrets.PAPERTRADE_DASH_GIST_ID }}
+          # 宛先は🔧システム見張り（専用の Secret が空なら共通の Secret で送る＝app_heartbeat と同じ）
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_TOKEN_SYSTEM || secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID_SYSTEM || secrets.LINE_USER_ID }}
+          IN_TEST: ${{ github.event.inputs.test }}
+          IN_DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ "$IN_TEST" = "true" ]; then ARGS+=(--test); fi
+          if [ "$IN_DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          python -X utf8 pc_silence/pc_silence_watch.py "${ARGS[@]}"
+
+      # 知らせた日付が変わったときだけコミット（鳴らさない回はファイルが変わらない）
+      - name: 状態ファイルをコミット
+        if: always()
+        run: |
+          git add pc_silence/state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "状態に変化なし（コミットしない）"
+            exit 0
+          fi
+          git config user.name "pc-silence-watch[bot]"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "pc-silence state: $(date '+%Y-%m-%d %H:%M JST')"
+          # 同じリポジトリの別の見張りの state コミットと競合したら取り込み直してから push（3回まで）
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || true
+          done
+          echo "::error::pc_silence/state.json の push に失敗（次の回で同じ日にもう一度送る恐れ）"
+          exit 1
