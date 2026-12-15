@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.346"
+    "value": "2.1.347"
   },
   "models": {
     "fail": 0,
@@ -14,31 +14,31 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 11, 2026"
+    "value": "December 14, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
       "accept-artifact-invites-existing-account",
-      "admins-can-now-audit-connectors",
       "also-shipped-december-7-2026",
       "async-tools-keep-claude-working",
-      "auto-mode-for-custom-tools",
-      "centralized-management-is-generally-available",
+      "auto-model-router-beta",
+      "claude-design-built-into-claude",
       "claude-duet-out-of-research-preview",
-      "claude-tag-in-slack-is-generally-available",
-      "compliance-api-sensitivity-labels-beta",
+      "desktop-sharepoint-onenote",
+      "desktop-two-new-inference-providers",
       "dispatch-is-now-retired",
-      "explore-is-now-in-beta",
-      "ip-allowlist-api-beta",
-      "microsoft-365-write-tools-turning-on",
+      "home-in-organization-settings",
+      "home-screen-widgets-from-claude",
+      "move-chats-into-projects",
       "new-menu-in-organization-settings",
+      "plugins-api-is-generally-available",
       "project-tags-admin-api-beta",
-      "security-center-is-generally-available",
+      "request-full-microsoft-365-files",
       "status-page-uptime-from-requests",
+      "tags-on-chats-and-sessions-beta",
       "unified-claude-works-with-cmek",
-      "vs-code-reads-terminal-and-tabs",
-      "workload-authorization-grant-beta"
+      "vs-code-reads-terminal-and-tabs"
     ]
   },
   "summary": {
