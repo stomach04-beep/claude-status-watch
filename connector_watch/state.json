@@ -553,6 +553,7 @@
   "ip-author",
   "ipgeolocation-io-mcp-server",
   "ironclad",
+  "ironflock",
   "isolved",
   "isometric",
   "item",
@@ -723,6 +724,7 @@
   "mixpanel",
   "mobbin",
   "moda",
+  "modal",
   "mollie",
   "monday",
   "moneytree",
@@ -1306,11 +1308,25 @@
   "zoominfo",
   "zscaler-mcp-server"
  ],
- "pending": [],
+ "pending": [
+  {
+   "slug": "ironflock",
+   "name": "IronFlock",
+   "desc": "Connect Claude to your industrial machines and IoT data with IronFlock, bringing real-world manufacturing insights into your AI workflows.",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "modal",
+   "name": "Modal",
+   "desc": "Train models, build agents, and serve AI applications at scale on Modal",
+   "first_seen": "2026-12-16"
+  }
+ ],
  "last_digest": "2026-12-14",
  "baseline": "2026-12-14",
  "translate": {
   "date": "2026-12-14",
   "calls": 3
- }
+ },
+ "total": 1305
 }
