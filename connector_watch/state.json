@@ -131,6 +131,7 @@
   "biorender",
   "biorxiv",
   "bird",
+  "bitdefender",
   "bitly",
   "bitmovin",
   "bitpanda",
@@ -577,6 +578,7 @@
   "jupiterone",
   "juro",
   "jus-mundi",
+  "justworks-official-mcp-server",
   "kahoot",
   "kajabi",
   "kapture-browser-automation",
@@ -820,6 +822,7 @@
   "overstappen-nl",
   "owkin",
   "oxford-economics",
+  "paddle",
   "padlet-mcp",
   "pagerduty",
   "pagesjaunes",
@@ -967,6 +970,7 @@
   "revolut-x",
   "revolut-x-67e1d4",
   "revvity-signals-ai",
+  "revyl",
   "rhizome-ai",
   "ria-sign",
   "richpanel-ai",
@@ -988,6 +992,7 @@
   "rsvpify",
   "rt-request-tracker",
   "rula",
+  "runway-dev",
   "runway-team",
   "rystad-energy-ask-data",
   "s-p-global",
@@ -995,7 +1000,7 @@
   "saga-project-tracker-for-ai-agents",
   "saily",
   "salesflare",
-  "salesforce-headless-360",
+  "salesforce",
   "salesloft",
   "samsara-mcp",
   "sandboxaq",
@@ -1320,6 +1325,42 @@
    "name": "Modal",
    "desc": "Train models, build agents, and serve AI applications at scale on Modal",
    "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "bitdefender",
+   "name": "Bitdefender",
+   "desc": "Bitdefender connector has a collection of free tools which help users avoid malware, phishing attempts, and counterfeit websites which includes:",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "justworks-official-mcp-server",
+   "name": "Justworks Official MCP Server",
+   "desc": "Access your company, employee, payroll, and time data",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "paddle",
+   "name": "Paddle",
+   "desc": "Read your Paddle account data and take actions across pricing, billing, and integration workflows.",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "revyl",
+   "name": "Revyl",
+   "desc": "Browse Revyl Atlas, your team's shared record of how your app behaves, and run live iOS and Android cloud devices from Claude.",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "runway-dev",
+   "name": "Runway Dev",
+   "desc": "Runway Dev helps you integrate video, image and audio generation into your apps through Runway’s API, with models from Runway and other providers.",
+   "first_seen": "2026-12-16"
+  },
+  {
+   "slug": "salesforce",
+   "name": "Salesforce",
+   "desc": "Sell, serve, and operate at scale with Salesforce.",
+   "first_seen": "2026-12-16"
   }
  ],
  "last_digest": "2026-12-14",
@@ -1328,5 +1369,5 @@
   "date": "2026-12-14",
   "calls": 3
  },
- "total": 1305
+ "total": 1310
 }
