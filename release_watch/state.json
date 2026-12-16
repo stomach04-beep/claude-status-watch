@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.347"
+    "value": "2.1.348"
   },
   "models": {
     "fail": 0,
@@ -14,30 +14,30 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 14, 2026"
+    "value": "December 16, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
       "accept-artifact-invites-existing-account",
       "also-shipped-december-7-2026",
-      "async-tools-keep-claude-working",
       "auto-model-router-beta",
+      "buddy-is-now-available-in-claude-code",
       "claude-design-built-into-claude",
       "claude-duet-out-of-research-preview",
-      "desktop-sharepoint-onenote",
-      "desktop-two-new-inference-providers",
+      "claude-profiles-on-max-plans",
       "dispatch-is-now-retired",
       "home-in-organization-settings",
       "home-screen-widgets-from-claude",
+      "mcp-event-subscriptions-in-claude-code",
       "move-chats-into-projects",
-      "new-menu-in-organization-settings",
       "plugins-api-is-generally-available",
-      "project-tags-admin-api-beta",
       "request-full-microsoft-365-files",
+      "salesforce-in-claude-is-generally-available",
+      "ssh-sessions-in-claude-desktop-are-generally-available",
       "status-page-uptime-from-requests",
       "tags-on-chats-and-sessions-beta",
-      "unified-claude-works-with-cmek",
+      "voice-conversations-in-claude-code",
       "vs-code-reads-terminal-and-tabs"
     ]
   },
