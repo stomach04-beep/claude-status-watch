@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.348"
+    "value": "2.1.350"
   },
   "models": {
     "fail": 0,
@@ -19,26 +19,26 @@
   "app": {
     "fail": 0,
     "value": [
-      "accept-artifact-invites-existing-account",
-      "also-shipped-december-7-2026",
-      "auto-model-router-beta",
       "buddy-is-now-available-in-claude-code",
       "claude-design-built-into-claude",
+      "claude-for-powerpoint-parallel-slides",
+      "claude-for-word-redlining",
       "claude-profiles-on-max-plans",
       "design-and-slides-desktop-3p-generally-available",
-      "dispatch-is-now-retired",
+      "desktop-3p-mcp-file-transfers",
       "home-in-organization-settings",
       "home-screen-widgets-from-claude",
       "mcp-event-subscriptions-in-claude-code",
+      "mcp-tunnels-is-generally-available",
       "move-chats-into-projects",
+      "opentelemetry-for-claude-platform-is-generally-available",
       "plugins-api-is-generally-available",
-      "request-full-microsoft-365-files",
+      "rust-sdk-for-claude-api",
       "salesforce-in-claude-is-generally-available",
+      "security-center-covers-microsoft-365",
+      "sign-in-with-claude-is-now-available",
       "ssh-sessions-in-claude-desktop-are-generally-available",
-      "status-page-uptime-from-requests",
-      "tags-on-chats-and-sessions-beta",
-      "voice-conversations-in-claude-code",
-      "vs-code-reads-terminal-and-tabs"
+      "voice-conversations-in-claude-code"
     ]
   },
   "summary": {
