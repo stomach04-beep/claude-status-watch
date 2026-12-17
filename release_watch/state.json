@@ -1,7 +1,7 @@
 {
   "cli": {
     "fail": 0,
-    "value": "2.1.351"
+    "value": "2.1.352"
   },
   "models": {
     "fail": 0,
@@ -14,7 +14,7 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 16, 2026"
+    "value": "December 17, 2026"
   },
   "app": {
     "fail": 0,
@@ -24,19 +24,19 @@
       "claude-for-powerpoint-parallel-slides",
       "claude-for-word-redlining",
       "claude-profiles-on-max-plans",
+      "connect-multiple-google-accounts",
       "design-and-slides-desktop-3p-generally-available",
       "desktop-3p-mcp-file-transfers",
-      "home-in-organization-settings",
-      "home-screen-widgets-from-claude",
+      "dictate-with-quick-write",
+      "enterprise-frontier-safeguards-for-platforms-beta",
       "mcp-event-subscriptions-in-claude-code",
       "mcp-tunnels-is-generally-available",
-      "move-chats-into-projects",
       "opentelemetry-for-claude-platform-is-generally-available",
-      "plugins-api-is-generally-available",
       "rust-sdk-for-claude-api",
       "salesforce-in-claude-is-generally-available",
       "security-center-covers-microsoft-365",
       "sign-in-with-claude-is-now-available",
+      "smart-reports-mcp",
       "ssh-sessions-in-claude-desktop-are-generally-available",
       "voice-conversations-in-claude-code"
     ]
