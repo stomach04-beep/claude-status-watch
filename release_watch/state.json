@@ -14,31 +14,31 @@
   },
   "api": {
     "fail": 0,
-    "value": "December 17, 2026"
+    "value": "December 18, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
-      "buddy-is-now-available-in-claude-code",
+      "auto-mode-changes-february-16",
       "claude-data-certified-queries-live-sharing-ga",
+      "claude-finds-verification-codes",
       "claude-for-powerpoint-parallel-slides",
-      "claude-for-word-redlining",
       "claude-motion-is-now-generally-available",
-      "claude-profiles-on-max-plans",
       "claude-sheets-is-generally-available",
+      "claude-translates-face-to-face-conversations",
       "claude-whiteboards-is-now-generally-available",
       "connect-multiple-google-accounts",
-      "design-and-slides-desktop-3p-generally-available",
-      "desktop-3p-mcp-file-transfers",
       "dictate-with-quick-write",
       "enterprise-frontier-safeguards-for-platforms-beta",
-      "mcp-tunnels-is-generally-available",
+      "government-usage-and-spend-views",
+      "more-voice-and-dictation-languages",
       "opentelemetry-for-claude-platform-is-generally-available",
+      "project-tags-is-now-generally-available",
       "rust-sdk-for-claude-api",
+      "secure-form-pins-and-api-keys",
       "security-center-covers-microsoft-365",
       "sign-in-with-claude-is-now-available",
-      "smart-reports-mcp",
-      "voice-conversations-in-claude-code"
+      "smart-reports-mcp"
     ]
   },
   "summary": {
