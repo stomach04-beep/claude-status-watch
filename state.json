@@ -1,12 +1,25 @@
 {
-  "is_down": false,
-  "since": null,
-  "incidents": {},
-  "degraded": [],
+  "is_down": true,
+  "since": "2026-12-19T17:55:43.002000+00:00",
+  "incidents": {
+    "km1ylh66ddcx": {
+      "name": "Some users unable to sign in with Apple on the Claude iOS app",
+      "impact": "minor",
+      "status": "investigating",
+      "started": "2026-12-19T17:55:43.002Z",
+      "components": [
+        "claude.ai"
+      ],
+      "last_update": "We are investigating an issue with Sign in with Apple on the Claude iOS app, which is causing some sign-in attempts to fail. Sign in with Apple on claude.ai in a web browser is not affected. We will provide an update as soon as possible."
+    }
+  },
+  "degraded": [
+    "claude.ai"
+  ],
   "fetch_fail": 0,
-  "checked_at": "2026-12-19T15:46:10.893372+00:00",
+  "checked_at": "2026-12-19T19:29:56.648321+00:00",
   "ai_ja": {
-    "date": "2026-11-25",
+    "date": "2026-12-20",
     "calls": 1
   }
 }
