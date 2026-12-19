@@ -10,14 +10,14 @@
       "components": [
         "claude.ai"
       ],
-      "last_update": "We are investigating an issue with Sign in with Apple on the Claude iOS app, which is causing some sign-in attempts to fail. Sign in with Apple on claude.ai in a web browser is not affected. We will provide an update as soon as possible."
+      "last_update": "We are continuing to investigate an issue with Sign in with Apple on the Claude iOS app. Some sign-in attempts are still failing, and trying again often works. We will provide an update as soon as possible."
     }
   },
   "degraded": [
     "claude.ai"
   ],
   "fetch_fail": 0,
-  "checked_at": "2026-12-19T19:29:56.648321+00:00",
+  "checked_at": "2026-12-19T22:30:27.751633+00:00",
   "ai_ja": {
     "date": "2026-12-20",
     "calls": 1
