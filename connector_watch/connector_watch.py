@@ -12,9 +12,15 @@ connector_watch.py ― Claude のコネクタ（MCP）一覧に新しく載っ�
   説明の日本語訳だけ Haiku 5.5（Max 付属の API クレジット）を、まとめて送る回に1回だけ呼ぶ（2026-12-14 ユーザー承認）。
   訳せないときは英語を出さず説明を省く（通知は日本語だけの決まり）。
 
+  2026-12-20 改修：claude.com が「コネクタ」を「プラグイン」に統合し /marketplace/connectors/ が消えたため、
+  /marketplace/plugins/<名前> 全体（コネクタ型＋従来のプラグイン・約2,190本）を見張るよう切り替えた。
+  新着には個別ページの title で「コネクタ／プラグイン」の札を付け、コネクタ型を先に並べる。
+
 【初回】控えが無いときは今の一覧を控えるだけで知らせない（1,303本を「新着」として送らない）。
-【取得失敗】サイトマップが読めない・本数が前回の半分未満に減った（作りが変わった疑い）ときは控えを変えない。
-           連続 FETCH_FAIL_NOTIFY_AT 日で1回知らせ、知らせた後も読めない間は毎回ジョブを失敗（赤）にする。戻ったら1回知らせる。
+【読む先の切り替え】控えの版の印（state.json の source）が SOURCE と違えば、控えだけ今日の全件で入れ直す（新着に数えない・pending は残す）。
+【取得失敗】サイトマップが取れない（通信）＝連続 FETCH_FAIL_NOTIFY_AT 日で1回知らせる（1〜2日目は ::warning:: だけ）。
+           読めたのに対象が無い・前回の半分未満・新着が1日 NEW_SURGE_MAX 本超（作りが変わった疑い）＝初日に知らせる。
+           どちらも控えは変えず、知らせた後も読めない間は毎回ジョブを失敗（赤）にする。戻ったら1回知らせる。
 【送信失敗】新着は消さずに貯めたまま、ジョブを失敗にする（次の回にもう一度送る）。
 【環境変数】
   LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID … 通知先（無ければ本文を出すだけ）
@@ -45,8 +51,12 @@ if sys.stdout is not None:
 # 設定（URL・しきい値はここだけ＝単一の真実の源）
 # ─────────────────────────────────────────────
 SITEMAP_URL = "https://claude.com/sitemap.xml"
-DETAIL_URL = "https://claude.com/marketplace/connectors/{slug}"
-LIST_PAGE = "https://claude.com/connectors"
+# 2026-12-18ごろ claude.com が「コネクタ」を「プラグイン」に統合し、/marketplace/connectors/ がサイトマップから消えた
+#   （旧URLは 308 で /marketplace/plugins/<名前>-connector へ転送）。以後はプラグイン全体を見張る
+SOURCE = "plugins"          # 控えの版の印。これが変わったら控えを今日の全件で入れ直す（新着とは数えない）
+SLUG_RE = r"<loc>\s*https://claude\.com/marketplace/plugins/([^<\s/?#]+)\s*</loc>"
+DETAIL_URL = "https://claude.com/marketplace/plugins/{slug}"
+LIST_PAGE = "https://claude.com/marketplace/plugins/"
 LINE_API_URL = "https://api.line.me/v2/bot/message/push"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -57,7 +67,8 @@ FETCH_TIMEOUT_SEC = 30      # 1回あたりのタイムアウト
 FETCH_FAIL_NOTIFY_AT = 3    # 毎日1回なので、連続3日読めなかったら1回知らせる
 MIN_RATIO = 0.5             # 本数が前回の半分未満なら「作りが変わった」とみなして控えを変えない
 MIN_COUNT = 100             # 初回でもこれ未満なら読み取りの失敗とみなす
-DETAIL_CAP = 60             # 1回で個別ページを読む上限（大量に増えた日に時間切れにならないよう）。超えた分は名前だけ
+NEW_SURGE_MAX = 150         # 1日の新着がこれを超えたら「作りが変わった」とみなす（ふだんは週に数本〜数十本）
+DETAIL_CAP = 60            # 1回で個別ページを読む上限（大量に増えた日に時間切れにならないよう）。超えた分は名前だけ
 DIGEST_EVERY_DAYS = 7       # まとめて送る間隔（日）
 CARD_MAX_ITEMS = 12         # カードに1行ずつ載せる本数（★を優先。残りは「ほか N本」）
 DESC_CHARS = 70             # 説明の長さ（LINE のカードが読みにくくならないよう切る）
@@ -70,7 +81,7 @@ TRANSLATE_DAILY_CAP = 3             # 1日に呼ぶ上限（暴走の歯止め�
 TRANSLATE_TIMEOUT_SEC = 75          # 1回の呼び出し全体の上限
 JA_CHARS = re.compile(r"[぀-ヿ一-鿿]")   # ひらがな・カタカナ・漢字
 TRANSLATE_PROMPT = (
-    "次は Claude（AI アシスタント）に追加できる「コネクタ」の名前と英語の説明です。"
+    "次は Claude（AI アシスタント）に追加できる「コネクタ／プラグイン」の名前と英語の説明です。"
     "説明を、日本の利用者向けに自然な日本語1文（40字以内・です/ます調でなく体言止めか「〜できる」）に訳してください。"
     "製品名・サービス名は英語のままでかまいません。説明が空なら名前から推測せず空文字にしてください。\n"
     "返事は JSON だけ：{\"<id>\": \"<日本語の説明>\", ...}\n"
@@ -121,16 +132,30 @@ def fetch(url: str) -> str | None:
 # ─────────────────────────────────────────────
 # 1) 読み取り
 # ─────────────────────────────────────────────
-def read_slugs() -> list[str] | None:
-    """サイトマップからコネクタの名前（URL の末尾）の一覧を取る。読めない・少なすぎるときは None"""
+def _section_counts(xml: str) -> str:
+    """/marketplace/ 以下の区分ごとの本数（作りが変わった日に、どこへ移ったかをログで見えるように）"""
+    secs = re.findall(r"<loc>\s*https://claude\.com/(marketplace[^/<\s]*(?:/[^/<\s]+)?)/", xml)
+    cnt: dict[str, int] = {}
+    for s in secs:
+        cnt[s] = cnt.get(s, 0) + 1
+    return "、".join(f"{k} {v}" for k, v in sorted(cnt.items(), key=lambda kv: -kv[1])[:8]) or "なし"
+
+
+def read_slugs() -> tuple[list[str] | None, str]:
+    """サイトマップからプラグインの名前（URL の末尾）の一覧を取る。
+    戻り値は (一覧, 読めなかった理由)。理由は "net"＝取得できない（通信・一時障害）／
+    "shape"＝サイトマップは読めたのに対象が少なすぎる（作りが変わった＝待っても直らない）"""
     xml = fetch(SITEMAP_URL)
     if xml is None:
-        return None
-    slugs = sorted(set(re.findall(r"<loc>\s*https://claude\.com/marketplace/connectors/([^<\s/?#]+)\s*</loc>", xml)))
+        return None, "net"
+    slugs = sorted(set(re.findall(SLUG_RE, xml)))
     if len(slugs) < MIN_COUNT:
-        log(f"サイトマップのコネクタが {len(slugs)} 本しかない（作りが変わった疑い）")
-        return None
-    return slugs
+        total = len(re.findall(r"<loc>", xml))
+        log(f"サイトマップ（全{total}件）に対象が {len(slugs)} 本しかない（作りが変わった疑い）。"
+            f"/marketplace の区分: {_section_counts(xml)}")
+        # URL がほとんど無い＝中身が壊れて返った（一時障害扱い）。たくさんあるのに対象だけ無い＝作りの変更
+        return None, ("shape" if total >= MIN_COUNT else "net")
+    return slugs, ""
 
 
 def _meta(html: str, pat: str) -> str:
@@ -142,14 +167,18 @@ def _meta(html: str, pat: str) -> str:
 
 
 def read_detail(slug: str) -> dict:
-    """個別ページから表示名と説明を取る。読めなければ名前（URL の末尾）だけ"""
+    """個別ページから表示名・説明・種別を取る。読めなければ名前（URL の末尾）だけ
+    種別 kind: "コネクタ"＝旧コネクタ型（title が「<名前> plugin | Claude by Anthropic」）／"プラグイン"＝それ以外。
+    見分けは2026-12-20に10ページで確かめただけなので、並べ順と札にだけ使い、除外には使わない"""
     html = fetch(DETAIL_URL.format(slug=slug))
-    name = desc = ""
+    name = desc = kind = ""
     if html:
         name = _meta(html, r"<h1[^>]*>(.*?)</h1>") or _meta(html, r"<title>([^<|]+)")
         name = re.sub(r"\s*connector\s*$", "", name, flags=re.I)
         desc = _meta(html, r'<meta[^>]+name="description"[^>]+content="([^"]*)"')
-    return {"slug": slug, "name": name or slug, "desc": desc}
+        title = _meta(html, r"<title>([^<]*)</title>")
+        kind = "コネクタ" if re.search(r"\bplugin\s*\|", title, re.I) else "プラグイン"
+    return {"slug": slug, "name": name or slug, "desc": desc, "kind": kind}
 
 
 def star_of(item: dict) -> str:
@@ -266,21 +295,23 @@ def short(s: str, n: int = DESC_CHARS) -> str:
 
 
 def ordered(items: list[dict]) -> list[dict]:
-    """★の付くものを先、その中は分類の順、残りは名前の順"""
+    """★の付くものを先、その中は分類の順。同じ段ではコネクタ型を先、残りは名前の順"""
     order = {label: i for i, (label, _) in enumerate(STAR_RULES)}
-    return sorted(items, key=lambda x: (order.get(star_of(x), 99), x.get("name", "").lower()))
+    return sorted(items, key=lambda x: (order.get(star_of(x), 99), x.get("kind") != "コネクタ",
+                                        x.get("name", "").lower()))
 
 
 def digest_text(items: list[dict], since: str, total: int) -> str:
     """第1版（文章）の本文。カードが断られたときもこれが届く"""
     its = ordered(items)
     stars = [x for x in its if star_of(x)]
-    lines = [f"■ Claude コネクタの新着 {len(its)}本（{since}〜・全{total}本）"]
+    lines = [f"■ Claude コネクタ・プラグインの新着 {len(its)}本（{since}〜・全{total}本）"]
     if stars:
         lines.append(f"★ 関係しそうなもの {len(stars)}本")
     for x in its[:CARD_MAX_ITEMS]:
         mark = f"★{star_of(x)}｜" if star_of(x) else ""
-        lines.append(f"・{mark}{x['name']}")
+        kind = f"（{x['kind']}）" if x.get("kind") else ""
+        lines.append(f"・{mark}{x['name']}{kind}")
         if x.get("desc_ja"):                         # 英語の説明は出さない（訳せたものだけ）
             lines.append(f"　{x['desc_ja']}")
     if len(its) > CARD_MAX_ITEMS:
@@ -317,11 +348,11 @@ def _card_digest(F, items: list[dict], since: str, total: int, now: datetime) ->
     """新着のカード（第2版）。★を先に、1本1行（名前の下に説明）"""
     its = ordered(items)
     stars = [x for x in its if star_of(x)]
-    rows = [F.row(x["name"], f"★{star_of(x)}" if star_of(x) else "", right_pill=bool(star_of(x)),
+    rows = [F.row(x["name"], f"★{star_of(x)}" if star_of(x) else x.get("kind", ""), right_pill=bool(star_of(x)),
                   sub=x.get("desc_ja", "")) for x in its[:CARD_MAX_ITEMS]]
     body = [F.lead(f"新着 {len(its)}本"),
             F.plain(f"{since}〜 ・ 全{total}本 ・ ★関係しそうなもの {len(stars)}本", F.SUB)]
-    body += F.heading("新しく載ったコネクタ") + F.rows(rows)
+    body += F.heading("新しく載ったコネクタ・プラグイン") + F.rows(rows)
     if len(its) > CARD_MAX_ITEMS:
         body.append(F.note(f"ほか {len(its) - CARD_MAX_ITEMS}本は一覧のページで"))
     body.append(F.note(f"一覧と追加: {LIST_PAGE}（{desc_note(its[:CARD_MAX_ITEMS])}）"))
@@ -376,8 +407,11 @@ def send_digest(items: list[dict], since: str, total: int, now: datetime, state:
 # ─────────────────────────────────────────────
 # メイン
 # ─────────────────────────────────────────────
-def _fail_or_recover(state: dict, ok: bool, now: datetime) -> int:
-    """読めた／読めないの連続回数を数え、知らせる回だけ送る。戻り値は終了コード（読めない状態を知らせた後は 1）"""
+def _fail_or_recover(state: dict, ok: bool, now: datetime, why: str = "net") -> int:
+    """読めた／読めないの連続回数を数え、知らせる回だけ送る。戻り値は終了コード（知らせる段に入ったら 1）
+    why="net"（取得できない）は一時障害のことが多いので3日待つ。
+    why="shape"（読めたのに対象が無い・半減）は待っても直らないので初日に知らせて赤にする
+    （2026-12-18〜20：作りの変更を3日待ちにしたため、2日間緑のまま止まっていた）"""
     fails = int(state.get("fail_count", 0))
     if ok:
         if state.get("fail_notified"):
@@ -387,13 +421,16 @@ def _fail_or_recover(state: dict, ok: bool, now: datetime) -> int:
         return 0
     fails += 1
     state["fail_count"] = fails
-    log(f"一覧が読めない（連続 {fails} 回目）。控えは変えない")
-    if fails >= FETCH_FAIL_NOTIFY_AT:
+    log(f"一覧が読めない（連続 {fails} 回目・{'作りの変更の疑い' if why == 'shape' else '取得できない'}）。控えは変えない")
+    if why == "shape" or fails >= FETCH_FAIL_NOTIFY_AT:
         if not state.get("fail_notified"):
-            if send_line(f"■ Claude コネクタの見張り\n・{fails}日続けて一覧（{SITEMAP_URL}）が読めません\n"
-                         f"・ページの作りが変わった疑い。新着の知らせは止まっています"):
+            reason = ("一覧は読めたのに対象のURLがほとんど無い＝ページの作りが変わった疑い（待っても直らない）"
+                      if why == "shape" else "ページの作りが変わったか、サイトの障害の疑い")
+            if send_line(f"■ Claude コネクタの見張り\n・一覧（{SITEMAP_URL}）が読めません（{fails}日目）\n"
+                         f"・{reason}\n・新着の知らせは止まっています。見張りの読み方の手直しが要ります"):
                 state["fail_notified"] = True
         return 1     # 知らせた後も、読めない間は毎回赤にする（緑のまま黙って止まらないように）
+    print(f"::warning::コネクタ一覧が読めない（連続 {fails} 回目。{FETCH_FAIL_NOTIFY_AT} 回目で LINE と赤）", flush=True)
     return 0
 
 
@@ -405,12 +442,12 @@ def main() -> int:
     force = os.environ.get("FORCE_TEST") == "1"
     preview = int(os.environ.get("PREVIEW") or 0)
 
-    slugs = read_slugs()
+    slugs, why = read_slugs()
     old = prev.get("slugs") or []
     # 前回の半分未満に減った＝作りが変わった疑い（全部消えた扱いにして、戻ったときに全部を新着と数えないように）
     if slugs is not None and old and len(slugs) < len(old) * MIN_RATIO:
         log(f"本数が {len(old)} → {len(slugs)} に急減。読み取りの失敗とみなす")
-        slugs = None
+        slugs, why = None, "shape"
 
     # 配線テスト：いまの総数と貯まっている新着を1通（控えは変えない）
     if force:
@@ -434,7 +471,7 @@ def main() -> int:
             save_state(kept)
         return 0 if ok else 1
 
-    rc = _fail_or_recover(state, slugs is not None, now)
+    rc = _fail_or_recover(state, slugs is not None, now, why)
     if slugs is None:
         if state != prev:
             save_state(state)
@@ -443,6 +480,7 @@ def main() -> int:
     # 初回：控えるだけで知らせない
     if not old:
         state["slugs"] = slugs
+        state["source"] = SOURCE
         state["pending"] = []
         state["last_digest"] = today
         state["baseline"] = today
@@ -450,10 +488,35 @@ def main() -> int:
         log(f"初回：{len(slugs)} 本を控えた（知らせない）")
         return 0
 
+    # 読む先が変わった（版の印が違う）：控えだけ今日の全件で入れ直す。新着とは数えない。
+    #   貯めてある新着（pending）と前回のまとめの日（last_digest）は残す（初回扱いにすると消えるため）
+    if prev.get("source") != SOURCE:
+        state["slugs"] = slugs
+        state["source"] = SOURCE
+        state["rebaseline"] = today
+        state["total"] = len(slugs)
+        save_state(state)
+        log(f"読む先を {SOURCE} に切り替え：控えを {len(old)} → {len(slugs)} 本に入れ直した（新着とは数えない）")
+        return rc
+
     # 新着を貯める（同じものを二重に貯めない）。消えたものは控えから外すだけ
     pending = state.get("pending") or []
     have = {p["slug"] for p in pending}
-    new = [s for s in slugs if s not in set(old) and s not in have]
+    known = set(old)
+    new = [s for s in slugs if s not in known and s not in have]
+    # 同じ名前のプラグインが後から載ると、既存のコネクタが「<名前>-connector」へ移る（2026-12 に155本）。
+    #   これは新顔ではないので新着から外し、ログにだけ残す
+    renamed = [s for s in new if s.endswith("-connector") and s[: -len("-connector")] in known]
+    if renamed:
+        log(f"改名の疑い（<名前>-connector へ移っただけ・新着に数えない）: {len(renamed)} 本 {renamed[:10]}")
+        new = [s for s in new if s not in set(renamed)]
+    # 1日で新着が多すぎる＝URL の付け方が変わった疑い。個別ページの大量取得と訳を走らせず、作りの変更として止めて知らせる
+    if len(new) > NEW_SURGE_MAX:
+        log(f"新着が1日で {len(new)} 本（上限 {NEW_SURGE_MAX}）。作りの変更とみなし控えは変えない {new[:10]}")
+        state = json.loads(json.dumps(prev))
+        rc = _fail_or_recover(state, False, now, "shape")
+        save_state(state)
+        return rc
     gone = [s for s in old if s not in set(slugs)]
     for i, s in enumerate(new):
         item = read_detail(s) if i < DETAIL_CAP else {"slug": s, "name": s, "desc": ""}
