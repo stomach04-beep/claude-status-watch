@@ -1,6 +1,6 @@
 {
- "fail_count": 2,
- "fail_notified": false,
+ "fail_count": 3,
+ "fail_notified": true,
  "slugs": [
   "10x-genomics-cloud",
   "1password",
