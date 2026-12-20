@@ -10,14 +10,14 @@
       "components": [
         "claude.ai"
       ],
-      "last_update": "We are continuing to investigate an issue with Sign in with Apple on the Claude iOS app. Some sign-in attempts are still failing, and trying again often works. We will provide an update as soon as possible."
+      "last_update": "Some attempts to sign in with Apple in the Claude iOS app are still failing, and trying again often works. We are continuing to investigate. We will post an update when this changes."
     }
   },
   "degraded": [
     "claude.ai"
   ],
   "fetch_fail": 0,
-  "checked_at": "2026-12-20T01:24:41.991330+00:00",
+  "checked_at": "2026-12-20T07:03:20.294361+00:00",
   "ai_ja": {
     "date": "2026-12-20",
     "calls": 1
