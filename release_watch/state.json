@@ -19,6 +19,7 @@
   "app": {
     "fail": 0,
     "value": [
+      "also-shipped-december-14-2026",
       "auto-mode-changes-february-16",
       "claude-data-certified-queries-live-sharing-ga",
       "claude-finds-verification-codes",
@@ -31,7 +32,6 @@
       "files-now-work-with-connectors",
       "government-usage-and-spend-views",
       "mcp-tool-images-on-the-messages-api",
-      "more-voice-and-dictation-languages",
       "personal-finance-privacy-mode",
       "project-tags-is-now-generally-available",
       "proxy-for-self-hosted-claude-code",
