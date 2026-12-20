@@ -449,6 +449,26 @@ def main() -> int:
         log(f"本数が {len(old)} → {len(slugs)} に急減。読み取りの失敗とみなす")
         slugs, why = None, "shape"
 
+    # 新着の割り出し（読めた・控えあり・読む先が同じときだけ）。急増の判定は「読めた／読めない」の判定より前に置く
+    #   （後に置くと、急増が続く日に毎回「また読めるようになりました」を送ってから赤になる＝2026-12-20 助言で修正）
+    have = {p["slug"] for p in (prev.get("pending") or [])}
+    new: list[str] = []
+    if slugs is not None and old and prev.get("source") == SOURCE:
+        known = set(old)
+        new = [s for s in slugs if s not in known and s not in have]
+        # 同じ名前のプラグインが後から載ると、既存のコネクタが「<名前>-connector」へ移る（2026-12 に155本）。
+        #   移った側は新顔ではないので新着から外し、空いた「<名前>」に載った別物（新しいプラグイン）を新着に回す
+        renamed = [s for s in new if s.endswith("-connector") and s[: -len("-connector")] in known]
+        if renamed:
+            log(f"改名の疑い（<名前>-connector へ移っただけ）: {len(renamed)} 本 {renamed[:10]}。"
+                f"空いた名前に載ったものを新着に回す")
+            stems = [s[: -len("-connector")] for s in renamed]
+            new = [s for s in new if s not in set(renamed)] + [s for s in stems if s in set(slugs) and s not in have]
+        # 1日で新着が多すぎる＝URL の付け方が変わった疑い。個別ページの大量取得と訳を走らせず、作りの変更として止めて知らせる
+        if len(new) > NEW_SURGE_MAX:
+            log(f"新着が1日で {len(new)} 本（上限 {NEW_SURGE_MAX}）。作りの変更とみなし控えは変えない {new[:10]}")
+            slugs, why, new = None, "shape", []
+
     # 配線テスト：いまの総数と貯まっている新着を1通（控えは変えない）
     if force:
         pend = prev.get("pending") or []
@@ -499,24 +519,8 @@ def main() -> int:
         log(f"読む先を {SOURCE} に切り替え：控えを {len(old)} → {len(slugs)} 本に入れ直した（新着とは数えない）")
         return rc
 
-    # 新着を貯める（同じものを二重に貯めない）。消えたものは控えから外すだけ
+    # 新着を貯める（同じものを二重に貯めない・新着は冒頭で割り出し済み）。消えたものは控えから外すだけ
     pending = state.get("pending") or []
-    have = {p["slug"] for p in pending}
-    known = set(old)
-    new = [s for s in slugs if s not in known and s not in have]
-    # 同じ名前のプラグインが後から載ると、既存のコネクタが「<名前>-connector」へ移る（2026-12 に155本）。
-    #   これは新顔ではないので新着から外し、ログにだけ残す
-    renamed = [s for s in new if s.endswith("-connector") and s[: -len("-connector")] in known]
-    if renamed:
-        log(f"改名の疑い（<名前>-connector へ移っただけ・新着に数えない）: {len(renamed)} 本 {renamed[:10]}")
-        new = [s for s in new if s not in set(renamed)]
-    # 1日で新着が多すぎる＝URL の付け方が変わった疑い。個別ページの大量取得と訳を走らせず、作りの変更として止めて知らせる
-    if len(new) > NEW_SURGE_MAX:
-        log(f"新着が1日で {len(new)} 本（上限 {NEW_SURGE_MAX}）。作りの変更とみなし控えは変えない {new[:10]}")
-        state = json.loads(json.dumps(prev))
-        rc = _fail_or_recover(state, False, now, "shape")
-        save_state(state)
-        return rc
     gone = [s for s in old if s not in set(slugs)]
     for i, s in enumerate(new):
         item = read_detail(s) if i < DETAIL_CAP else {"slug": s, "name": s, "desc": ""}
