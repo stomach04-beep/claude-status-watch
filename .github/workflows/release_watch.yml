@@ -29,6 +29,10 @@ on:
         description: "要約の試運転（各見張り先の1つ前の版→最新を変化とみなして要約つきで1通。控えは変えない）: true/false"
         required: false
         default: "false"
+      task_test:
+        description: "生活タスクの配線テスト（試験の行を1つ作ってすぐゴミ箱へ移す）: true/false"
+        required: false
+        default: "false"
 
 # 二重起動しない（前の回が遅れて残っていたら重ねない）
 concurrency:
@@ -42,7 +46,7 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     env:
       PYTHONIOENCODING: utf-8
       TZ: Asia/Tokyo
@@ -76,11 +80,23 @@ jobs:
           fi
           python -X utf8 release_watch/release_watch.py
 
+      # 2026-12-22 追加：無料リセット（自分で使う・期限つき）の配布を見つけたら Notion の生活タスクボードに1行入れる（AI 不使用）。
+      # 上の LINE の工程が失敗しても動かす（控えも別ファイルなので、片方の失敗がもう片方を止めない）
+      - name: 無料リセットの配布 → 生活タスクに起票
+        if: ${{ !cancelled() && github.event.inputs.force_test != 'true' && github.event.inputs.preview != 'true' }}
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_TOKEN_SYSTEM || secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID_SYSTEM || secrets.LINE_USER_ID }}
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
+          TASK_TEST: ${{ github.event.inputs.task_test == 'true' && '1' || '0' }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: python -X utf8 release_watch/reset_tasks.py
+
       # state.json が変わったときだけコミットして戻す（変化なしの回はコミットしない）
       - name: 状態ファイルをコミット
         if: always()
         run: |
-          git add release_watch/state.json 2>/dev/null || true
+          git add release_watch/state.json release_watch/reset_tasks_state.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "状態に変化なし（コミットしない）"
             exit 0
