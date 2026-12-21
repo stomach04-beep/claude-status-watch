@@ -8,17 +8,18 @@
     "value": [
       "claude-fable-5-2",
       "claude-haiku-5-5",
-      "claude-opus-5-5",
-      "claude-sonnet-5-5"
+      "claude-opus-5-6",
+      "claude-sonnet-5-6"
     ]
   },
   "api": {
     "fail": 0,
-    "value": "December 18, 2026"
+    "value": "December 21, 2026"
   },
   "app": {
     "fail": 0,
     "value": [
+      "academy-enrollments-in-the-admin-api",
       "also-shipped-december-14-2026",
       "auto-mode-changes-february-16",
       "claude-data-certified-queries-live-sharing-ga",
@@ -30,7 +31,6 @@
       "dictate-with-quick-write",
       "enterprise-frontier-safeguards-for-platforms-beta",
       "files-now-work-with-connectors",
-      "government-usage-and-spend-views",
       "mcp-tool-images-on-the-messages-api",
       "personal-finance-privacy-mode",
       "project-tags-is-now-generally-available",
@@ -42,7 +42,7 @@
     ]
   },
   "summary": {
-    "date": "2026-12-01",
+    "date": "2026-12-22",
     "calls": 1
   },
   "resets": {
