@@ -87,16 +87,40 @@ class TestFlow(Base):
     def test_official_then_tracker_and_reverse(self):
         self.add("200", HOLIDAY.format(pt_text(3)))
         rt.main()
-        self.events["e1"] = self.banked(3)
+        self.events["e1"] = self.banked(3, scope="Pro, Max + Team")
         rt.main()
-        self.assertEqual(len(self.rows), 1)
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
 
-    def test_tracker_only(self):
-        self.events["e1"] = self.banked(3)
+    def test_tracker_first(self):
+        self.events["e1"] = self.banked(3, scope="Pro, Max + Team")
         rt.main()
         self.add("200", HOLIDAY.format(pt_text(3)))
         rt.main()
-        self.assertEqual((len(self.rows), len(self.lines)), (1, 0))   # LINE は release_watch 本体の役目
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))   # 2本の情報源でも LINE は1通
+
+    def test_already_filed_by_hand_still_tells(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        with open(self.state, encoding="utf-8") as f:
+            saved = json.load(f)
+        rt.main()
+        self.write(saved)
+        self.lines.clear()
+        self.assertEqual([rt.main(), rt.main()], [0, 0])              # 行はもうある・まだ知らせていない
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
+        self.assertIn("登録済み", self.lines[0])
+
+    def test_two_kinds_two_lines_and_later_grant(self):
+        self.events["e1"] = self.banked(9, resetCoverage="fable")
+        self.add("200", HOLIDAY.format(pt_text(9)))
+        rt.main()
+        self.events["e2"] = {**self.banked(40), "id": "e2"}           # 別の配布は改めて知らせる
+        rt.main()
+        self.assertEqual((len(self.rows), len(self.lines)), (3, 3))
+
+    def test_release_watch_leaves_banked_to_us(self):
+        cur = {"value": ["e1", "e2"], "items": {"e1": self.banked(3), "e2": {"id": "e2", "kind": "reset"}}}
+        self.assertEqual([e["id"] for e in rw.new_resets([], cur)], ["e2"])
+        self.assertEqual(rw.diff_source("resets", ["e2"], cur), [])
 
     def test_plan_deadline(self):
         far = self.banked(80)["usableUntil"]
@@ -140,7 +164,16 @@ class TestFailure(Base):
         self.assertEqual(rt.main(), 4)
         self.fail_notion = False
         self.assertEqual(rt.main(), 0)
-        self.assertEqual(len(self.rows), 1)
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))            # LINE は落ちている間に出て、後で重ねない
+        self.assertIn("まだ入れられていません", self.lines[0])
+
+    def test_line_down_then_recovers(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        good, rw.send_line = rw.send_line, lambda text, flex=None: False
+        self.assertEqual(rt.main(), 4)                                         # 送れなければ赤
+        rw.send_line = good
+        self.assertEqual([rt.main(), rt.main()], [0, 0])
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
 
     def test_state_lost_push(self):
         self.add("200", HOLIDAY.format(pt_text(3)))

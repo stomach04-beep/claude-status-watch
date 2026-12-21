@@ -9,7 +9,9 @@ reset_tasks.py ― Claude の「無料リセット（自分で使う・期限つ
   2. 非公式の追跡サイト claude-resets.com       … 公式の X だけで告知された配布も載る（11/10 の配布）。ただし遅れることがある
 【二重防止】起票の直前に生活タスクボードを検索し、同じ種類・期限日が前後1日以内の行があれば作らない（完了・見送りの行も数える）。
   控え（reset_tasks_state.json）だけに頼らないので、手で入れた行・2本の情報源の重なり・控えの push 失敗でも二重にならない
-【取りこぼし防止】起票できなかった配布・読めなかった記事は「見た」ことにしない（次の回でもう一度試す）。その回は赤にする
+【LINE】自分で使うリセットの通知はこのファイルだけが出す（release_watch 本体は「全員の枠をその場で戻す」分だけ）。
+  手で先に起票してあっても1回は知らせる。知らせた配布は控えの told に残し、2本の情報源で2通にしない
+【取りこぼし防止】起票できなかった配布・LINE に送れなかった配布・読めなかった記事は「見た」ことにしない（次の回でもう一度試す）。その回は赤にする
 【控えが無い・壊れている】初回扱いにせず赤で止める（黙って「全部見たことにする」と配布を飲み込むため）
 【公開リポの注意】ログにタスクの中身・ページの URL・Notion の応答本文を出さない
 
@@ -185,6 +187,38 @@ def file_task(grant: dict, url: str, now: datetime) -> str:
     return "created"
 
 
+# ───── LINE ─────
+def tell(state: dict, item: dict, result: str, now: datetime) -> bool:
+    """配布1件を LINE に1回だけ知らせる。知らせ済み（前の回・もう1本の情報源）か送れたら True、送れなければ False。
+    同じ配布かどうかは「種類が同じ・期限が前後1日以内」。どちらかの期限が読めないときは、直近5日に知らせた同じ種類なら同じとみなす"""
+    fable = item["grant"]["fable"]
+    alive = [d for d in item["grant"]["deadlines"] if d > now]
+    until = alive[0].astimezone(rw.JST) if alive else None
+    sent = state.setdefault("told", [])
+    for t in sent:
+        if t["fable"] != fable:
+            continue
+        if until and t["until"]:
+            if abs((date.fromisoformat(t["until"]) - until.date()).days) <= 1:
+                return True
+        elif now - datetime.fromisoformat(t["at"]) <= timedelta(days=5):
+            return True
+    task = {"created": "生活タスクに入れました", "exists": "生活タスクには登録済みです"}.get(
+        result, "生活タスクにはまだ入れられていません（次の回でもう一度入れます）")
+    if not rw.send_line("\n".join([
+            "🎁【Claude 無料リセット】", "無料リセット（無料チケット）が配られました", "",
+            f"・種類：{'Fable の使用分と5時間枠だけ' if fable else '使用上限を空に戻す'}",
+            *([f"・対象：{rw.scope_ja(item['scope'])}"] if item.get("scope") else []),
+            f"・使える期限：{until:%m/%d %H:%M}（日本時間）まで" if until else "・使える期限：設定画面で確認",
+            "・使い方：Claude の 設定 → 使用状況 のリセットのボタン",
+            f"・{task}",
+            f"※ {'公式の説明' if item['official'] else '告知'} {item['url']}"])):
+        return False
+    sent.append({"fable": fable, "until": until.date().isoformat() if until else None, "at": now.isoformat(timespec="seconds")})
+    del sent[:-20]                                     # 控えが増え続けないように
+    return True
+
+
 # ───── 本体 ─────
 def bump(state: dict, src: str, kind: str, problems: list[str], alerts: list[str]) -> None:
     """読めなかった回数を数え、決めた回数で知らせる（赤は続いている間ずっと・LINE は1回だけ）"""
@@ -243,7 +277,8 @@ def collect(state: dict, now: datetime, problems: list[str], alerts: list[str]) 
                 continue
             g = grant_from_event(e)
             if g:
-                out.append({"key": key, "grant": g, "url": str(e.get("url") or rw.RESETS_PAGE), "official": False})
+                out.append({"key": key, "grant": g, "url": str(e.get("url") or rw.RESETS_PAGE), "official": False,
+                            "scope": e.get("scope")})
             else:
                 state["done"].append(key)
     return out
@@ -274,30 +309,27 @@ def main() -> int:
 
     problems: list[str] = []
     alerts: list[str] = []
-    filed: list[str] = []
+    dry = os.environ.get("DRY_RUN") == "1"
     for item in collect(state, now, problems, alerts):
         try:
             result = file_task(item["grant"], item["url"], now)
         except RuntimeError as e:
-            problems.append(f"起票できません（{e}）")   # done に入れない＝次の回でもう一度
-            continue
+            problems.append(f"起票できません（{e}）")
+            result = "failed"
         rw.log(f"{item['key']}：{result}")
+        # LINE は起票の成否と切り離して送る（Notion が落ちていても、配られたことは知らせる）
+        told = result == "expired" or tell(state, item, result, now)
+        if not told and not dry:
+            problems.append("LINE に送れません")
+        if result == "failed" or not told:
+            continue                                   # done に入れない＝次の回でもう一度（済んだ方は二重にならない）
         state["done"].append(item["key"])
         if item.get("article"):
             for lst in ("articles", "watch"):
                 if item["article"] not in state[lst]:
                     state[lst].append(item["article"])
-        # 追跡サイト側の配布は release_watch 本体が LINE に出すので、公式ヘルプで先に見つけた分だけ知らせる
-        if result == "created" and item["official"]:
-            dl = [d for d in item["grant"]["deadlines"] if d > now]
-            until = dl[0].astimezone(rw.JST).strftime("%m/%d %H:%M") + "（日本時間）まで" if dl else "設定画面で確認"
-            filed += [f"・種類：{'Fable だけ' if item['grant']['fable'] else '使用上限'}の無料リセット",
-                      f"・使える期限：{until}", "・使い方：Claude の 設定 → 使用状況", f"※ 公式の説明 {item['url']}"]
     state["watch"] = state["watch"][-5:]
 
-    dry = os.environ.get("DRY_RUN") == "1"
-    if filed:
-        rw.send_line("\n".join(["🎁【Claude 無料リセット】", "生活タスクに入れました", "", *filed]))
     if alerts:
         rw.send_line("\n".join(["⚠【Claude 無料リセットの見張り】", "自動で生活タスクに入れる見張りが読めません", "", *alerts]))
     after = json.dumps(state, ensure_ascii=False, indent=1) + "\n"

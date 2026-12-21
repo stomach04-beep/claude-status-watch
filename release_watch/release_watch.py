@@ -13,7 +13,7 @@ release_watch.py ― Claude の「新しい版」と「モデルの更新」を�
     5. 使用上限のリセットの配布（2026-11-11 追加・ユーザー「トークンのリセットが新たに配布されたら LINE で」）
        … 追跡サイト claude-resets.com の JSON。公式の告知は X だけで機械で読めないため、告知を集めている
          非公式サイトを読む（カードには原文の X の URL を必ず添える）。全員の枠をその場で戻すリセットと、
-         自分で好きなときに使う「貯めておける」リセットの両方。上限そのものの変更（policy）は対象外
+         自分で好きなときに使う「貯めておける」リセットの両方を読む（後者の LINE は reset_tasks.py が受け持つ。2026-12-22）。上限の変更（policy）は対象外
   前回の控え（state.json）と比べ、変わったものだけを1枚のカードにまとめて送る。変化が無ければ黙る。
 
 【知らせる範囲】2026-10-31 絞り込み（ユーザー「細かいアプデは不要。モデルのグレードが上がったとき・使えなくなったときだけ」）
@@ -308,23 +308,18 @@ def _jst(iso: str | None, fmt: str = "%m/%d %H:%M") -> str:
 
 
 def new_resets(prev_val, cur: dict) -> list[dict]:
-    """前回の控えに無いリセットの告知を古い順に返す"""
+    """前回の控えに無い「全員の枠をその場で戻す」リセットの告知を古い順に返す。
+    自分で使うリセット（banked）は reset_tasks.py が起票と LINE をまとめて受け持つ（2026-12-22。両方で出すと2通になる）"""
     seen = set(prev_val or [])
-    fresh = [e for i, e in cur["items"].items() if i not in seen]
+    fresh = [e for i, e in cur["items"].items() if i not in seen and e.get("resetType") != "banked"]
     return sorted(fresh, key=lambda e: str(e.get("date", "")))
 
 
 def reset_lines(e: dict) -> list[str]:
     """リセットの告知1件をカードの行にする（英語の説明は要約が日本語に置き換える）"""
-    banked = e.get("resetType") == "banked"
-    kind = "🎁 自分で使うリセット（貯めておける）" if banked else "🔄 全員の枠をその場でリセット"
-    out = [f"・{kind}　告知 {_jst(e.get('date'))}"]
+    out = [f"・🔄 全員の枠をその場でリセット　告知 {_jst(e.get('date'))}"]
     if e.get("scope"):
         out.append(f"・対象：{scope_ja(e['scope'])}")
-    if banked:
-        until = _jst(e.get("usableUntil"), "%Y/%m/%d %H:%M")
-        out.append(f"・使える期限：{until}（日本時間）" if until else "・使える期限：告知を確認")
-        out.append("・使い方：claude.ai の 設定 → 使用状況 の「リセット」")
     if e.get("note"):
         out.append(f"・{short(e['note'], 160)}")
     if e.get("url"):
@@ -601,7 +596,7 @@ def merge_summary(block: list[str], summary: list[str] | None) -> list[str]:
 
 
 # リセットのカードで要約に置き換えずに残す行の頭（reset_lines が作る日本語の行と原文の URL）
-RESET_KEEP_PREFIXES = ("・🎁", "・🔄", "・対象：", "・使える期限：", "・使い方：", "※ 原文")
+RESET_KEEP_PREFIXES = ("・🔄", "・対象：", "※ 原文")
 
 
 # ─────────────────────────────────────────────
