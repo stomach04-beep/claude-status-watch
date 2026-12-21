@@ -1,0 +1,196 @@
+# -*- coding: utf-8 -*-
+"""reset_tasks.py の試験（通信なし・Notion なし・LINE なし）。実行：python release_watch/test_reset_tasks.py"""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import release_watch as rw  # noqa: E402
+import reset_tasks as rt  # noqa: E402
+
+NOW = datetime.now(timezone.utc)
+
+
+def pt_text(days: int) -> str:
+    """今から days 日後の 11:59pm PT を公式の書き方で"""
+    d = NOW.astimezone(rt.PT) + timedelta(days=days)
+    return f"{d.strftime('%B')} {d.day}, {d.year} at 11:59pm PT"
+
+
+def art(body: str) -> str:
+    return f"<html><article><p>{body}</p></article></html>"
+
+
+HOLIDAY = "Plans that started before December 21 at 10am PT also get one limit reset to use. Use your reset by {}. Fable's included."
+
+
+class Base(unittest.TestCase):
+    """にせの公式ヘルプ・追跡サイト・生活タスクボードを用意する"""
+
+    def setUp(self):
+        self.old = [str(i) for i in range(100, 120)]
+        self.pages = {"100": art("old article")}
+        self.listed = list(self.old)
+        self.events = {"e0": {"id": "e0", "kind": "reset"}}
+        self.rows, self.lines, self.fail_notion = [], [], False
+        self.state = os.path.join(tempfile.mkdtemp(), "s.json")
+        rt.STATE_FILE = self.state
+        self.write({"articles": list(self.old), "watch": ["100"], "done": ["tracker:e0"]})
+        os.environ["NOTION_TOKEN"] = "x"
+        os.environ.pop("DRY_RUN", None)
+        os.environ.pop("TASK_TEST", None)
+        rw.fetch = self.fetch
+        rw.read_resets = lambda: {"value": [], "items": self.events} if self.events is not None else None
+        rw.send_line = lambda text, flex=None: self.lines.append(text) or True
+        rt.notion = self.notion
+
+    def write(self, s):
+        with open(self.state, "w", encoding="utf-8") as f:
+            json.dump(s, f)
+
+    def fetch(self, url):
+        if url == rt.HELP_LIST_URL:
+            return None if self.listed is None else " ".join(f"/en/articles/{i}-x" for i in self.listed)
+        return self.pages.get(url.rsplit("/", 1)[1])
+
+    def notion(self, method, path, body):
+        if self.fail_notion:
+            raise RuntimeError("Notion HTTP 503")
+        if path == "/pages":
+            self.rows.append(body["properties"])
+            return {"id": "p"}
+        conds = body["filter"]["and"]
+        lo = next((c["date"]["on_or_after"] for c in conds if "on_or_after" in c.get("date", {})), "0")
+        hi = next((c["date"]["on_or_before"] for c in conds if "on_or_before" in c.get("date", {})), "9")
+        return {"results": [{"properties": {"タスク名": {"title": [{"plain_text": r["タスク名"]["title"][0]["text"]["content"]}]}}}
+                            for r in self.rows if lo <= r["期限日"]["date"]["start"] <= hi]}
+
+    def add(self, aid, body):
+        self.listed.append(aid)
+        self.pages[aid] = art(body)
+
+    def banked(self, days, **kw):
+        t = (NOW.astimezone(rt.PT) + timedelta(days=days)).replace(hour=23, minute=59).astimezone(timezone.utc)
+        return {"id": "e1", "kind": "reset", "resetType": "banked", "usableUntil": t.strftime("%Y-%m-%dT%H:%M:%SZ"), **kw}
+
+
+class TestFlow(Base):
+    def test_official_creates_once(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        self.assertEqual([rt.main(), rt.main()], [0, 0])
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
+        self.assertEqual(self.rows[0]["タスク名"]["title"][0]["text"]["content"], "Claude無料リセットを使う")
+
+    def test_official_then_tracker_and_reverse(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        rt.main()
+        self.events["e1"] = self.banked(3)
+        rt.main()
+        self.assertEqual(len(self.rows), 1)
+
+    def test_tracker_only(self):
+        self.events["e1"] = self.banked(3)
+        rt.main()
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        rt.main()
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 0))   # LINE は release_watch 本体の役目
+
+    def test_plan_deadline(self):
+        far = self.banked(80)["usableUntil"]
+        self.events["e1"] = self.banked(3, resetCoverage="fable", usableUntil=None, bankedDeadlines=[
+            {"scope": "Pro + Team", "usableUntil": self.banked(5)["usableUntil"]}, {"scope": "Max, Ultra", "usableUntil": far}])
+        rt.main()
+        due = datetime.fromisoformat(far.replace("Z", "+00:00")).astimezone(rw.JST).date() - timedelta(days=1)
+        self.assertEqual(self.rows[0]["期限日"]["date"]["start"], due.isoformat())
+        self.assertIn("Fable", self.rows[0]["タスク名"]["title"][0]["text"]["content"])
+
+    def test_fable_and_full_same_deadline_are_two(self):
+        self.add("200", HOLIDAY.format(pt_text(9)))
+        self.events["e1"] = self.banked(9, resetCoverage="fable")
+        rt.main()
+        self.assertEqual(len(self.rows), 2)
+
+    def test_not_filed(self):
+        self.events["e1"] = self.banked(-2)                                    # 期限切れ
+        self.events["e2"] = {"id": "e2", "kind": "reset"}                      # その場のリセット
+        self.add("200", "Your weekly limits still reset on their usual day. Limit resets are given occasionally.")
+        self.add("201", "How to export your data by December 24.")
+        self.assertEqual(rt.main(), 0)
+        self.assertEqual(self.rows, [])
+
+    def test_unknown_deadline(self):
+        self.add("200", "Eligible users get one free limit reset to use.")
+        rt.main()
+        self.assertEqual(len(self.rows), 1)
+        self.assertIn("読み取れなかった", self.rows[0]["概要"]["rich_text"][0]["text"]["content"])
+
+    def test_known_article_updated(self):
+        self.pages["100"] = art(HOLIDAY.format(pt_text(6)))
+        rt.main()
+        self.assertEqual(len(self.rows), 1)
+
+
+class TestFailure(Base):
+    def test_notion_down_then_recovers(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        self.fail_notion = True
+        self.assertEqual(rt.main(), 4)
+        self.fail_notion = False
+        self.assertEqual(rt.main(), 0)
+        self.assertEqual(len(self.rows), 1)
+
+    def test_state_lost_push(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        with open(self.state, encoding="utf-8") as f:
+            saved = json.load(f)
+        rt.main()
+        self.write(saved)                                                      # 控えの push が失敗したのと同じ
+        rt.main()
+        self.assertEqual(len(self.rows), 1)
+
+    def test_article_unreadable_retried(self):
+        self.listed.append("200")
+        rt.main()
+        self.pages["200"] = art(HOLIDAY.format(pt_text(3)))
+        rt.main()
+        self.assertEqual(len(self.rows), 1)
+
+    def test_shape_and_read_failure(self):
+        self.listed = []
+        self.assertEqual([rt.main(), rt.main(), rt.main()], [0, 4, 4])         # 形の変化は2回目から赤
+        self.assertEqual(len(self.lines), 1)                                   # LINE は1回だけ
+        self.listed = None
+        self.assertEqual([rt.main() for _ in range(6)], [0] * 5 + [4])         # 通信の失敗は6回目から赤
+
+    def test_broken_state_is_red(self):
+        for bad in ("", "{}", '{"articles": [], "watch": ["1"], "done": ["1"]}'):
+            with open(self.state, "w", encoding="utf-8") as f:
+                f.write(bad)
+            self.assertEqual(rt.main(), 1)
+
+    def test_dry_run_writes_nothing(self):
+        self.add("200", HOLIDAY.format(pt_text(3)))
+        with open(self.state, encoding="utf-8") as f:
+            before = f.read()
+        os.environ["DRY_RUN"] = "1"
+        rt.main()
+        with open(self.state, encoding="utf-8") as f:
+            self.assertEqual(f.read(), before)
+        self.assertEqual(self.rows, [])
+
+
+class TestParse(unittest.TestCase):
+    def test_real_sentences(self):
+        now = datetime(2026, 12, 22, tzinfo=timezone.utc)
+        g = rt.grant_from_article(HOLIDAY.format("December 24 at 11:59pm PT"), now)
+        self.assertEqual([d.astimezone(rw.JST).strftime("%Y-%m-%d %H:%M") for d in g["deadlines"]], ["2026-12-25 16:59"])
+        self.assertFalse(g["fable"])
+        g = rt.grant_from_article("You get one reset. Use the reset by January 5 at 2:00 pm PT.", now)
+        self.assertEqual(g["deadlines"][0].year, 2027)                         # 年またぎ
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)
