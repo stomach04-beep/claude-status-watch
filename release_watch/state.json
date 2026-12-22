@@ -24,6 +24,7 @@
       "auto-mode-changes-february-16",
       "better-time-estimates",
       "choose-claude-duet-model-on-more-plans",
+      "claude-code-advisor-turns-off-by-default",
       "claude-finds-verification-codes",
       "claude-opus-5-6-and-sonnet-5-6",
       "claude-opus-5-6-data-retention",
@@ -32,11 +33,10 @@
       "files-now-work-with-connectors",
       "mcp-tool-images-on-the-messages-api",
       "personal-finance-privacy-mode",
-      "project-tags-is-now-generally-available",
+      "projects-can-message-each-other",
       "proxy-for-self-hosted-claude-code",
       "saved-logins-for-browser-tasks",
       "secure-form-pins-and-api-keys",
-      "skills-from-mcp-servers-are-generally-available",
       "structured-outputs-v2",
       "thinking-summaries-no-longer-stream"
     ]
@@ -63,7 +63,8 @@
       "2095967323412930677",
       "2102438800836489554",
       "2119873095129550880",
-      "2120275296637321476"
+      "2120275296637321476",
+      "2135099285721289000"
     ]
   }
 }
