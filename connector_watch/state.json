@@ -64,6 +64,7 @@
   "agility-cms-connector",
   "agri-mcp-tcit-cl",
   "ahrefs",
+  "ahrefs-skills-automations-app",
   "ai-adoption",
   "ai-crm-by-makebox",
   "ai-firstify",
@@ -74,6 +75,7 @@
   "ai-producer-by-opusclip-connector",
   "ai-school-by-makebox",
   "ai-search-visibility-by-markifact",
+  "ai-social-hub-by-makebox",
   "ai-video-enhancer-studio",
   "aiera",
   "aikido",
@@ -138,6 +140,7 @@
   "apptweak-api-apptweak",
   "appwrite",
   "aptus-ai-nextos",
+  "aqua",
   "arag-spain-insurance",
   "arca-life-sciences",
   "archera",
@@ -266,6 +269,7 @@
   "blender",
   "bling-mcp",
   "blockchainquery",
+  "blockworks",
   "bloodwork",
   "bloomberg-law",
   "blueconic",
@@ -532,6 +536,7 @@
   "data",
   "data-agent-kit-starter-pack",
   "data-engineering",
+  "data-studio-skills-automations-app",
   "databases-on-aws",
   "databricks",
   "databricks-connector",
@@ -559,6 +564,7 @@
   "deepeval",
   "deepip",
   "deepl",
+  "deepline",
   "defense-com-threat-analysis",
   "definely",
   "delegating-to-agents",
@@ -568,6 +574,7 @@
   "deploy-on-aws",
   "descope",
   "descript",
+  "descript-descriptinc",
   "descrybe",
   "design",
   "desktop-commander",
@@ -822,6 +829,7 @@
   "google-calendar",
   "google-compute-engine",
   "google-docs",
+  "google-docs-skills-automations-app",
   "google-drive",
   "google-merchant-center-automations-app",
   "google-merchant-center-by-markifact",
@@ -903,6 +911,7 @@
   "hostinger-connector",
   "hubspot",
   "hubspot-sales",
+  "hubspot-skills-automations-app",
   "hubstaff",
   "hugging-face",
   "huggingface-skills",
@@ -1205,6 +1214,7 @@
   "mermaid-chart",
   "meshy",
   "meta-ads-by-markifact",
+  "meta-ads-skills-automations-app",
   "meta-ads-skills-by-paidsync-ai",
   "meta-vr",
   "metabase",
@@ -1418,6 +1428,8 @@
   "patsnap-ip-plugin",
   "paxton-legal-research",
   "paybooc-shopping-rewards",
+  "paycor-wise-assistant",
+  "paycor-wise-assistant-paycorinc",
   "payhawk",
   "paypal",
   "paypal-connector",
@@ -1500,6 +1512,7 @@
   "postiz",
   "postman",
   "postman-connector",
+  "power-bi-skills-automations-app",
   "powerpoint-by-anthropic",
   "pr-review-toolkit",
   "prefect",
@@ -1589,6 +1602,7 @@
   "ramp-data",
   "rampify",
   "rapid7-bulk-export",
+  "rapid7-platform-mcp",
   "ratehub-mortgage",
   "ravendb",
   "ravio-mcp",
@@ -1724,6 +1738,7 @@
   "semgrep",
   "semgrep-guardian",
   "semrush",
+  "semrush-skills-automations-app",
   "send",
   "sendcloud-mcp",
   "senior-digital-skills-class",
@@ -1924,6 +1939,7 @@
   "third-bridge",
   "thoughtspot-spotter",
   "thoughtspot-spottercode",
+  "threads-insights-automations-app",
   "threejs-3d-viewer",
   "thumbtack",
   "thunderphone",
@@ -1940,6 +1956,7 @@
   "tineo",
   "tines",
   "tines-3b",
+  "tiniest-cloud",
   "tinydot",
   "tinyfish",
   "tinyfish-connector",
@@ -2098,6 +2115,7 @@
   "wflow",
   "what-if-explorer",
   "whatagraph-marketing",
+  "whatsapp-business-skills-automations-app",
   "whenever",
   "whimsical",
   "wiley-scholar-gateway",
@@ -2201,14 +2219,141 @@
   "zsky",
   "zyte-web-data"
  ],
- "pending": [],
+ "pending": [
+  {
+   "slug": "ahrefs-skills-automations-app",
+   "name": "Ahrefs Skills - Automations.app",
+   "desc": "Twelve read-only Agent Skills for Ahrefs SEO research, Site Explorer, Keywords Explorer, Site Audit, Rank Tracker, backlink analysis, content gaps, and reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "ai-social-hub-by-makebox",
+   "name": "AI Social Hub & CRM by MakeBox",
+   "desc": "Social media planner and CRM for Instagram, Facebook, TikTok, YouTube, LinkedIn, Pinterest, Threads, X, Google Business Profile and Telegram. Create content drafts, review schedules, find contacts and conversations, manage deals and book appointments. Connect a MakeBox or compatible GoHighLevel location. MCP subscription required; supported actions depend on provider and permissions.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "aqua",
+   "name": "Aqua",
+   "desc": "AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow that takes a new project from idea, or an existing codebase, to shipped features: adaptation of existing code or stack research, deployment setup and cold start, toolkit and agents, then a feature loop built on GitHub Spec Kit, Ponytail and security skills.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "blockworks",
+   "name": "Blockworks",
+   "desc": "Crypto research and market data from Blockworks: search research, news and governance documents, query asset, protocol and market datasets, read Blockworks' monitoring coverage of industry developments, and read your watchlists.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "data-studio-skills-automations-app",
+   "name": "Data Studio Skills - Automations.app",
+   "desc": "Build and audit Google Data Studio (formerly Looker Studio) dashboards with skills for GA4, Search Console, Google Sheets, BigQuery, calculated fields, blends, filters, and secure report sharing.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "deepline",
+   "name": "Deepline",
+   "desc": "Find prospects, enrich work contacts and automate GTM workflows. Track account signals like hiring, funding and company news. Plan comparisons may promote Deepline’s paid plans. Your sending platform’s unsubscribe rules apply to outreach.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "descript-descriptinc",
+   "name": "Descript",
+   "desc": "Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "google-docs-skills-automations-app",
+   "name": "Google Docs Skills - Automations.app",
+   "desc": "12 Google Docs skills for briefs, SOPs, templates, meeting notes, client reports, tabs, review, sharing, accessibility, and read-only Docs API planning.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "hubspot-skills-automations-app",
+   "name": "HubSpot Skills - Automations.app",
+   "desc": "Agent Skills for HubSpot CRM, lifecycle stages, audience segmentation, marketing email, campaigns, workflows, sales pipelines, Service Hub tickets, and revenue reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "meta-ads-skills-automations-app",
+   "name": "Meta Ads Skills - Automations.app",
+   "desc": "Twelve AI agent skills for cross-platform Meta advertising: Business Portfolio, Facebook and Instagram placements, creative QA, Meta Pixel and Conversions API, catalog ads, lead quality, attribution, and experiments.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "paycor-wise-assistant",
+   "name": "Paycor WISE Assistant",
+   "desc": "Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete Paycor workflow tasks, find workforce insights,…",
+   "kind": "コネクタ",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "paycor-wise-assistant-paycorinc",
+   "name": "Paycor WISE Assistant",
+   "desc": "Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete common Paycor workflow tasks, find workforce insights, and answer HR and payroll questions.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "power-bi-skills-automations-app",
+   "name": "Power BI Skills - Automations.app",
+   "desc": "Agent Skills for Power BI semantic models, DAX, Power Query, refresh, security, report design, performance, governance, and marketing analytics.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "rapid7-platform-mcp",
+   "name": "Rapid7 Platform MCP",
+   "desc": "The MCP for the Rapid7 platform",
+   "kind": "コネクタ",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "semrush-skills-automations-app",
+   "name": "Semrush Skills - Automations.app",
+   "desc": "Plan Semrush SEO workflows for keyword research, competitor analysis, technical audits, rank tracking, backlinks, content optimization, reporting, and API cost review.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "threads-insights-automations-app",
+   "name": "Threads Insights - Automations.app",
+   "desc": "Threads analytics skills for post and account insights, follower growth, audience breakdowns, link attribution, content testing, and organic performance reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "tiniest-cloud",
+   "name": "Tiniest Cloud",
+   "desc": "Build and put unlimited apps, websites, dashboards and reports online, free and secure, right from Claude with the Tiniest Cloud connector. Each one comes with sign-in, a database, realtime, push notifications, scheduled jobs and AI built in, with no server to set up.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "whatsapp-business-skills-automations-app",
+   "name": "WhatsApp Business Skills - Automations.app",
+   "desc": "Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-22"
+  }
+ ],
  "last_digest": "2026-12-21",
  "baseline": "2026-12-14",
  "translate": {
   "date": "2026-12-21",
   "calls": 1
  },
- "total": 2198,
+ "total": 2216,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
