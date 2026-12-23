@@ -72,7 +72,17 @@ def _get(url: str, token: str = "") -> bytes:
 
 def fetch_board(gist_id: str, token: str = "") -> dict:
     """Gist から papertrade_dashboard.json を読んで dict で返す。
+    先に生ファイルの URL を読む。API の「名無しは1時間60回」の枠（同じ IP の他人と共有）を使わないため。
+    枠が尽きると 403 が最長1時間続き、取り直しでは直らない（2026-12-23 実測）。
+    Actions の自動の鍵（github.token）は Gist を読む権限が無く必ず 403 になるので、ワークフローから渡さない。
+    生ファイルが読めなければ API に回る。
     API の応答は1MBを超える中身を切る（truncated）ので、そのときは raw_url から全文を取り直す"""
+    owner = _clean(os.environ.get("GITHUB_REPOSITORY_OWNER", ""))   # Actions が自動で入れる（Gist の持ち主と同じ）
+    if owner:
+        try:
+            return json.loads(_get(f"https://gist.githubusercontent.com/{owner}/{gist_id}/raw/{GIST_FILE}").decode("utf-8"))
+        except Exception as e:  # noqa: BLE001  URL・ID は出さず、種類と番号だけ
+            _log(f"Gist の生ファイルを読めない（{_err_kind(e)}）。API で読む")
     meta = json.loads(_get(f"https://api.github.com/gists/{gist_id}", token).decode("utf-8"))
     f = (meta.get("files") or {}).get(GIST_FILE)
     if not f:
