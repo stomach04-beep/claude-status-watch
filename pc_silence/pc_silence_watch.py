@@ -24,6 +24,7 @@ import argparse
 import json
 import os
 import sys
+import time as _time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, time, timedelta, timezone
@@ -34,6 +35,9 @@ JST = timezone(timedelta(hours=9))
 
 GIST_FILE = "papertrade_dashboard.json"     # PC の dashboard.py の GIST_JSON_FILENAME と同じ名前
 HTTP_TIMEOUT_SEC = 60
+# Gist の API は一時的に 403/429/5xx を返すことがある（2026-12-16・22・23 に「Gist を読めません: HTTPError」で赤）。
+# 公開ランナーからの匿名呼び出しは同じ IP の他人と枠を分け合うため。少し待って取り直す
+FETCH_WAITS_SEC = (15, 45)
 
 # 鳴らしてよい時間帯（日本時間）。始まりはスマホの通知の最初の枠（07:30）より後＝スマホが先に鳴る。
 # 終わりは引けの判定（15:25）の手前。それより後に知らせても、その日の売買には間に合わない
@@ -79,6 +83,30 @@ def fetch_board(gist_id: str, token: str = "") -> dict:
     return json.loads(text)
 
 
+def _err_kind(e: Exception) -> str:
+    """ログ用に例外の種類と HTTP の番号だけを返す（URL・Gist の ID・本文は出さない＝公開ログ）"""
+    code = getattr(e, "code", None)
+    return f"{type(e).__name__} {code}" if code else type(e).__name__
+
+
+def fetch_board_retry(gist_id: str, token: str = "", waits=FETCH_WAITS_SEC, sleep=_time.sleep) -> dict:
+    """fetch_board を、失敗したら waits の秒数だけ待って取り直す。最後まで読めなければ最後の例外を上へ"""
+    for i in range(len(waits) + 1):
+        try:
+            return fetch_board(gist_id, token)
+        except Exception as e:  # noqa: BLE001
+            if i >= len(waits):
+                raise
+            _log(f"Gist の読み込みに失敗（{_err_kind(e)}）。{waits[i]} 秒後に取り直す")
+            sleep(waits[i])
+    raise RuntimeError("unreachable")
+
+
+def in_window(now: datetime) -> bool:
+    """鳴らしてよい時間帯（日本時間）の中か"""
+    return WINDOW_FROM <= now.time() < WINDOW_UNTIL
+
+
 def parse_jst(raw: str) -> datetime | None:
     """'2026-12-14T14:10:37+0900' の形（PC の dashboard.py が書く形）を日本時間の datetime に。読めなければ None"""
     if not raw:
@@ -110,7 +138,7 @@ def is_trading_day(today: date, board: dict) -> tuple[bool, str]:
 def decide(now: datetime, board: dict, state: dict) -> tuple[bool, str]:
     """鳴らすか（純関数）。戻り値: (鳴らすか, ログ用の理由)"""
     today = now.date()
-    if not (WINDOW_FROM <= now.time() < WINDOW_UNTIL):
+    if not in_window(now):
         return False, f"窓の外（{WINDOW_FROM:%H:%M}〜{WINDOW_UNTIL:%H:%M} だけ見る）"
     trading, how = is_trading_day(today, board)
     if not trading:
@@ -178,10 +206,15 @@ def main(argv=None) -> int:
     now = datetime.now(JST)
     if a.now:
         now = datetime.fromisoformat(a.now).replace(tzinfo=JST)
+    # 窓の外で起動した回（schedule の遅れで夕方・夜に動く回が多い）は Gist を読まずに終える。
+    # 以前は先に Gist を読んでいたので、どうせ鳴らさない回でも Gist の一時的な失敗で赤になっていた
+    if not a.test and not in_window(now):
+        _log(f"鳴らさない: 窓の外（{WINDOW_FROM:%H:%M}〜{WINDOW_UNTIL:%H:%M} だけ見る）")
+        return 0
     try:
-        board = fetch_board(gist_id, _clean(os.environ.get("GITHUB_TOKEN", "")))
-    except Exception as e:  # noqa: BLE001  読めない＝見張れない。原文は種類だけ出す（公開ログ）
-        _log(f"Gist を読めません: {type(e).__name__}")
+        board = fetch_board_retry(gist_id, _clean(os.environ.get("GITHUB_TOKEN", "")))
+    except Exception as e:  # noqa: BLE001  読めない＝見張れない。原文は種類と番号だけ出す（公開ログ）
+        _log(f"Gist を読めません: {_err_kind(e)}")
         return 1
     state = load_state()
     if a.test:

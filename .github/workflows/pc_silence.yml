@@ -8,7 +8,7 @@ name: "PC Silence Watch (平日朝・自宅PCから模擬売買の状態が届�
 #             ログにも通知にも出さない。Gist の ID は Secret（PAPERTRADE_DASH_GIST_ID）。
 # 【時刻】schedule は朝でも数時間遅れる・間引かれる（2026-11〜12 実測：平日 06:30〜08:20 に動いた日は20日中7日）。
 #         同じ判定を何度回しても1日1回しか送らないので、cron を朝〜昼に複数置いて取りこぼしを減らす。
-#         鳴らす窓（07:40〜15:20 JST）の外で起動した回は何もしない。
+#         鳴らす窓（07:40〜15:20 JST）の外で起動した回は Gist も読まずに何もしない（2026-12-23 修正）。
 # AI 呼び出しなし・依存パッケージなし。公開リポなので Actions の無料枠は消費しない。
 
 on:
@@ -44,7 +44,7 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8   # Gist の取り直し（最大3回・待ち計60秒）が入っても収まるように
     env:
       PYTHONIOENCODING: utf-8
       TZ: Asia/Tokyo

@@ -55,6 +55,31 @@ def main():
     r.append(check("08:20 前は手売りの案内なし", "手で売って" in m1, False))
     r.append(check("08:20 後は手売りの案内あり", "手で売って" in m2, True))
     r.append(check("最後の便りの時刻が入る", "12/11 15:40" in m2, True))
+    # Gist の一時的な失敗は取り直す（2026-12-16・22・23 の赤の対策）
+    orig = w.fetch_board
+    calls = []
+
+    def flaky(gid, tok=""):
+        calls.append(1)
+        if len(calls) < 3:
+            raise RuntimeError("一時的な失敗")
+        return BOARD_FRI
+    w.fetch_board = flaky
+    try:
+        got = w.fetch_board_retry("x", waits=(0, 0), sleep=lambda s: None)
+        r.append(check("2回失敗しても3回目で読めれば使う", (got is BOARD_FRI, len(calls)), (True, 3)))
+        calls.clear()
+        w.fetch_board = lambda gid, tok="": (_ for _ in ()).throw(RuntimeError("ずっと失敗"))
+        try:
+            w.fetch_board_retry("x", waits=(0, 0), sleep=lambda s: None)
+            r.append(check("ずっと読めなければ例外", False, True))
+        except RuntimeError:
+            r.append(check("ずっと読めなければ例外", True, True))
+        # 窓の外の回は Gist を読まずに 0 で終える（読もうとしたら例外で 1 になる）
+        os.environ["PAPERTRADE_DASH_GIST_ID"] = "dummy"
+        r.append(check("窓の外は Gist を読まずに正常終了", w.main(["--now", "2026-12-14T19:00"]), 0))
+    finally:
+        w.fetch_board = orig
     print(f"{sum(r)}/{len(r)} 合格")
     return 0 if all(r) else 1
 
