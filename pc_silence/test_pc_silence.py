@@ -1,4 +1,5 @@
 """pc_silence_watch の判定の試験（通信しない）。実行: python -X utf8 pc_silence/test_pc_silence.py"""
+import json
 import os
 import sys
 from datetime import datetime
@@ -80,6 +81,31 @@ def main():
         r.append(check("窓の外は Gist を読まずに正常終了", w.main(["--now", "2026-12-14T19:00"]), 0))
     finally:
         w.fetch_board = orig
+    # 生ファイルを先に読み、だめなら API に回る（2026-12-23 の 403 の対策）
+    orig_get, orig_owner = w._get, os.environ.get("GITHUB_REPOSITORY_OWNER")
+    os.environ["GITHUB_REPOSITORY_OWNER"] = "owner"
+    urls = []
+
+    def fake_get(url, token="", raw_ok=True):
+        urls.append(url.split("/")[2])
+        if "gist.githubusercontent.com" in url:
+            if not raw_ok:
+                raise RuntimeError("生ファイルが読めない")
+            return json.dumps(BOARD_FRI).encode("utf-8")
+        return json.dumps({"files": {w.GIST_FILE: {"content": json.dumps(BOARD_FRI)}}}).encode("utf-8")
+    try:
+        w._get = fake_get
+        r.append(check("生ファイルが読めれば API を使わない", (w.fetch_board("x"), urls), (BOARD_FRI, ["gist.githubusercontent.com"])))
+        urls.clear()
+        w._get = lambda url, token="": fake_get(url, token, raw_ok=False)
+        r.append(check("生ファイルがだめなら API で読む", (w.fetch_board("x"), urls),
+                       (BOARD_FRI, ["gist.githubusercontent.com", "api.github.com"])))
+    finally:
+        w._get = orig_get
+        if orig_owner is None:
+            os.environ.pop("GITHUB_REPOSITORY_OWNER", None)
+        else:
+            os.environ["GITHUB_REPOSITORY_OWNER"] = orig_owner
     print(f"{sum(r)}/{len(r)} 合格")
     return 0 if all(r) else 1
 
