@@ -13,6 +13,8 @@
   "abacum-ai",
   "abency",
   "ableton-knowledge",
+  "abo-fles",
+  "abo-fles-pane",
   "accessfy-accessibility-checker-wcag-2-2",
   "accuweather",
   "activecampaign",
@@ -126,6 +128,7 @@
   "anju-singapore-property-search",
   "anrok",
   "answering-service-care",
+  "antwork",
   "anythingmcp",
   "apify",
   "apify-773fbb",
@@ -153,6 +156,7 @@
   "asana-connector",
   "ashby",
   "ask-analytics",
+  "ask-vazen",
   "asospy",
   "assemble-pro",
   "astravue",
@@ -222,6 +226,7 @@
   "base44-connector",
   "basic-money",
   "basic-music",
+  "baton",
   "beautiful-ai",
   "beautiful-ai-v2",
   "beckett",
@@ -278,7 +283,9 @@
   "boldtrail",
   "boldtrail-backoffice",
   "bolna",
+  "bolta-for-social-media-checks",
   "boltz",
+  "bondery",
   "bonsai",
   "bonusly",
   "booking",
@@ -309,6 +316,7 @@
   "brisk-teaching",
   "bronto",
   "browser-use",
+  "bruno",
   "bubble-mcp",
   "buffer",
   "build-with-wordpress",
@@ -327,6 +335,7 @@
   "candid",
   "canva",
   "canva-connector",
+  "canva-design-skills-automations-app",
   "capital-group",
   "carbonarc",
   "carbone-skill",
@@ -393,6 +402,7 @@
   "claude-for-financial-advisors",
   "claude-for-manufacturing",
   "claude-for-msft-365-install",
+  "claude-md-composer",
   "claude-md-management",
   "claude-motion-to-mirage",
   "claude-opus-4-5-migration",
@@ -426,6 +436,7 @@
   "cloverleaf",
   "cloze",
   "clutch",
+  "cmo-studio",
   "cms-coverage",
   "cna-mcp",
   "cobrief",
@@ -499,7 +510,9 @@
   "coursera",
   "courtlistener",
   "courtroom5",
+  "cowork-memory",
   "cowork-plugin-management",
+  "cowork-session-fixer",
   "craft",
   "craft-io",
   "creparser-deal-review",
@@ -556,6 +569,7 @@
   "dataverse",
   "dataverse-connector",
   "day-ai",
+  "dazzer",
   "db-fa-mcp",
   "dbt",
   "dealpuffin",
@@ -579,6 +593,7 @@
   "design",
   "desktop-commander",
   "desktop-commander-connector",
+  "desktop-steward",
   "devexpress-blazor-components",
   "devexpress-office-pdf-file-api",
   "devrev",
@@ -592,6 +607,7 @@
   "directbooker",
   "discord",
   "display-video-360-by-markifact",
+  "display-video-360-skills-automations-app",
   "dnb-risk-analytics",
   "docfarm",
   "docling-mcp",
@@ -623,6 +639,7 @@
   "dx-reporting",
   "dx-winforms",
   "dx-xaf",
+  "dynamicwhere-ex",
   "dynatrace",
   "dynatrace-mcp-server",
   "e2e",
@@ -655,6 +672,8 @@
   "energy-aspects",
   "engineering",
   "engineering-spikes",
+  "enginy",
+  "eno-vn",
   "enrichley",
   "enrichr-mcp-server",
   "entendre",
@@ -746,6 +765,7 @@
   "floot-mcp-updated",
   "flourish-financial",
   "flourish-studio",
+  "flume",
   "flybest-hotels-ai-travel-booking",
   "fmp",
   "folder",
@@ -795,11 +815,13 @@
   "getsearchablepdf",
   "getsearchablepdf-connector",
   "getty-images",
+  "getwhys",
   "getyourguide",
   "gift-finder-by-supraise",
   "giscloud",
   "gitbook",
   "github",
+  "github-cli-health-check",
   "github-seo-skill-by-devkind",
   "gitkraken",
   "gitlab",
@@ -982,6 +1004,7 @@
   "ip-author",
   "ip-legal",
   "ipgeolocation-io-mcp-server",
+  "iquota-hotels",
   "ironclad",
   "ironflock",
   "ironflock-connector",
@@ -1021,13 +1044,16 @@
   "kauneonga",
   "keel",
   "keenable",
+  "kemory-plugin",
   "kepler",
   "ketryx",
   "keyword-research-by-markifact",
+  "keyword-research-skills-automations-app",
   "kick-co",
   "kindora-funder-discovery",
   "kit-mcp",
   "kiteworks-mcp-server",
+  "kitscout",
   "kiwi-com",
   "klaviyo",
   "klaviyo-skills-automations-app",
@@ -1041,6 +1067,7 @@
   "kolena-connector",
   "kombai",
   "kotlin-lsp",
+  "kotlin-lsp-msapps-mobile",
   "kowalah",
   "kpler",
   "krea",
@@ -1136,6 +1163,7 @@
   "lumen",
   "lumin",
   "lumin-82219f",
+  "lumnia",
   "lumonic",
   "lunarcrush",
   "lusha",
@@ -1145,6 +1173,7 @@
   "lz-virtual-mail",
   "m2immoneuf",
   "mabl",
+  "mac-disk-cleaner",
   "macaly-cloud",
   "macos-mcp",
   "macrobond-ai-datafeed-mcp",
@@ -1188,6 +1217,7 @@
   "mdn",
   "medidata",
   "medidata-connector",
+  "meerko",
   "meetgeek",
   "meeting-ai",
   "meeting-ai-connector",
@@ -1221,7 +1251,9 @@
   "metabase-unofficial-community",
   "metal",
   "metaview",
+  "methodseal",
   "metricool-social-media-management",
+  "metricool-social-media-management-metricool",
   "mgdb",
   "mgt-quoting",
   "microsoft-365",
@@ -1328,6 +1360,7 @@
   "noteplan",
   "notion",
   "notion-connector",
+  "notion-memory",
   "notra",
   "novasol",
   "novu",
@@ -1347,10 +1380,12 @@
   "nvidia-skills",
   "oak-national-academy",
   "oak-national-academy-connector",
+  "og-ads-manager",
   "oilpriceapi-oil-gas-commodity-prices",
   "okx-global-atk-simple",
   "omega-point",
   "omni-analytics",
+  "omnicasa",
   "omnisend-mcp",
   "onchaindiligence",
   "onepay",
@@ -1403,6 +1438,7 @@
   "owkin",
   "owkin-connector",
   "oxford-economics",
+  "oxylabs-web-api",
   "paddle",
   "padlet-mcp",
   "page2ai",
@@ -1411,6 +1447,7 @@
   "pagesjaunes",
   "paidsync",
   "paidsync-ads-skills",
+  "palmate",
   "pan-secure-ai-agents",
   "pandadoc",
   "pandadoc-connector",
@@ -1514,6 +1551,7 @@
   "postman-connector",
   "power-bi-skills-automations-app",
   "powerpoint-by-anthropic",
+  "ppc-paid-media-skills-automations-app",
   "pr-review-toolkit",
   "prefect",
   "preset-cli-skills",
@@ -1572,6 +1610,7 @@
   "qodo-skills",
   "qodo-standards",
   "qonto",
+  "qrp",
   "qt-development-skills",
   "qualia-connect",
   "quality-supervisor",
@@ -1679,8 +1718,10 @@
   "rootly",
   "rootly-connector",
   "rootly-rootlyhq",
+  "rpg-maker-helper-by-oasis-b",
   "rsvpify",
   "rt-request-tracker",
+  "rtl-chat-fixer",
   "ruby-lsp",
   "rula",
   "runpod",
@@ -1717,6 +1758,7 @@
   "sapui5-mcp-server",
   "save-to-spotify",
   "savri",
+  "saypage",
   "sazabi",
   "scalable-capital",
   "scandit-sdk",
@@ -1786,6 +1828,7 @@
   "sitelas",
   "sketch",
   "sketchup",
+  "skill-campfire",
   "skill-creator",
   "slack",
   "slack-connector",
@@ -1818,6 +1861,7 @@
   "sonatype-guide",
   "song-generator",
   "sonos-mcp",
+  "sosa-governor",
   "sourcegraph",
   "sourcegraph-connector",
   "sp-global",
@@ -1863,6 +1907,7 @@
   "stripe-connector",
   "stub",
   "stubhub",
+  "studytote",
   "stytch",
   "subbly",
   "subbly-ecommerce-toolkit",
@@ -1898,6 +1943,7 @@
   "swagger",
   "swagger-contract-testing",
   "swift-lsp",
+  "swift-lsp-msapps-mobile",
   "sybill",
   "synapse",
   "synapse-org",
@@ -1967,6 +2013,8 @@
   "todoist",
   "toffu",
   "togetherai-skills",
+  "toggl-time-tracker",
+  "token-efficiency-audit",
   "tomba-mcp-server",
   "tomorrow-io-weather-mcp-app",
   "tomtom-maps",
@@ -2080,6 +2128,7 @@
   "visier",
   "vistaprint",
   "vital-care-finder",
+  "vm-disk-cleanup",
   "vocal-remover",
   "voice-cleaner",
   "voiceflow",
@@ -2123,9 +2172,17 @@
   "windows-mcp",
   "windsor-ai",
   "windsor-ai-connector",
+  "windsor-ai-for-crm",
+  "windsor-ai-for-e-commerce",
+  "windsor-ai-for-finance",
+  "windsor-ai-for-organic-traffic",
   "windsor-ai-for-paid-media",
+  "windsor-ai-for-paid-media-windsor-ai",
+  "windsor-ai-for-search-ads",
+  "windsor-ai-for-social-ads",
   "windsor-ai-for-social-media",
   "windsor-ai-for-social-media-connector",
+  "windsor-ai-for-youtube-video",
   "wingify",
   "wingspan",
   "wisdom",
@@ -2141,6 +2198,7 @@
   "word-by-anthropic",
   "wordpress-com",
   "wordpress-lead-generation-cro-automations-app",
+  "wordpress-mcp",
   "workable",
   "workato",
   "workday",
@@ -2156,10 +2214,12 @@
   "wyndham-hotels",
   "x-ads-automations-app",
   "x-ads-by-markifact",
+  "x-content-intelligence",
   "xata",
   "xero",
   "xmemo",
   "xo-medtech",
+  "xsolla-ai-toolkit",
   "xtiles",
   "xweather-api-maps",
   "yardi-deal-manager",
@@ -2169,6 +2229,7 @@
   "youdotcom-agent-skills",
   "youtrack",
   "youtube-analytics-automations-app",
+  "youtube-transcriber",
   "zacks-data",
   "zapier",
   "zapier-connector",
@@ -2176,6 +2237,7 @@
   "zapier-for-home-services",
   "zapier-for-real-estate",
   "zapier-for-sales",
+  "zebra-bi",
   "zeeg",
   "zendesk-mcp-bridge",
   "zilliz",
@@ -2345,6 +2407,438 @@
    "desc": "Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability.",
    "kind": "プラグイン",
    "first_seen": "2026-12-22"
+  },
+  {
+   "slug": "abo-fles",
+   "name": "Abo Fles",
+   "desc": "Picks the right Claude model and effort for every subagent, so cheap jobs stop running on expensive settings. Haiku reads, Sonnet checks, Opus builds, and each task ends with a receipt in real tokens and dollars. Includes specialist reviewers, a question judge, a git guard and a work memo.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "abo-fles-pane",
+   "name": "Abo Fles Pane",
+   "desc": "A pane beside your chat for Abo Fles: what to do next, what is running, where you left off, what every agent cost, your part of the weekly limit, and an editor for every setting. Companion of the Abo Fles plugin, which it needs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "antwork",
+   "name": "Antwork",
+   "desc": "Plan, draft, schedule and publish across 14 networks from chat: Instagram, TikTok, LinkedIn, YouTube, X, Facebook, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, Slack and Google Business Profile. Free plan, OAuth sign-in, no API key. Adds skills for content calendars, repurposing one piece across platforms, campaigns, post ideas, variations on what went viral, brand voice, analytics and audits, plus 5 audit agents.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "ask-vazen",
+   "name": "Ask Vazen",
+   "desc": "Conversational analytics on your Vazen retail data: shelf, sales and shopper data.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "baton",
+   "name": "Baton",
+   "desc": "Persistent memory for long-running work: tasks, decisions and next steps survive between Claude Code sessions. Runs in Claude Code (terminal, IDE, the desktop app's Code tab); in a claude.ai chat the hooks do not load. Every task is a folder with a logbook, and four local hooks keep it that way: a session opens on the board of what is whose move, a turn that leaves this session's work unrecorded is handed back, a message that names a task brings up its record (and a long session is told to",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "bolta-for-social-media-checks",
+   "name": "Bolta for Social Media checks",
+   "desc": "Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "bondery",
+   "name": "Bondery",
+   "desc": "A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "bruno",
+   "name": "Bruno",
+   "desc": "Discover, inspect, edit, and run your Bruno API collections from Claude. Requests, folders, and environments stay as plain files on your machine.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "canva-design-skills-automations-app",
+   "name": "Canva Design Skills - Automations.app",
+   "desc": "Twelve independent Canva design workflows for briefs, brand kits, social assets, ads, presentations, templates, accessibility and export.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "claude-md-composer",
+   "name": "Claude Md Composer",
+   "desc": "Audit, compose, and refactor CLAUDE.md files using the 'recipe book, not filing cabinet' pattern — keep memory files scannable, token-lean, and organized across the 4-level hierarchy (enterprise → project → user → local).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "cmo-studio",
+   "name": "CMO Studio",
+   "desc": "Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place. The agent does the work over MCP, you approve the deletes.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "cowork-memory",
+   "name": "Cowork Memory",
+   "desc": "Persistent memory across Cowork sessions. Automatically recalls past decisions, file changes, insights, and errors so you never lose context between sessions. Inspired by claude-mem, rebuilt natively for Cowork.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "cowork-session-fixer",
+   "name": "Cowork Session Fixer",
+   "desc": "Fixes the 'RPC error: process with name already running' bug in Claude Cowork by detecting and clearing orphaned session processes. Works on Windows and macOS.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "dazzer",
+   "name": "Dazzer",
+   "desc": "Dazzer for your AI: a memory you and your team's AI tools read from and save to. It connects your AI to Dazzer, where you sign in with your Dazzer account, and adds Dazzer's rules for using it as skills. It runs no hooks or scripts on your computer.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "desktop-steward",
+   "name": "Desktop Steward",
+   "desc": "Let Claude work with your files safely through the Desktop Steward app on your computer: tidy and find files, fill in and sign PDFs, read bank statements and bills, find deadlines, check messages for scams. Asks before anything risky, every change can be undone. Works with the free Desktop Steward app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "display-video-360-skills-automations-app",
+   "name": "Display & Video 360 Skills - Automations.app",
+   "desc": "12 AI agent skills for Google Display & Video 360 (DV360): programmatic campaign planning, PMP deals, pacing, creative, Floodlight, reporting and experiments.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "dynamicwhere-ex",
+   "name": "DynamicWhere.ex",
+   "desc": "Helps Claude write correct C# and JSON for DynamicWhere.ex, the .NET library that turns a JSON filter into an EF Core query: dynamic filter, sort, paging, joins and grouping over IQueryable and Entity Framework Core (EF Core), driven by client input. Holds the complete API reference, split by topic, so Claude reads only what a task needs: queries, field-level policies, errors and the reflection cache.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "enginy",
+   "name": "Enginy",
+   "desc": "Find B2B prospects by hiring signals, enrich contacts and preview personalized campaigns. See credit estimates before import and track replies after launch. Include an unsubscribe option in every cold email and honor opt-outs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "eno-vn",
+   "name": "Eno.vn",
+   "desc": "Search eno.vn, a marketplace in Vietnam, answer your chats and offers, and run your eno.vn shop from Claude Code: find listings to buy or rent, post and edit listings, sync a catalogue, read views, leads and ad results, and manage webhooks, through eno.vn's hosted MCP server. You sign in with your eno.vn account; no API key.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "flume",
+   "name": "Flume",
+   "desc": "Find and price ceramic and porcelain floor and wall tile and vinyl flooring for projects in the US: products that look like a photo, the tiles in a room photo, alternatives to a pasted product link or a product name, shortlists, product specs, where each product can go and instant quotes to ZIP codes in the contiguous US. Price whole spec lists, finish schedules and bid packages, save products and instant quotes to Flume projects, and send pricing requests and messages to Flume's sales team.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "getwhys",
+   "name": "GetWhys",
+   "desc": "Ground marketing, sales, and go-to-market work in what real buyers said, using your GetWhys interviews, personas, and messaging frameworks.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "github-cli-health-check",
+   "name": "GitHub CLI Health Check",
+   "desc": "Dual-path daily GitHub CLI health check. Runs as both a Claude Code cloud Routine (native gh access) and a Cowork scheduled task via Desktop Commander (Mac host gh) — redundant on purpose so either path catches a failure in the other. Works around Cowork sandbox api.github.com block (claude-code#37970).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "iquota-hotels",
+   "name": "iQuota Hotels",
+   "desc": "Search live availability and book independent hotels, apartments and villas directly with the property, through the iQuota MCP server. The traveller pays the property.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "kemory-plugin",
+   "name": "Kemory Plugin",
+   "desc": "Persistent cross-session memory via Kemory: hooks that keep recall quality improving, a skill for using memory well, and opt-in session capture.",
+   "kind": "コネクタ",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "keyword-research-skills-automations-app",
+   "name": "Keyword Research Skills - Automations.app",
+   "desc": "12 read-only keyword research skills for SEO and PPC: discover keywords, analyze search intent and SERPs, cluster topics, find content gaps, assess difficulty, prioritize and review negatives.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "kitscout",
+   "name": "KitScout",
+   "desc": "Let AI look beyond the question. Before you build something new, KitScout researches first, weighs every route including not building at all, and asks only what you alone know. It finds and verifies the right MCP server, skill or plugin for each step, and checks the agent tools you already have when you ask.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "kotlin-lsp-msapps-mobile",
+   "name": "Kotlin LSP",
+   "desc": "Real-time Kotlin code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via kotlin-language-server.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "lumnia",
+   "name": "Lumnia",
+   "desc": "Draft legal requests, shortlist law firms and compare proposals in Claude. Send invitations through Lumnia or, with your approval, your connected mail tool such as Outlook. Confirm the engagement in Lumnia.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "mac-disk-cleaner",
+   "name": "Mac Disk Cleaner",
+   "desc": "Free up disk space on Mac by clearing caches, finding large files, and getting smart storage recommendations. Works in any language.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "meerko",
+   "name": "Meerko",
+   "desc": "Meerko, the open-source outbound engine: find B2B leads, verify their work emails, send email sequences from your own Gmail or Outlook, and sort and answer the replies. By default every email waits for your approval.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "methodseal",
+   "name": "MethodSeal",
+   "desc": "Pre-register your methodology, hash-seal it, and a pre-tool-use hook blocks any edit to the frozen files unless the change is logged in the open first. Any model, any field. Pure Python standard library, no network.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "metricool-social-media-management-metricool",
+   "name": "Metricool Social Media Management",
+   "desc": "Guided skills for Metricool in Claude: schedule a first post, read how your social accounts did in the last 30 days, and find the best times to post on each network. They work through the Metricool connector and your Metricool sign-in.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "notion-memory",
+   "name": "Notion Memory",
+   "desc": "Long-term memory for Claude across sessions via Notion — plus the 4 official Anthropic Notion skills (knowledge-capture, meeting-intelligence, research-documentation, spec-to-implementation) bundled in",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "og-ads-manager",
+   "name": "OG Ads Manager",
+   "desc": "Report on and manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, Apple Ads, Snapchat Ads, Reddit Ads and ChatGPT Ads, plus GA4, Search Console, Tag Manager and Merchant Center, from Claude. Every change to an ad account, a website or public content returns a preview first and applies only after you confirm. Connection links, support reports and data reads run without a preview.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "omnicasa",
+   "name": "Omnicasa",
+   "desc": "Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "oxylabs-web-api",
+   "name": "Oxylabs Web API",
+   "desc": "Live web search, page reading and company lookup through the Oxylabs Web API: search results for any country, full pages returned as clean Markdown (JavaScript-rendered ones included), and company profiles.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "palmate",
+   "name": "Palmate",
+   "desc": "Use Palmate from Claude: read your chatbot projects, conversations and statistics, run your WhatsApp templates and campaigns, and ask Palmate for changes as change requests.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "ppc-paid-media-skills-automations-app",
+   "name": "PPC & Paid Media Skills - Automations.app",
+   "desc": "12 PPC and paid media agent skills for paid search, paid social, media buying, budget forecasting, campaign QA, creative testing, conversion measurement, attribution, and cross-channel optimization.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "qrp",
+   "name": "Qrp",
+   "desc": "A local cryptographic inventory for developers and AI agents that carries verifiable coverage and its own limits inside the CBOM.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "rpg-maker-helper-by-oasis-b",
+   "name": "RPG Maker Helper by oasis-b",
+   "desc": "Claude explains your RPG Maker MV or MZ project and finds its bugs: events, switches, items, maps and plugins, in the words of the editor. Read only.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "rtl-chat-fixer",
+   "name": "Rtl Chat Fixer",
+   "desc": "Fixes jumbled RTL text in Cowork/Claude Desktop chat by teaching Claude how to structure mixed-direction responses for Hebrew, Arabic, Persian, Urdu and other RTL languages.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "saypage",
+   "name": "Saypage",
+   "desc": "Build and host web pages (link in bio, menus, guides, recipe pages) on your own saypage.page address, send them by Instagram DM to followers who comment a keyword, manage your Instagram comments, posts and insights from the conversation, write Reels, captions, carousels and weekly content calendars, turn a Reel's views into customers with a page, a keyword DM and a review of each step, and get paid by brands with a media kit page built from your real numbers.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "skill-campfire",
+   "name": "Skill Campfire",
+   "desc": "Turn your installed Cowork skills into living characters who hang out, joke, argue, and bond around a virtual campfire. Zero config — works with any skill set.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "sosa-governor",
+   "name": "Sosa Governor",
+   "desc": "SOSA (Supervised, Orchestrated, Secured, Agents) governance for Claude Code — classifies MCP tool calls by impact level, enforces approval gates for high-impact actions, tracks token budgets, and maintains audit logs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "studytote",
+   "name": "Studytote",
+   "desc": "Study help for university students aged 18+: homework, assignments and exams from your own courses, plus flashcards, quizzes, exam prep and study plans. Connects the Studytote MCP server and adds five study-coaching skills.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "swift-lsp-msapps-mobile",
+   "name": "Swift LSP",
+   "desc": "Real-time Swift code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via SourceKit-LSP.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "toggl-time-tracker",
+   "name": "Toggl Time Tracker",
+   "desc": "Track time and pull reports from Toggl Track — start/stop timers, log hours, weekly summaries",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "token-efficiency-audit",
+   "name": "Token Efficiency Audit",
+   "desc": "SOSA Level 3 plugin that audits and optimizes token usage across skills, scheduled tasks, plugins, and MCP connectors. Enforces the Orchestrated pillar's efficiency requirements (O6).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "vm-disk-cleanup",
+   "name": "Vm Disk Cleanup",
+   "desc": "Prevent and recover from disk-full errors in Cowork session VMs and Claude Code environments. Clears caches, temp files, build artifacts, and node_modules in phased cleanup.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-crm",
+   "name": "Windsor.ai for CRM",
+   "desc": "Report on and update your CRM from Claude through Windsor.ai: HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, leads without follow-up, recent appointments and duplicate contacts. Create, update and upsert HubSpot contacts, create companies, tasks and notes, and create and update deals; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; create",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-e-commerce",
+   "name": "Windsor.ai for E-commerce",
+   "desc": "Report on and update your stores, marketplaces and shopping feeds from Claude through Windsor.ai: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. Ask about sales, orders, average order value, top products, stock, Amazon sales by ASIN, Merchant Center product issues and Klaviyo revenue. Update Shopify products and inventory, fulfill orders, create and end discounts, manage collections and tags, update Amazon listings and prices, update WooCommerce",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-finance",
+   "name": "Windsor.ai for Finance",
+   "desc": "Report on payments, subscriptions and accounting from Claude through Windsor.ai: Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree. Ask about revenue, refunds, fees, payouts, MRR and churn, unpaid and overdue invoices, and expenses by category. Create Stripe customers and subscriptions, and create, import, update, recategorize, void and delete QuickBooks transactions.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-organic-traffic",
+   "name": "Windsor.ai for Organic Traffic",
+   "desc": "Report on organic search and website traffic from Claude through Windsor.ai. See Google Search Console clicks, impressions, CTR and position by query and page, branded and non-branded queries, and clicks from Google's generative AI features (AI Overviews, AI Mode and Discover); GA4 sessions, engagement and key events from organic search and AI assistants by landing page; Bing search performance from Bing Webmaster Tools; keyword rankings and backlinks from Semrush, Ahrefs, SE Ranking and",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-paid-media-windsor-ai",
+   "name": "Windsor.ai for Paid Media",
+   "desc": "Create, change and report on ad campaigns in Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Microsoft Ads (Bing), Amazon Ads and ChatGPT Ads from Claude through Windsor.ai. Create Google Ads Search, Display and Performance Max campaigns, Meta Ads campaigns, ad sets, ads and lead forms, TikTok Ads and ChatGPT Ads campaigns, ad groups and ads, and Microsoft Ads ad groups, keywords and responsive search ads. Set budgets and bids, add negative keywords on Google Ads",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-search-ads",
+   "name": "Windsor.ai for Search Ads",
+   "desc": "Report on and manage search ads in Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude through Windsor.ai, with tools built for search ads: per-platform reports, a search terms report and a wasted spend report. Find search terms and ad groups that spend without converting, check Quality Score, impression share and budget pacing, and compare campaigns. In Google Ads and Microsoft Ads, add and remove keywords and negative keywords, set budgets, bids and bidding strategies, pause",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-social-ads",
+   "name": "Windsor.ai for Social Ads",
+   "desc": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "windsor-ai-for-youtube-video",
+   "name": "Windsor.ai for YouTube & Video",
+   "desc": "YouTube channel analytics in Claude through Windsor.ai, with tools built for video: daily views, watch time, average view duration, likes, comments, shares and subscribers gained and lost; top videos by views, watch time or engagement; audience by age, gender, country, device and subscribed status; traffic sources and the YouTube search terms behind them; the retention curve of a video; and a comparison of public competitor channels you follow. Read-only.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "wordpress-mcp",
+   "name": "Wordpress MCP",
+   "desc": "Manage WordPress sites through the WordPress MCP Adapter — content, admin, WooCommerce, and more",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "x-content-intelligence",
+   "name": "X Content Intelligence",
+   "desc": "Scrape X (Twitter) for insights, analyze community trends and tone, and generate matching content — posts, replies, and content calendars. Powered by Apify.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "xsolla-ai-toolkit",
+   "name": "Xsolla AI Toolkit",
+   "desc": "Xsolla agent skills toolkit — guided, end-to-end workflows for merchant setup, catalog design, Login/NewID, Pay Station, webhooks, storefront build, and shop branding, calling Xsolla REST APIs directly.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "youtube-transcriber",
+   "name": "youtube-transcriber",
+   "desc": "",
+   "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "zebra-bi",
+   "name": "zebra-bi",
+   "desc": "",
+   "first_seen": "2026-12-23"
   }
  ],
  "last_digest": "2026-12-21",
@@ -2353,7 +2847,7 @@
   "date": "2026-12-21",
   "calls": 1
  },
- "total": 2216,
+ "total": 2278,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
