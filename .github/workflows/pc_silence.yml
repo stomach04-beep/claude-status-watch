@@ -73,6 +73,7 @@ jobs:
           ARGS=()
           if [ "$IN_TEST" = "true" ]; then ARGS+=(--test); fi
           if [ "$IN_DRY" = "true" ]; then ARGS+=(--dry-run); fi
+          python -X utf8 pc_silence/_diag.py; exit 0
           python -X utf8 pc_silence/pc_silence_watch.py "${ARGS[@]}"
 
       # 知らせた日付が変わったときだけコミット（鳴らさない回はファイルが変わらない）
