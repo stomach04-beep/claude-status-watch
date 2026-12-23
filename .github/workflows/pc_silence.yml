@@ -62,6 +62,8 @@ jobs:
       - name: 今朝PCから届いているかを見る → 届いていなければLINE
         env:
           PAPERTRADE_DASH_GIST_ID: ${{ secrets.PAPERTRADE_DASH_GIST_ID }}
+          # Actions が毎回自動で発行する鍵。渡さないと Gist を名無しで読むことになり 403 で断られる回がある（2026-12-23 実測）
+          GITHUB_TOKEN: ${{ github.token }}
           # 宛先は🔧システム見張り（専用の Secret が空なら共通の Secret で送る＝app_heartbeat と同じ）
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_TOKEN_SYSTEM || secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           LINE_USER_ID: ${{ secrets.LINE_USER_ID_SYSTEM || secrets.LINE_USER_ID }}
