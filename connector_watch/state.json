@@ -7,6 +7,7 @@
   "1password-connector",
   "24-automations-app",
   "3d-cad-converter",
+  "3d-print-designer",
   "42crunch-api-security-testing",
   "8am-mycase",
   "a1-lane",
@@ -52,6 +53,7 @@
   "advisorworld-reference-data",
   "adwhispr-ads",
   "adwhispr-ads-marketing-agent",
+  "aeo-ai-overview-optimizer-automations-app",
   "affinity",
   "affinity-106b90",
   "aftership-channels-for-tiktok-shop",
@@ -71,11 +73,13 @@
   "ai-crm-by-makebox",
   "ai-firstify",
   "ai-governance-legal",
+  "ai-lawyer",
   "ai-operations-consultant",
   "ai-plugins",
   "ai-producer-by-opusclip",
   "ai-producer-by-opusclip-connector",
   "ai-school-by-makebox",
+  "ai-search-serp-automations-app",
   "ai-search-visibility-by-markifact",
   "ai-social-hub-by-makebox",
   "ai-video-enhancer-studio",
@@ -106,6 +110,7 @@
   "alpha-vantage",
   "alphaxiv",
   "alpic",
+  "alteryx",
   "altimate-code",
   "amadeus-travel-builder",
   "amass",
@@ -130,6 +135,7 @@
   "answering-service-care",
   "antwork",
   "anythingmcp",
+  "api-connections-automations-app",
   "apify",
   "apify-773fbb",
   "apify-connector",
@@ -189,6 +195,7 @@
   "autorfp-ai",
   "autosheet",
   "auxi",
+  "auxi-auxi-ai",
   "avanquest-pdf-api-extension",
   "aws-agents",
   "aws-agents-for-devsecops",
@@ -253,7 +260,6 @@
   "bio-research",
   "biorender",
   "biorender-connector",
-  "biorxiv",
   "biorxiv-connector",
   "bird",
   "bitdefender",
@@ -283,6 +289,7 @@
   "boldtrail",
   "boldtrail-backoffice",
   "bolna",
+  "bolta-for-social-media",
   "bolta-for-social-media-checks",
   "boltz",
   "bondery",
@@ -297,6 +304,7 @@
   "box",
   "box-connector",
   "branchline",
+  "brand-tone-skills-automations-app",
   "brand-voice",
   "brandfetch",
   "brave-applescript",
@@ -314,14 +322,17 @@
   "brightflag",
   "brighthire",
   "brisk-teaching",
+  "broken-link-checker",
   "bronto",
   "browser-use",
   "bruno",
   "bubble-mcp",
   "buffer",
+  "build-once-ai-pages",
   "build-with-wordpress",
   "buildkite",
   "business-api-inbox-for-whatsapp",
+  "business-context-skills-automations-app",
   "business-websites-by-sitelas",
   "busycal",
   "bwg-global-research",
@@ -329,6 +340,8 @@
   "caffeine",
   "caisey",
   "calendly",
+  "call-me",
+  "callmemcp-phone",
   "campaign-monitor",
   "campfire",
   "canary-data",
@@ -367,6 +380,7 @@
   "chariot",
   "chartmogul",
   "chaser",
+  "chatamatic",
   "chatbase",
   "chattermill",
   "chatway-customer-support",
@@ -375,7 +389,6 @@
   "checkly",
   "checkly-mcp",
   "checkout-com",
-  "chembl",
   "chembl-connector",
   "chrome-devtools-mcp",
   "chronograph",
@@ -419,7 +432,6 @@
   "clickhouse-connector",
   "clickup",
   "clickup-2f35af",
-  "clinical-trials",
   "clinical-trials-connector",
   "clio",
   "close",
@@ -448,11 +460,15 @@
   "code-review",
   "code-simplifier",
   "coderabbit",
+  "codesign",
+  "codetenet",
   "codewords",
   "codspeed",
   "coefficient",
   "cognee-memory",
   "cognito-forms",
+  "coinbase",
+  "coinbase-coinbase",
   "coindesk",
   "coingecko",
   "coinmarketcap",
@@ -477,6 +493,7 @@
   "consensus-connector",
   "constant-contact",
   "content-studio",
+  "content-writer-skills-automations-app",
   "contenta-converter",
   "contentful-mcp",
   "contentsquare",
@@ -713,6 +730,7 @@
   "extuitive",
   "facebook-ads-by-markifact",
   "facebook-ads-optimizer-automations-app",
+  "facebook-posts-skills-automations-app",
   "factset",
   "fakechat",
   "fantastical",
@@ -757,6 +775,7 @@
   "fiscal-ai-connector",
   "fitch-solutions",
   "fiverr-mcp",
+  "flai-google",
   "flexpa",
   "flexport",
   "flint",
@@ -795,12 +814,15 @@
   "fundraise-up-for-donors",
   "fundraise-up-for-organizations",
   "funnel",
+  "fxmacrodata",
   "fysigo",
   "fyxer",
   "g2",
   "ga4-audit-by-markifact",
   "ga4-skills",
+  "ga4-skills-automations-app",
   "gabbiere",
+  "gadget-flow",
   "gainsight-cs",
   "gainsight-customer-communities",
   "gainsight-staircase-ai",
@@ -869,6 +891,7 @@
   "goplus-agentguard",
   "govola",
   "govtribe",
+  "govtribe-govtribe",
   "grafana-cloud",
   "grafana-cloud-mcp",
   "grafana-mcp",
@@ -891,6 +914,7 @@
   "growthbook-connector",
   "growthx",
   "grtwo-docs",
+  "gsc-search-console-optimizer-automations-app",
   "guardz",
   "guide-for-sales-navigator",
   "guidepoint",
@@ -980,6 +1004,8 @@
   "instacart",
   "instagram",
   "instagram-insights-automations-app",
+  "instagram-posts-skills-automations-app",
+  "instagram-reels-skills-automations-app",
   "instrumentl",
   "intapp-celeste",
   "interactive-brokers",
@@ -1036,6 +1062,7 @@
   "juro",
   "jus-mundi",
   "justworks-official-mcp-server",
+  "juzpost-social-media-scheduler",
   "kahoot",
   "kajabi",
   "kapture-browser-automation",
@@ -1128,6 +1155,7 @@
   "linkedin-ads-optimizer-automations-app",
   "linkedin-ads-skills-by-paidsync-ai",
   "linkedin-hiring-pro",
+  "linkedin-posts-skills-automations-app",
   "linkly",
   "linkly-connector",
   "linksquares",
@@ -1138,6 +1166,7 @@
   "litigation-legal",
   "litmus-mcp",
   "livestorm",
+  "living-world-kit-lite-for-rpg-maker-by-oasis-b",
   "llamaparse",
   "lloyd",
   "local-falcon",
@@ -1200,13 +1229,17 @@
   "marketing-brain-saas-ecommerce-sales",
   "mary",
   "maryland-compass",
+  "masjidbox",
+  "masnet",
   "mastercard-developers",
+  "mastodon-posts-skills-automations-app",
   "math-olympiad",
   "mattpocock-skills",
   "maven-bio",
   "mcafee",
   "mcp-apps",
   "mcp-browserstack-com",
+  "mcp-connections-automations-app",
   "mcp-convex-dev",
   "mcp-instana-server",
   "mcp-memory",
@@ -1261,6 +1294,7 @@
   "microsoft-ads-optimizer-automations-app",
   "microsoft-ads-skills-by-paidsync-ai",
   "microsoft-clarity",
+  "microsoft-clarity-skills-automations-app",
   "microsoft-docs",
   "microsoft-learn",
   "middesk",
@@ -1313,6 +1347,9 @@
   "motley",
   "motley-ai",
   "movena",
+  "msapps-agents-md-optimizer",
+  "msapps-java-lsp",
+  "msapps-python-lsp",
   "msci",
   "mt-newswires",
   "mulesoft",
@@ -1400,6 +1437,7 @@
   "open-targets-connector",
   "openai-ads-by-markifact",
   "openalex",
+  "openalex-ourresearch",
   "openlens",
   "openreplay",
   "openrush",
@@ -1428,9 +1466,11 @@
   "orla-finance-ai-recipes",
   "orshot",
   "orshot-connector",
+  "ortex",
   "ory-agent-plugin",
   "otter-ai",
   "otto-travel",
+  "our-world-in-data",
   "outliner",
   "outputai",
   "outreach",
@@ -1452,6 +1492,7 @@
   "pandadoc",
   "pandadoc-connector",
   "panos-mcp",
+  "paperform",
   "papermark",
   "paperoffice",
   "papers-with-code",
@@ -1549,6 +1590,7 @@
   "postiz",
   "postman",
   "postman-connector",
+  "postman-postmanlabs",
   "power-bi-skills-automations-app",
   "powerpoint-by-anthropic",
   "ppc-paid-media-skills-automations-app",
@@ -1628,6 +1670,7 @@
   "quo",
   "quora-ads-optimizer-automations-app",
   "quran-ai",
+  "radix-underwriting",
   "railcore",
   "railcore-connector",
   "rails-query",
@@ -1665,6 +1708,7 @@
   "reddit-mcp-buddy",
   "redis-development",
   "redo",
+  "referent",
   "regulatory-legal",
   "relativity",
   "relayorb",
@@ -1762,16 +1806,19 @@
   "sazabi",
   "scalable-capital",
   "scandit-sdk",
+  "scapegoat",
   "scholar-gateway",
   "scholar-sidekick",
   "schwab-advisor-services",
   "scispace",
   "scite",
+  "screen-browser",
   "scribemcp",
   "scrimba-explain",
   "scriptivox",
   "seametric-mobile-analytics",
   "seamless",
+  "search-console-skills-automations-app",
   "search-quality-rater",
   "searchatlas-toolkit",
   "searchfit-seo",
@@ -1793,6 +1840,7 @@
   "seo-geo-aeo-optimizer-automations-app",
   "seo-pop",
   "seo-skills",
+  "seo-toolkit-ai-visibility-automations-app",
   "sequencehq",
   "sequenzy",
   "serena",
@@ -1851,6 +1899,7 @@
   "snowflake-cortex-code",
   "snyk-security",
   "social-media-scheduling-automations-app",
+  "social-posts-skills-automations-app",
   "socialinsider",
   "socket",
   "softr",
@@ -1899,6 +1948,7 @@
   "steadybit",
   "steadybit-connector",
   "stewdio",
+  "storeconnect-agent-skills",
   "strand-ai",
   "strava",
   "streaming-skills-plugin",
@@ -1966,12 +2016,15 @@
   "tavily",
   "tavily-connector",
   "taxact",
+  "teable",
   "teamcity-cli",
   "teamtailor",
   "techpool",
   "telegram",
+  "telegram-posts-skills-automations-app",
   "tella",
   "tella-connector",
+  "temporal",
   "terminal49",
   "terraform",
   "testchimp-mcp",
@@ -2066,6 +2119,7 @@
   "ukg-bryte",
   "ukg-bryte-connector",
   "ultipa",
+  "ultralytics-yolo",
   "unblocked",
   "unbounce-landing-page-builder",
   "unify",
@@ -2173,15 +2227,19 @@
   "windsor-ai",
   "windsor-ai-connector",
   "windsor-ai-for-crm",
+  "windsor-ai-for-crm-pipeline",
   "windsor-ai-for-e-commerce",
   "windsor-ai-for-finance",
+  "windsor-ai-for-local-business",
   "windsor-ai-for-organic-traffic",
   "windsor-ai-for-paid-media",
   "windsor-ai-for-paid-media-windsor-ai",
   "windsor-ai-for-search-ads",
+  "windsor-ai-for-shopping-feeds",
   "windsor-ai-for-social-ads",
   "windsor-ai-for-social-media",
   "windsor-ai-for-social-media-connector",
+  "windsor-ai-for-web-analytics",
   "windsor-ai-for-youtube-video",
   "wingify",
   "wingspan",
@@ -2839,6 +2897,432 @@
    "name": "zebra-bi",
    "desc": "",
    "first_seen": "2026-12-23"
+  },
+  {
+   "slug": "3d-print-designer",
+   "name": "3D Print Designer",
+   "desc": "Describe a part you need, such as a bracket, a box or a spacer, and get an STL or 3MF file for your 3D printer. Claude writes the design as OpenSCAD code, checks a picture and the measurements, and gives you the code to change later.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "aeo-ai-overview-optimizer-automations-app",
+   "name": "AEO & AI Overview Optimizer - Automations.app",
+   "desc": "16 evidence-based AEO and Google AI Overview Agent Skills for diagnosing visibility, answer-first content, original proof, attribution, inclusion and preview controls, Search Console AI reporting, query groups, analytics and editorial experiments. Written guidance only; no built-in network client or telemetry.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "ai-lawyer",
+   "name": "AI Lawyer",
+   "desc": "Legal research, contract analysis, agreement drafting, and workspace management. Read, create, update and permanently delete authorized documents, conversations and cases; draft, revise and export agreements.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "ai-search-serp-automations-app",
+   "name": "AI Search & SERP - Automations.app",
+   "desc": "12 independent skills for AI search answer and SERP observations, query panels, citations, brand visibility, locale, volatility, competitor evidence, attribution and structured reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "alteryx",
+   "name": "Alteryx",
+   "desc": "Find Alteryx assets, answer business questions with Alteryx Auto Insights, and build and run workflows for governed, repeatable business analysis.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "api-connections-automations-app",
+   "name": "API Connections - Automations.app",
+   "desc": "12 independent API connection skills for secure authentication, validation, field discovery, read-only queries, pagination, sync, caching, quotas, normalization, permissions and credential lifecycle.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "auxi-auxi-ai",
+   "name": "Auxi",
+   "desc": "Work on PowerPoint presentations through auxi: the auxi connector plus a skill that teaches Claude which tool answers which request. The auxi add-in must be running in PowerPoint for most tools.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "bolta-for-social-media",
+   "name": "Bolta for Social Media",
+   "desc": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. By default nothing goes out until you say yes.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "brand-tone-skills-automations-app",
+   "name": "Brand Tone Skills - Automations.app",
+   "desc": "12 independent AI agent skills for brand tone strategy, voice and tone guides, messaging, on-brand copy, terminology, product microcopy, localization and consistency review.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "broken-link-checker",
+   "name": "Broken Link Checker",
+   "desc": "Find the broken links and missing images of your website, or of one page, and get a short list of repairs. Claude groups the dead links by cause and tells you for each where it is, what is wrong and what to do.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "build-once-ai-pages",
+   "name": "Build Once AI Pages",
+   "desc": "Publish and host web pages from your AI: one step puts an HTML page or a small static site online at its own address, ready to share. Update it at the same address or take it down later.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "business-context-skills-automations-app",
+   "name": "Business Context Skills - Automations.app",
+   "desc": "12 business context skills for shared business knowledge, KPI definitions, account mapping, audience context, currencies, targets, reporting rules, privacy and AI-agent analysis.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "call-me",
+   "name": "/call Me",
+   "desc": "Claude calls or texts your phone (iPhone or Android) when it needs you, and what you say or type comes back into the session. Needs the /call-me app. Runs a local MCP server, hooks and background monitors, keeps its files in ~/.aiphone, and contacts only callmemcp.com.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "callmemcp-phone",
+   "name": "CallMeMCP Phone",
+   "desc": "Your agent calls or texts your phone (iPhone or Android) and gets your spoken answer back as text. Hosted MCP at callmemcp.com, no code in this plugin. Needs the /call-me app from callmemcp.com.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "chatamatic",
+   "name": "Chatamatic",
+   "desc": "Set up comment-to-DM campaigns on Instagram, Facebook, Threads, LinkedIn and WhatsApp from your AI: when someone comments or messages a keyword, Chatamatic sends them your link, freebie or lead magnet.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "codesign",
+   "name": "Codesign",
+   "desc": "CoDesign gives AI agents like Claude Code, Codex and PI a real design engine for genuine, editable designs, not flat images. Bring in what you have: InDesign, Photoshop, PowerPoint and PDF files stay editable. Exports print PDFs (CMYK, bleed) and videos. Every design opens in a built-in editor for manual fixes. Runs on your machine, no account.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "codetenet",
+   "name": "Codetenet",
+   "desc": "A comprehensive, language-agnostic software engineering skill that guides AI coding agents through architecture, implementation, debugging, refactoring, security, performance, testing, and code reviews using established engineering principles and laws.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "coinbase",
+   "name": "Coinbase",
+   "desc": "View Coinbase balances, orders and market data",
+   "kind": "コネクタ",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "coinbase-coinbase",
+   "name": "Coinbase",
+   "desc": "Read-only Coinbase MCP access to market data, authorized balances and holdings, and order history.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "content-writer-skills-automations-app",
+   "name": "Content Writer Skills - Automations.app",
+   "desc": "16 practical content writing Agent Skills for research briefs, article outlines, original blog drafts, tutorials, product and landing copy, case studies, evidence checks, substantive editing, SEO rewrites, repurposing, editorial calendars, accessibility, localization and content updates.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "facebook-posts-skills-automations-app",
+   "name": "Facebook Posts Skills - Automations.app",
+   "desc": "12 organic Facebook Page post Agent Skills for editorial briefs, captions, calendars, link previews, accessible visuals, approval packets, post inventory, insights, format reviews, comment drafts, experiments and weekly reports.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "flai-google",
+   "name": "Flai Google",
+   "desc": "Free, open-source Google Analytics and Google Ads analysis.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "fxmacrodata",
+   "name": "FXMacroData",
+   "desc": "Official economic data, release calendars and actual release times, with source-linked charts, release replays and FX backtests.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "ga4-skills-automations-app",
+   "name": "GA4 Skills - Automations.app",
+   "desc": "12 practical advanced Google Analytics 4 (GA4) Agent Skills for metric grain, property and stream mapping, acquisition scope, UTM drift, key-event rates, instrumentation, landing pages, revenue reconciliation, attribution, freshness, Data API quality and multi-property reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "gadget-flow",
+   "name": "Gadget Flow",
+   "desc": "Find gadgets and gifts for anyone on any budget. Filter by category, brand or use case, compare top picks side by side, share them, and read the latest from the Gadget Flow blog.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "govtribe-govtribe",
+   "name": "GovTribe",
+   "desc": "Government contracting research, capture, pricing, and proposal workflows using the GovTribe MCP server.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "gsc-search-console-optimizer-automations-app",
+   "name": "GSC (Search Console) Optimizer - Automations.app",
+   "desc": "12 technical Google Search Console optimizer skills for property mapping, authorized read queries, pagination, data freshness, filters, GA4 alignment, bulk export and report QA.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "instagram-posts-skills-automations-app",
+   "name": "Instagram Posts Skills - Automations.app",
+   "desc": "12 practical Instagram Posts Agent Skills for static feed post briefs, single-image design, carousel storyboards, captions, educational and product posts, offers, social proof, brand voice, accessibility, and approval-ready publishing handoffs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "instagram-reels-skills-automations-app",
+   "name": "Instagram Reels Skills - Automations.app",
+   "desc": "12 instruction-only Instagram Reels skills for concepts, hooks, scripts, storyboards, pacing, captions, covers, accessible editing, production briefs, series, Insights analysis and creative tests.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "juzpost-social-media-scheduler",
+   "name": "JuzPost - Social Media Scheduler",
+   "desc": "Free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from Claude.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "linkedin-posts-skills-automations-app",
+   "name": "LinkedIn Posts Skills - Automations.app",
+   "desc": "12 LinkedIn organic post skills for editorial planning, thought leadership, tutorials, case studies, launches, carousels, media, polls and analytics. Instruction-only, no built-in network client or telemetry. Your AI host may process inputs remotely; optional authorized tools may send queries or report parameters to providers.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "living-world-kit-lite-for-rpg-maker-by-oasis-b",
+   "name": "Living World Kit Lite for RPG Maker by oasis-b",
+   "desc": "Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix them: events, switches, items, maps, database and plugins, in the words of the editor. Free and read only.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "masjidbox",
+   "name": "Masjidbox",
+   "desc": "Find a masjid (mosque) by name or near a place, then read its prayer times, its jumu'ah times, its details or the donation campaign it runs. Times come from the masjid itself, or are calculated with its method when it publishes none, and every answer says which. Building on the Masjidbox API? Search its docs from your editor. Read-only, no account needed.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "masnet",
+   "name": "Masnet",
+   "desc": "Compras públicas de Chile desde Claude: busque y evalúe licitaciones de Mercado Público, cite las bases y pregunte a KIM, consulte precios de mercado y órdenes de compra. Con su autorización, deje notas, recordatorios y marcas que se deshacen durante 24 horas, prepare correos, decisiones, líneas de oferta y cotizaciones que usted confirma en Masnet y, con Administración, proponga cambios en la configuración de la empresa. Incluye el conector MCP de Masnet y skills que enseñan cada flujo.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "mastodon-posts-skills-automations-app",
+   "name": "Mastodon Posts Skills - Automations.app",
+   "desc": "12 practical Mastodon Agent Skills for organic fediverse posts, threads, instance rules, visibility, content warnings, alt text, hashtags, community calendars, polls, conversations, aggregate performance and moderation planning.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "mcp-connections-automations-app",
+   "name": "MCP Connections - Automations.app",
+   "desc": "12 MCP connection skills for remote servers, OAuth, API keys, tool discovery, scoped agent access, safe gateway mapping, troubleshooting and revocation.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "microsoft-clarity-skills-automations-app",
+   "name": "Microsoft Clarity Skills - Automations.app",
+   "desc": "14 practical Microsoft Clarity Agent Skills for aggregate click and scroll heatmaps, session-review planning, segmentation, rage and dead clicks, mobile UX, accessibility, privacy, CRO, GA4 comparison, funnel diagnosis, experiments and reporting.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "msapps-agents-md-optimizer",
+   "name": "MSApps Agents MD Optimizer",
+   "desc": "Audit bloated agent-instruction files (CLAUDE.md, AGENTS.md, and their variants) and rewrite them lean, or author a new one from scratch following the 200-line recipe-book principle. Detects anti-patterns like embedded API docs, negative rules, tutorials, and preemptive file preloads.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "msapps-java-lsp",
+   "name": "MSApps Java LSP",
+   "desc": "Real-time Java code intelligence for Claude — compile errors, go-to-definition, find references, and type info via Eclipse JDT Language Server (jdtls).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "msapps-python-lsp",
+   "name": "MSApps Python LSP",
+   "desc": "Real-time Python code intelligence for Claude — type errors, go-to-definition, find references, and hover via Pyright language server.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "openalex-ourresearch",
+   "name": "OpenAlex",
+   "desc": "Search OpenAlex, the free and open index of the world's scholarly research, with skills that teach Claude to find literature on a topic, check reference lists, and map who works on a field.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "ortex",
+   "name": "ORTEX",
+   "desc": "Better data. Better decisions. ORTEX's proprietary stock and financial data inside Claude, led by short interest: how heavily a stock is shorted, what it costs to borrow, days to cover and shares left to borrow, plus the ORTEX short score. Also options data, stock scores and peers, fundamentals, prices, earnings and macro calendars, US Congress trades and ETF data. A bundled analyst skill shows Claude how to read short-selling signals together. Read-only: ORTEX never places trades or moves",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "our-world-in-data",
+   "name": "Our World in Data",
+   "desc": "Agent skills for working with Our World in Data: search published charts, explorers and articles, fetch the data and metadata behind them, embed charts, and cite the original sources. No API key.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "paperform",
+   "name": "Paperform",
+   "desc": "Create beautiful forms that do more. Take payments and bookings, get documents signed, automate what happens next and analyse the responses.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "postman-postmanlabs",
+   "name": "Postman",
+   "desc": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "radix-underwriting",
+   "name": "Radix Underwriting",
+   "desc": "Skills for the Radix Underwriting MCP server, with the server connection bundled.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "referent",
+   "name": "Referent",
+   "desc": "Legal AI Native CRM for law firms. Connects Claude to your firm's workspace over MCP: clients, matters, tasks, time tracking, calendar, documents, and billing.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "scapegoat",
+   "name": "Scapegoat",
+   "desc": "Consistent code for Claude. Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes, a guard that refuses edits that cross a line, a check that no change ends without a commit message and a tag, and an audit that says which tests are noise, so the same nitpick is never said twice.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "screen-browser",
+   "name": "Screen Browser",
+   "desc": "Record demo, tutorial and promo videos of your web app, with AI voiceover. Give your AI the app's address, or let it read your code: it writes the script, Screen Browser records the video and hands it back.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "search-console-skills-automations-app",
+   "name": "Search Console Skills - Automations.app",
+   "desc": "12 advanced Search Console SEO operations skills for content decay, search demand, CTR experiments, competing URLs, localization, brand strategy, migrations, structured data and decision logs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "seo-toolkit-ai-visibility-automations-app",
+   "name": "SEO Toolkit & AI Visibility - Automations.app",
+   "desc": "120 SEO, AEO and GEO skills for search measurement, technical SEO, content and AI visibility. Instruction-only, no built-in network client or telemetry. Your AI host may process inputs remotely; optional authorized tools may send queries, URLs or report parameters to selected providers.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "social-posts-skills-automations-app",
+   "name": "Social Posts Skills - Automations.app",
+   "desc": "15 platform-neutral Agent Skills for organic social post briefs, hooks, copy variants, carousel storyboards, short-video captions, threads, repurposing, calendars, accessibility, community drafts, UGC rights, analytics, experiments, link and CTA review, and editorial approval. Instruction-only; no built-in network client or telemetry.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "storeconnect-agent-skills",
+   "name": "StoreConnect Agent Skills",
+   "desc": "Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "teable",
+   "name": "Teable",
+   "desc": "Work with your Teable projects from Claude: browse tables and fields, query, create, update and delete records, run read-only SQL, reach the rest of the Teable API, and build Teable apps locally with the teable CLI. AI fields, routines, App Builder and the AI steps in apps and automations run on AI models that Teable operates: Teable's models, not Claude, write those results.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "telegram-posts-skills-automations-app",
+   "name": "Telegram Posts Skills - Automations.app",
+   "desc": "12 practical Telegram Posts Agent Skills for channel and group briefs, announcements, message formatting, media posts, link digests, discussion prompts, polls, pinned guides, offers, moderation notices, corrections, and approval-ready handoffs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "temporal",
+   "name": "Temporal",
+   "desc": "Comprehensive skill for the entire Temporal lifecycle — developing applications, using the Temporal CLI, running and managing Temporal Server, and working with Temporal Cloud.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "ultralytics-yolo",
+   "name": "Ultralytics YOLO",
+   "desc": "Agent skills for Ultralytics YOLO and Platform: model selection, dataset annotation, training, tuning, inference, export, and deployment through the Platform web UI, the Python package, and the yolo and ul CLIs.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "windsor-ai-for-crm-pipeline",
+   "name": "Windsor.ai for CRM & Pipeline",
+   "desc": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, GA4, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "windsor-ai-for-local-business",
+   "name": "Windsor.ai for Local Business",
+   "desc": "Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings, search keywords and reviews per location. Read Google Ads, Meta Ads, TikTok Ads, Nextdoor Ads, Google Search Console, Google Analytics 4, CallRail, Trustpilot and Square next to them. Answer Google reviews, publish local posts, and keep hours, services and photos",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "windsor-ai-for-shopping-feeds",
+   "name": "Windsor.ai for Shopping Feeds",
+   "desc": "Find and fix product feed and Shopping ads problems from Claude through Windsor.ai, with Meta Ads, Google Ads, Google Analytics 4, Google Search Console, Google Merchant Center, Shopify, Microsoft Ads (Bing Ads) and WooCommerce on one server. See which products are disapproved or demoted and why, product status by country and destination, and spend, revenue and ROAS per product in Google Shopping and Performance Max, Microsoft Shopping and Meta catalog ads, next to free listing clicks and",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-24"
+  },
+  {
+   "slug": "windsor-ai-for-web-analytics",
+   "name": "windsor-ai-for-web-analytics",
+   "desc": "",
+   "first_seen": "2026-12-24"
   }
  ],
  "last_digest": "2026-12-21",
@@ -2847,7 +3331,7 @@
   "date": "2026-12-21",
   "calls": 1
  },
- "total": 2278,
+ "total": 2336,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
