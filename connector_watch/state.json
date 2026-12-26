@@ -39,6 +39,7 @@
   "adobe-workfront",
   "ads-by-markifact",
   "ads-creation-copy-automations-app",
+  "ads-reporting-optimization-automations-app",
   "adspirer-ads-agent",
   "adspirer-ads-performance-marketing-agent",
   "adspirer-advertising-agent",
@@ -133,6 +134,7 @@
   "android-mcp",
   "angellist",
   "anju-singapore-property-search",
+  "ankra",
   "anrok",
   "answering-service-care",
   "antwork",
@@ -146,6 +148,7 @@
   "apollo-skills",
   "appfolio-realm-x",
   "appfollow-ai-toolkit",
+  "appointment-booking-for-gohighlevel",
   "appscreens",
   "apptweak",
   "apptweak-api-apptweak",
@@ -183,6 +186,7 @@
   "attention",
   "attentive",
   "attio",
+  "attribution-ppc-organic-automations-app",
   "audible",
   "august-digital-twins",
   "aura",
@@ -231,9 +235,11 @@
   "badger-maps-standard",
   "bajaj-finance",
   "bamboohr",
+  "barcode-generator",
   "baremetrics",
   "base44",
   "base44-connector",
+  "basic-docs",
   "basic-money",
   "basic-music",
   "baton",
@@ -330,11 +336,13 @@
   "bronto",
   "browser-use",
   "bruno",
+  "bubble-letter-generator",
   "bubble-mcp",
   "buffer",
   "build-once-ai-pages",
   "build-with-wordpress",
   "buildkite",
+  "bulk-edit-listings-for-etsy",
   "business-api-inbox-for-whatsapp",
   "business-context-skills-automations-app",
   "business-websites-by-sitelas",
@@ -376,6 +384,7 @@
   "celigo",
   "celigo-connector",
   "cerebrium-skills",
+  "certificate-maker",
   "ceviche",
   "chameleon-control",
   "chamelio",
@@ -394,6 +403,7 @@
   "checkly-mcp",
   "checkout-com",
   "chembl-connector",
+  "chess-analysis",
   "chrome-devtools-mcp",
   "chronograph",
   "chronograph-gp",
@@ -497,6 +507,7 @@
   "consensus",
   "consensus-connector",
   "constant-contact",
+  "contact-manager-for-gohighlevel",
   "content-studio",
   "content-writer-skills-automations-app",
   "contenta-converter",
@@ -508,6 +519,7 @@
   "control-chrome",
   "control-your-mac",
   "controlplane",
+  "conversations-sms-for-gohighlevel",
   "convertfile",
   "convex",
   "convex-backend",
@@ -537,12 +549,14 @@
   "cowork-session-fixer",
   "craft",
   "craft-io",
+  "create-listing-for-etsy",
   "creparser-deal-review",
   "creparser-deal-review-connector",
   "creparser-lease-abstraction",
   "creparser-lease-abstraction-connector",
   "crossbeam",
   "crossbeam-skills",
+  "crossword-puzzle-maker",
   "crowdsec",
   "crowdstrike-falcon-foundry",
   "crowdstrike-falcon-fusion",
@@ -551,6 +565,7 @@
   "crypto-com",
   "csharp-lsp",
   "cube-software",
+  "cube-solver",
   "cucumber-studio-mcp",
   "cue-beyond-slides",
   "customer-io",
@@ -906,6 +921,7 @@
   "grain",
   "granola",
   "granted",
+  "graph-maker",
   "graphify",
   "graphos-tools",
   "grasp",
@@ -962,6 +978,7 @@
   "horizon3-nodezero",
   "hostinger",
   "hostinger-connector",
+  "house-blueprints-for-minecraft",
   "hubspot",
   "hubspot-sales",
   "hubspot-skills-automations-app",
@@ -1083,6 +1100,7 @@
   "kepler",
   "ketryx",
   "keyword-research-by-markifact",
+  "keyword-research-for-etsy",
   "keyword-research-skills-automations-app",
   "kick-co",
   "kindora-funder-discovery",
@@ -1129,6 +1147,7 @@
   "lawvu",
   "lawy",
   "layerz",
+  "lead-follow-up-for-gohighlevel",
   "leadfeeder",
   "leadfeeder-connector",
   "leandata-mcp",
@@ -1447,11 +1466,13 @@
   "oneteam",
   "onfire",
   "onlyfonts",
+  "onlyoffice-developer-tools",
   "ontora",
   "ontra",
   "open-targets",
   "open-targets-connector",
   "openai-ads-by-markifact",
+  "openai-ads-optimizer-by-automations-app",
   "openalex",
   "openalex-ourresearch",
   "openlens",
@@ -1530,6 +1551,7 @@
   "paytm-for-business",
   "pcb-checker-for-kicad",
   "pdf-net",
+  "pdf-token-saver",
   "pdf-tools",
   "pdf-viewer",
   "pdf-viewer-5f8ba9",
@@ -1613,6 +1635,7 @@
   "ppc-paid-media-skills-automations-app",
   "pr-review-toolkit",
   "prefect",
+  "presentations-slides-design-automations-app",
   "preset-cli-skills",
   "printdotcom",
   "prism-mcp",
@@ -1800,6 +1823,7 @@
   "saily",
   "sales",
   "sales-analytics-agent",
+  "sales-pipeline-for-gohighlevel",
   "salesflare",
   "salesforce",
   "salesforce-connector",
@@ -1812,6 +1836,7 @@
   "sandstone",
   "sanity",
   "sanity-connector",
+  "sankey-diagram-maker",
   "sap-cap-mcp-server",
   "sap-fiori-mcp-server",
   "sap-fiori-mcp-server-connector",
@@ -1857,6 +1882,7 @@
   "sentry-connector",
   "seo-by-markifact",
   "seo-geo-aeo-optimizer-automations-app",
+  "seo-optimize-listing-for-etsy",
   "seo-pop",
   "seo-skills",
   "seo-toolkit-ai-visibility-automations-app",
@@ -2011,6 +2037,7 @@
   "superpass",
   "superpowers",
   "supersei-crm",
+  "supersql",
   "supersurf",
   "surveymonkey",
   "svg-logo-icon-maker",
@@ -2083,6 +2110,7 @@
   "tinydot",
   "tinyfish",
   "tinyfish-connector",
+  "tinyphone",
   "tinysend",
   "titan-email",
   "tldraw",
@@ -2103,6 +2131,7 @@
   "tracy-at-qode",
   "transactional-email-deliverability-automations-app",
   "transcription-subtitles",
+  "translate-listings-for-etsy",
   "travexp",
   "tray-ai",
   "tray-ipaas",
@@ -2137,6 +2166,7 @@
   "uber-eats",
   "ubersuggest-by-neil-patel",
   "udemy-business",
+  "ugc-video-ads-skills-automations-app",
   "ui-theme-designer",
   "ui5",
   "ui5-modernization",
@@ -3531,6 +3561,216 @@
    "desc": "Manage WooCommerce customer support and sales inquiries with AI. Identify checkout issues, payment failures and lost sales opportunities. Draft personalized replies to order, shipping and refund questions, prioritize tickets and generate reports for your WordPress developer. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app",
    "kind": "プラグイン",
    "first_seen": "2026-12-25"
+  },
+  {
+   "slug": "ads-reporting-optimization-automations-app",
+   "name": "Ads Reporting & Optimization - Automations.app",
+   "desc": "18 read-only skills for cross-channel ads reporting, KPI normalization, pacing, creative and conversion diagnosis, attribution, and optimization recommendations.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "ankra",
+   "name": "Ankra",
+   "desc": "Build, ship and operate Kubernetes with Ankra. Connects the hosted Ankra MCP server and adds agent skills for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, observability, security and troubleshooting, plus slash commands to stand up a cluster, ship a service and triage a failure. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README says which.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "appointment-booking-for-gohighlevel",
+   "name": "Appointment Booking for GoHighLevel",
+   "desc": "See your GoHighLevel week, find free times, and book, move or cancel appointments after you approve. Also confirms tomorrow's visits, lists no-shows and blocks time off in your calendars. You get all MakeBox tools for GoHighLevel, not only appointments: more than 700 actions for contacts, conversations, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "attribution-ppc-organic-automations-app",
+   "name": "Attribution PPC & Organic - Automations.app",
+   "desc": "16 read-only skills for paid and organic acquisition, attribution models, tracking QA, reporting reconciliation, incrementality, and channel investment.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "barcode-generator",
+   "name": "Barcode Generator",
+   "desc": "Turn a list of products or things into barcode labels to print, with names and prices, on Avery sheets, plain paper or a label printer. Or make a Wi-Fi card, a sign with a QR code, a label for a shipping case, or one UPC, EAN or ISBN code as an SVG.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "basic-docs",
+   "name": "Basic Docs",
+   "desc": "Fill out government forms with Claude: the W-9, the I-9, USCIS forms like the I-130 and the N-400, and the U.S. passport application (DS-11). Claude finds the form, explains each box in the agency's own words, fills it with what you say and gives you a link to check, sign and download the PDF. Ask what a visa asks for, or make an invoice or a résumé. Not legal advice, and it hands nothing in. Answers stay in the link; a PDF you send is deleted after 24 hours. Free, no account.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "bubble-letter-generator",
+   "name": "Bubble Letter Generator",
+   "desc": "Turn a name, a list of names, a few words or the alphabet into bubble letters: a colored sign, graffiti style, a page to color in for each name, or letters to cut out for a wall. As a PDF to print, a picture of a single sign and an SVG for cutting machines.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "bulk-edit-listings-for-etsy",
+   "name": "Bulk Edit Listings for Etsy",
+   "desc": "Bulk edit Etsy listings: change prices, add tags, set category, colour or occasion, and switch the shipping profile on many listings at once. See every listing before and after, schedule the change, and undo edits.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "certificate-maker",
+   "name": "Certificate Maker",
+   "desc": "Turn a list of names into certificates to print: one finished page for each person, all in the same design, with the reason, the date and lines to sign on. For a sports club, a class, a course or a team at work.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "chess-analysis",
+   "name": "Chess Analysis",
+   "desc": "Paste a finished chess game and see where it turned. Claude has Stockfish check every move, explains the blunders and the stronger moves, and gives you a page to print with boards and a chart. Up to twelve positions or puzzles in one PDF work too.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "contact-manager-for-gohighlevel",
+   "name": "Contact Manager for GoHighLevel",
+   "desc": "Keep your GoHighLevel contacts clean and easy to use from the chat: find people and segments, see one full contact card, spot duplicates and empty fields, add new contacts, and change tags or fields for many people safely. You get all MakeBox tools for GoHighLevel, not only contacts: more than 700 actions for conversations, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "conversations-sms-for-gohighlevel",
+   "name": "Conversations & SMS for GoHighLevel",
+   "desc": "Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and export a period. You get all MakeBox tools for GoHighLevel, not only conversations: more than 700 actions for contacts, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "create-listing-for-etsy",
+   "name": "Create Listing for Etsy",
+   "desc": "Create an Etsy listing from a photo and a few facts: title, 13 tags, description and category, saved as a draft for you to check. Add sizes, colours and personalization, copy your own listing, or write text for a Printify product.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "crossword-puzzle-maker",
+   "name": "Crossword Puzzle Maker",
+   "desc": "Ask Claude for a crossword about a topic, a list of words or a person, and get a sheet to print with the grid, the clues and the answers on the last page. It works for lessons, birthdays and languages you learn.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "cube-solver",
+   "name": "Cube Solver",
+   "desc": "Get your mixed-up 3x3 puzzle cube solved. Send photos of the six sides or type the colors, and Claude makes a sheet that shows every turn as a numbered picture with an arrow, and how the front has to look after every five turns.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "graph-maker",
+   "name": "Graph Maker",
+   "desc": "Turn your numbers into a graph: lines over time with a goal, a normal range and notes, bars that compare amounts, or stacked bars that show what a total is made of. A missing reading stays a gap, and no number is changed.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "house-blueprints-for-minecraft",
+   "name": "House Blueprints for Minecraft",
+   "desc": "Tell Claude what you want to build in Minecraft, such as a cottage, a castle or a lighthouse, and get a plan to build it from: a picture, the list of blocks and every layer from the ground up, plus a schematic file for Litematica or WorldEdit. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "keyword-research-for-etsy",
+   "name": "Keyword Research for Etsy",
+   "desc": "Research Etsy keywords, tags and niches: find phrases for your product, compare estimated searches with competing listings on one map, see what top listings use, and save the good ones to your own keyword list.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "lead-follow-up-for-gohighlevel",
+   "name": "Lead Follow-Up for GoHighLevel",
+   "desc": "See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied. You get all MakeBox tools for GoHighLevel, not only lead follow-up: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "onlyoffice-developer-tools",
+   "name": "ONLYOFFICE Developer Tools",
+   "desc": "Agent skills for building integrations with ONLYOFFICE developer SDKs and tools. The README lists the skills the plugin currently ships.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "openai-ads-optimizer-by-automations-app",
+   "name": "OpenAI Ads Optimizer by Automations.app",
+   "desc": "Independent educational skills by Automations.app for OpenAI ChatGPT Ads. Not affiliated with or endorsed by OpenAI. 19 skills for campaign planning, context hints, creative, budgets, conversion measurement, reporting, feeds and policy review.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "pdf-token-saver",
+   "name": "PDF Token Saver",
+   "desc": "Paste the link to a PDF and ask your question. Claude reads the text, which takes about half the tokens of an attached PDF on average. For papers, long reports with page numbers, several PDFs at once, and attached scans.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "presentations-slides-design-automations-app",
+   "name": "Presentations & Slides Design - Automations.app",
+   "desc": "23 original presentation design skills for PowerPoint, Google Slides and other decks: story structure, slide layouts, typography, visual systems, charts, accessible design, investor and sales decks, marketing strategy, research, speaking notes, redesign and export QA.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "sales-pipeline-for-gohighlevel",
+   "name": "Sales Pipeline for GoHighLevel",
+   "desc": "See your GoHighLevel deals on a board, find the ones that are stuck, get the next step for each deal, and move, update or close deals after you approve the exact change. You get all MakeBox tools for GoHighLevel, not only deals: more than 700 actions for contacts, conversations, calendars, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "sankey-diagram-maker",
+   "name": "Sankey Diagram Maker",
+   "desc": "Show where something comes from and where it goes, with bands as wide as their amounts. Give Claude the numbers of a budget, a job search or your energy use, and get a Sankey diagram to print or to put in a presentation.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "seo-optimize-listing-for-etsy",
+   "name": "SEO Optimize Listing for Etsy",
+   "desc": "Optimize an Etsy listing for search: check its SEO, write a clear title and 13 tags from keyword data, improve the description, and set the right category and attributes. Do one listing or a whole group. You approve every change.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "supersql",
+   "name": "Supersql",
+   "desc": "SQL client and database client for Postgres and SQLite files on your Mac. In Claude, check, fix, convert and explain SQL for Postgres, MySQL and SQLite, and ask a CSV, Excel, Parquet or SQLite file questions, free and with no account. Your own databases need the Supersql app on your Mac: Claude cannot reach them without it. It never asks for a password. Skills cover connecting, a database health check, indexes, schema design, slow queries and moving to Postgres.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "tinyphone",
+   "name": "Tinyphone",
+   "desc": "Tinyphone keeps only the apps you choose on a kid's or a parent's iPhone. Ask Claude to see or change any phone's mode, apps, websites and Apple settings, and to find a lost phone. Claude asks you before it deletes, erases, restarts or updates a phone, removes a passcode, turns on Lost Mode or invites someone. One phone is free; more phones and your own modes need Tinyphone Pro, a single payment. You need Tinyphone for Mac on macOS 27.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "translate-listings-for-etsy",
+   "name": "Translate Listings for Etsy",
+   "desc": "Translate Etsy listings for buyers abroad: title, description and 13 tags side by side in German, French, Spanish and other languages, one listing or many. Translate buyer messages too. You approve what goes to your shop.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "ugc-video-ads-skills-automations-app",
+   "name": "UGC Video Ads Skills - Automations.app",
+   "desc": "17 practical skills for authentic user-generated content (UGC) video ads, creator briefs, first-three-second hooks, scripts, product demonstrations, testimonials, vertical 9:16 production, captions, editing, creative variants, testing, measurement, localization and compliance. Instruction-only; no built-in publishing, recording, or media generation.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-26"
   }
  ],
  "last_digest": "2026-12-21",
@@ -3539,7 +3779,7 @@
   "date": "2026-12-21",
   "calls": 1
  },
- "total": 2362,
+ "total": 2392,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
