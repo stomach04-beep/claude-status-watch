@@ -71,6 +71,7 @@
   "ahrefs",
   "ahrefs-skills-automations-app",
   "ai-adoption",
+  "ai-agents-for-gohighlevel",
   "ai-crm-by-makebox",
   "ai-firstify",
   "ai-governance-legal",
@@ -343,6 +344,7 @@
   "build-with-wordpress",
   "buildkite",
   "bulk-edit-listings-for-etsy",
+  "bulk-photo-video-upload-for-etsy",
   "business-api-inbox-for-whatsapp",
   "business-context-skills-automations-app",
   "business-websites-by-sitelas",
@@ -498,6 +500,7 @@
   "common-room-connector",
   "community-funding-nz",
   "competitive-skills-by-lmty",
+  "competitor-shop-tracker-for-etsy",
   "concentriq-ls",
   "conductor",
   "confidence",
@@ -701,6 +704,7 @@
   "email-campaigns-automations-app",
   "email-design-copy-automations-app",
   "email-list-growth-automations-app",
+  "email-marketing-for-gohighlevel",
   "email-marketing-skills-automations-app",
   "email-template-design-automations-app",
   "embat",
@@ -1050,6 +1054,7 @@
   "invesco-for-advisors",
   "investment-banking",
   "invezgo",
+  "invoices-payments-for-gohighlevel",
   "ionoscloud-mcp",
   "ip-author",
   "ip-legal",
@@ -1252,6 +1257,7 @@
   "manufact",
   "mapbox",
   "mapbox-mcp",
+  "markdown-to-word",
   "market-researcher",
   "marketing",
   "marketing-brain-saas-ecommerce-sales",
@@ -1648,6 +1654,7 @@
   "product-hunt",
   "product-legal",
   "product-management",
+  "product-pricing-for-etsy",
   "product-tracking-skills",
   "productboard",
   "productised",
@@ -1774,6 +1781,7 @@
   "revax",
   "revealed",
   "revenuecat",
+  "review-replies-for-etsy",
   "revnu",
   "revolut-x",
   "revolut-x-67e1d4",
@@ -1821,6 +1829,7 @@
   "saga-project-tracker-for-ai-agents",
   "sagemaker-ai",
   "saily",
+  "sale-profit-check-for-etsy",
   "sales",
   "sales-analytics-agent",
   "sales-pipeline-for-gohighlevel",
@@ -1866,6 +1875,7 @@
   "search-quality-rater",
   "searchatlas-toolkit",
   "searchfit-seo",
+  "seasonal-planner-for-etsy",
   "security-guidance",
   "seismic",
   "semgrep",
@@ -2061,6 +2071,7 @@
   "tango",
   "taokeh",
   "taplio",
+  "task-manager-for-gohighlevel",
   "taskaid",
   "taskaid-connector",
   "taskrabbit",
@@ -2229,6 +2240,7 @@
   "video-editor-ai",
   "video-generator-megascenes-app",
   "video-merger",
+  "video-to-text",
   "videodb",
   "videodb-connector",
   "videorecompress-studio",
@@ -2262,6 +2274,8 @@
   "webmcp-evaluator",
   "website-auditor",
   "website-generator-by-b12",
+  "website-redesign-landing-page-design",
+  "website-seo-audit",
   "webull",
   "weinc",
   "weinc-connector",
@@ -2317,10 +2331,12 @@
   "workato",
   "workday",
   "workday-developer-agent-for-claude",
+  "workflow-builder-for-gohighlevel",
   "workiom",
   "workos",
   "workos-connector",
   "world-monitor",
+  "wp-repo-standard",
   "wrike",
   "writesonic",
   "writing-skills",
@@ -3771,6 +3787,118 @@
    "desc": "17 practical skills for authentic user-generated content (UGC) video ads, creator briefs, first-three-second hooks, scripts, product demonstrations, testimonials, vertical 9:16 production, captions, editing, creative variants, testing, measurement, localization and compliance. Instruction-only; no built-in publishing, recording, or media generation.",
    "kind": "プラグイン",
    "first_seen": "2026-12-26"
+  },
+  {
+   "slug": "ai-agents-for-gohighlevel",
+   "name": "AI Agents for GoHighLevel",
+   "desc": "See what your GoHighLevel chat, phone and studio AI agents do, write clear instructions for them, set hours, follow-ups and actions, check their real answers, and switch one on only after your yes. You get all MakeBox tools for GoHighLevel, not only AI agents: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "bulk-photo-video-upload-for-etsy",
+   "name": "Bulk Photo & Video Upload for Etsy",
+   "desc": "Upload photos and videos from a folder to many Etsy listings. Claude matches each file to the right listing, you check the match, then the files are added. Set the main photo and write alt text too.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "competitor-shop-tracker-for-etsy",
+   "name": "Competitor Shop Tracker for Etsy",
+   "desc": "Track competitor shops on Etsy: save shops to follow, see their public sales, reviews and listing counts, look at their most viewed listings, and find tags your own listing does not use yet.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "email-marketing-for-gohighlevel",
+   "name": "Email Marketing for GoHighLevel",
+   "desc": "Write a newsletter or campaign email, see it as it looks in the inbox, save it as a draft in GoHighLevel and schedule it after your yes. Then see how many people opened, clicked, unsubscribed or were not reached. You get all MakeBox tools for GoHighLevel, not only email campaigns: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "invoices-payments-for-gohighlevel",
+   "name": "Invoices & Payments for GoHighLevel",
+   "desc": "See who owes you money in GoHighLevel and for how long, send invoices and payment reminders you approve first, set up recurring invoices, check what was paid, and record cash or bank payments. You get all MakeBox tools for GoHighLevel, not only invoices and payments: more than 700 actions for contacts, conversations, calendars, deals, workflows, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "markdown-to-word",
+   "name": "Markdown to Word",
+   "desc": "Turn Markdown into a Word document. Paste notes, a README or an answer from the chat, and get a .docx file with real headings, tables, footnotes and equations that you can go on editing in Word. An EPUB book of the same text is possible too.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "product-pricing-for-etsy",
+   "name": "Product Pricing for Etsy",
+   "desc": "Price your Etsy products: see every Etsy fee for your country, what is left for you, and the price you need for the profit you want. Check free shipping and Offsite Ads, or connect your shop and use the prices of your own listings.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "review-replies-for-etsy",
+   "name": "Review Replies for Etsy",
+   "desc": "Write replies to Etsy reviews in your own voice. Claude reads your recent reviews, drafts a polite answer for each one, helps with bad reviews, and shows what buyers praise or complain about most.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "sale-profit-check-for-etsy",
+   "name": "Sale & Profit Check for Etsy",
+   "desc": "Check your profit before you run an Etsy sale. Enter a discount and see what each listing earns after Etsy fees and your costs, which ones would lose money, and how far you can go.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "seasonal-planner-for-etsy",
+   "name": "Seasonal Planner for Etsy",
+   "desc": "Plan seasonal Etsy listings: see when to prepare for Christmas, Valentine's Day, Mother's Day, Halloween and other US holidays, which of your listings fit, and which tags to change before and after.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "task-manager-for-gohighlevel",
+   "name": "Task Manager for GoHighLevel",
+   "desc": "Run your GoHighLevel tasks from the chat: a plan for today, overdue and open tasks by person, new tasks from plain words, new dates, done marks, and your project boards when Project Management is on in your location. You get all MakeBox tools for GoHighLevel, not only tasks: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "video-to-text",
+   "name": "Video to Text",
+   "desc": "Transcribe a video to text and get a clean, readable transcript with times and speakers, in the chat or as a file. Subtitles too, if you ask for them. Attach the video or link to the file.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "website-redesign-landing-page-design",
+   "name": "Website Redesign & Landing Page Design",
+   "desc": "Website redesign and landing page design from a link. Claude looks at your page in a real browser and builds a new version with your own photos, prices and colors, as a finished HTML page. For a Shopify shop, you also get a section file. No site yet? Link a page you like.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "website-seo-audit",
+   "name": "Website SEO Audit",
+   "desc": "Find out what keeps your website from showing up well on Google. Claude checks your site page by page, tells you the one thing to fix first, and writes new titles and descriptions that you can paste in.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "workflow-builder-for-gohighlevel",
+   "name": "Workflow Builder for GoHighLevel",
+   "desc": "See what your GoHighLevel automations do in plain words, find mistakes before customers do, and turn a simple description into a ready workflow. New workflows are saved as drafts and go live only after your separate yes. You get all MakeBox tools for GoHighLevel, not only workflows: more than 700 actions for contacts, conversations, calendars, deals, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
+  },
+  {
+   "slug": "wp-repo-standard",
+   "name": "WP Repo Standard",
+   "desc": "Start a WordPress plugin, classic theme or block theme from the wpgenius starters (/wp-repo-standard:new), bring an existing plugin or theme repo up to the standard (/wp-repo-standard:adopt), or get a plugin or theme through WordPress.org review (/wp-repo-standard:submit): automatic versioned releases, a deploy switch, linked issues, a protected main and WordPress skills for Claude.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-27"
   }
  ],
  "last_digest": "2026-12-21",
@@ -3779,7 +3907,7 @@
   "date": "2026-12-21",
   "calls": 1
  },
- "total": 2392,
+ "total": 2408,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
