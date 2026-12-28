@@ -8,6 +8,7 @@
   "24-automations-app",
   "3d-cad-converter",
   "3d-print-designer",
+  "3d-terrain-design-for-games",
   "42crunch-api-security-testing",
   "8am-mycase",
   "a1-lane",
@@ -137,6 +138,7 @@
   "anju-singapore-property-search",
   "ankra",
   "anrok",
+  "anry",
   "answering-service-care",
   "antwork",
   "anythingmcp",
@@ -246,6 +248,7 @@
   "baton",
   "beautiful-ai",
   "beautiful-ai-v2",
+  "beauty-salon-crm-by-makebox",
   "beckett",
   "beehiiv",
   "beehiiv-connector",
@@ -296,6 +299,7 @@
   "blueconic",
   "bluefish",
   "bluesky-posts-skills-by-automations-app",
+  "board-game-design",
   "boardwise",
   "boldtrail",
   "boldtrail-backoffice",
@@ -414,6 +418,7 @@
   "circleback",
   "circleback-connector",
   "circleci",
+  "circuit-diagram-maker",
   "cirra-ai-salesforce-admin",
   "citellm",
   "citellm-connector",
@@ -492,6 +497,7 @@
   "coinversa-pulse",
   "colibird",
   "collibra",
+  "color-palette-generator",
   "colorize-photos",
   "commerce-layer-metrics",
   "commercial-legal",
@@ -702,6 +708,7 @@
   "elicit",
   "elixir-ls-lsp",
   "email-campaigns-automations-app",
+  "email-campaigns-newsletters-poptin",
   "email-design-copy-automations-app",
   "email-list-growth-automations-app",
   "email-marketing-for-gohighlevel",
@@ -846,7 +853,7 @@
   "g2",
   "ga4-audit-by-markifact",
   "ga4-skills",
-  "ga4-skills-automations-app",
+  "ga4-skills-by-automations-app",
   "gabbiere",
   "gadget-flow",
   "gainsight-cs",
@@ -927,6 +934,7 @@
   "granted",
   "graph-maker",
   "graphify",
+  "graphing-calculator",
   "graphos-tools",
   "grasp",
   "grasp-connector",
@@ -1090,6 +1098,7 @@
   "jupiterone",
   "juro",
   "jus-mundi",
+  "just-listed",
   "justworks-official-mcp-server",
   "juzpost-social-media-scheduler",
   "kahoot",
@@ -1210,6 +1219,7 @@
   "logrocket",
   "lois",
   "london-stock-exchange-group",
+  "long-session",
   "looker",
   "loomi-connect",
   "loopio",
@@ -1500,6 +1510,7 @@
   "oracle-netsuite",
   "oracledb",
   "orbit-by-postman-api-and-mcp-server",
+  "order-management-for-etsy",
   "ordinal",
   "oreilly",
   "origin",
@@ -1623,6 +1634,7 @@
   "polar-analytics",
   "polly",
   "polywhaler",
+  "pop-ups-forms-poptin",
   "popcorn-mcp",
   "pophive",
   "pophive-public-health-data",
@@ -1643,6 +1655,7 @@
   "prefect",
   "presentations-slides-design-automations-app",
   "preset-cli-skills",
+  "print-on-demand-listings-for-etsy",
   "printdotcom",
   "prism-mcp",
   "prisma",
@@ -1749,6 +1762,7 @@
   "reclaim-ai",
   "reco",
   "reco-connector",
+  "recruiter-bff",
   "redacta",
   "reddit-ads-by-markifact",
   "reddit-ads-optimizer-automations-app",
@@ -1921,6 +1935,7 @@
   "shoptet-sales-cro-skills-automations-app",
   "shortcut",
   "shutterstock",
+  "sight-reading",
   "sigma",
   "sigma-connector",
   "signalwire",
@@ -2049,6 +2064,7 @@
   "supersei-crm",
   "supersql",
   "supersurf",
+  "survey-builder",
   "surveymonkey",
   "svg-logo-icon-maker",
   "swagger",
@@ -2138,6 +2154,7 @@
   "tooluniverse-connector",
   "topcounsel",
   "touchdesigner",
+  "tournament-bracket-maker",
   "tr-highq",
   "tracy-at-qode",
   "transactional-email-deliverability-automations-app",
@@ -2161,6 +2178,7 @@
   "trustfull",
   "tseha",
   "tumblr-posts-skills-automations-app",
+  "turbooffice",
   "turkish-airlines",
   "turo",
   "turquoise",
@@ -2191,6 +2209,7 @@
   "unify",
   "unity",
   "unleash-feature-flags",
+  "unpaid-intern",
   "unreal-engine-skills-for-claude-code",
   "unsplash",
   "unstructured-foundation",
@@ -2217,6 +2236,7 @@
   "vanta-connector",
   "vapi",
   "vapi-mcp",
+  "variations-personalization-for-etsy",
   "vasara",
   "vdr-ideals",
   "velocity-for-shopify",
@@ -2238,6 +2258,7 @@
   "viberate",
   "video-creation-skills",
   "video-editor-ai",
+  "video-game-studio",
   "video-generator-megascenes-app",
   "video-merger",
   "video-to-text",
@@ -2411,1503 +2432,14 @@
   "zsky",
   "zyte-web-data"
  ],
- "pending": [
-  {
-   "slug": "ahrefs-skills-automations-app",
-   "name": "Ahrefs Skills - Automations.app",
-   "desc": "Twelve read-only Agent Skills for Ahrefs SEO research, Site Explorer, Keywords Explorer, Site Audit, Rank Tracker, backlink analysis, content gaps, and reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "ai-social-hub-by-makebox",
-   "name": "AI Social Hub & CRM by MakeBox",
-   "desc": "Social media planner and CRM for Instagram, Facebook, TikTok, YouTube, LinkedIn, Pinterest, Threads, X, Google Business Profile and Telegram. Create content drafts, review schedules, find contacts and conversations, manage deals and book appointments. Connect a MakeBox or compatible GoHighLevel location. MCP subscription required; supported actions depend on provider and permissions.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "aqua",
-   "name": "Aqua",
-   "desc": "AQUA - AI-powered Quality & Unified Application Engineering. A staged workflow that takes a new project from idea, or an existing codebase, to shipped features: adaptation of existing code or stack research, deployment setup and cold start, toolkit and agents, then a feature loop built on GitHub Spec Kit, Ponytail and security skills.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "blockworks",
-   "name": "Blockworks",
-   "desc": "Crypto research and market data from Blockworks: search research, news and governance documents, query asset, protocol and market datasets, read Blockworks' monitoring coverage of industry developments, and read your watchlists.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "data-studio-skills-automations-app",
-   "name": "Data Studio Skills - Automations.app",
-   "desc": "Build and audit Google Data Studio (formerly Looker Studio) dashboards with skills for GA4, Search Console, Google Sheets, BigQuery, calculated fields, blends, filters, and secure report sharing.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "deepline",
-   "name": "Deepline",
-   "desc": "Find prospects, enrich work contacts and automate GTM workflows. Track account signals like hiring, funding and company news. Plan comparisons may promote Deepline’s paid plans. Your sending platform’s unsubscribe rules apply to outreach.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "descript-descriptinc",
-   "name": "Descript",
-   "desc": "Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "google-docs-skills-automations-app",
-   "name": "Google Docs Skills - Automations.app",
-   "desc": "12 Google Docs skills for briefs, SOPs, templates, meeting notes, client reports, tabs, review, sharing, accessibility, and read-only Docs API planning.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "hubspot-skills-automations-app",
-   "name": "HubSpot Skills - Automations.app",
-   "desc": "Agent Skills for HubSpot CRM, lifecycle stages, audience segmentation, marketing email, campaigns, workflows, sales pipelines, Service Hub tickets, and revenue reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "meta-ads-skills-automations-app",
-   "name": "Meta Ads Skills - Automations.app",
-   "desc": "Twelve AI agent skills for cross-platform Meta advertising: Business Portfolio, Facebook and Instagram placements, creative QA, Meta Pixel and Conversions API, catalog ads, lead quality, attribution, and experiments.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "paycor-wise-assistant",
-   "name": "Paycor WISE Assistant",
-   "desc": "Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete Paycor workflow tasks, find workforce insights,…",
-   "kind": "コネクタ",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "paycor-wise-assistant-paycorinc",
-   "name": "Paycor WISE Assistant",
-   "desc": "Bring the intelligence of Paycor WISE Assistant into Claude. Paycor's AI-powered assistant helps users complete common Paycor workflow tasks, find workforce insights, and answer HR and payroll questions.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "power-bi-skills-automations-app",
-   "name": "Power BI Skills - Automations.app",
-   "desc": "Agent Skills for Power BI semantic models, DAX, Power Query, refresh, security, report design, performance, governance, and marketing analytics.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "rapid7-platform-mcp",
-   "name": "Rapid7 Platform MCP",
-   "desc": "The MCP for the Rapid7 platform",
-   "kind": "コネクタ",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "semrush-skills-automations-app",
-   "name": "Semrush Skills - Automations.app",
-   "desc": "Plan Semrush SEO workflows for keyword research, competitor analysis, technical audits, rank tracking, backlinks, content optimization, reporting, and API cost review.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "threads-insights-automations-app",
-   "name": "Threads Insights - Automations.app",
-   "desc": "Threads analytics skills for post and account insights, follower growth, audience breakdowns, link attribution, content testing, and organic performance reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "tiniest-cloud",
-   "name": "Tiniest Cloud",
-   "desc": "Build and put unlimited apps, websites, dashboards and reports online, free and secure, right from Claude with the Tiniest Cloud connector. Each one comes with sign-in, a database, realtime, push notifications, scheduled jobs and AI built in, with no server to set up.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "whatsapp-business-skills-automations-app",
-   "name": "WhatsApp Business Skills - Automations.app",
-   "desc": "Plan and optimize WhatsApp Business messaging with skills for Cloud API readiness, templates, opt-in, customer support, WhatsApp Flows, click-to-WhatsApp ads, ecommerce, reporting, and deliverability.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-22"
-  },
-  {
-   "slug": "abo-fles",
-   "name": "Abo Fles",
-   "desc": "Picks the right Claude model and effort for every subagent, so cheap jobs stop running on expensive settings. Haiku reads, Sonnet checks, Opus builds, and each task ends with a receipt in real tokens and dollars. Includes specialist reviewers, a question judge, a git guard and a work memo.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "abo-fles-pane",
-   "name": "Abo Fles Pane",
-   "desc": "A pane beside your chat for Abo Fles: what to do next, what is running, where you left off, what every agent cost, your part of the weekly limit, and an editor for every setting. Companion of the Abo Fles plugin, which it needs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "antwork",
-   "name": "Antwork",
-   "desc": "Plan, draft, schedule and publish across 14 networks from chat: Instagram, TikTok, LinkedIn, YouTube, X, Facebook, Threads, Pinterest, Bluesky, Mastodon, Discord, Telegram, Slack and Google Business Profile. Free plan, OAuth sign-in, no API key. Adds skills for content calendars, repurposing one piece across platforms, campaigns, post ideas, variations on what went viral, brand voice, analytics and audits, plus 5 audit agents.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "ask-vazen",
-   "name": "Ask Vazen",
-   "desc": "Conversational analytics on your Vazen retail data: shelf, sales and shopper data.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "baton",
-   "name": "Baton",
-   "desc": "Persistent memory for long-running work: tasks, decisions and next steps survive between Claude Code sessions. Runs in Claude Code (terminal, IDE, the desktop app's Code tab); in a claude.ai chat the hooks do not load. Every task is a folder with a logbook, and four local hooks keep it that way: a session opens on the board of what is whose move, a turn that leaves this session's work unrecorded is handed back, a message that names a task brings up its record (and a long session is told to",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "bolta-for-social-media-checks",
-   "name": "Bolta for Social Media checks",
-   "desc": "Bolta's checks in words: Claude shows what will happen and waits for your yes before anything public, approved, turned down or final in Bolta. Install next to bolta.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "bondery",
-   "name": "Bondery",
-   "desc": "A personal relationship manager (PRM) for the people who matter. Brief yourself before a meeting, get to know someone, save a conversation, and know who to reach out to.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "bruno",
-   "name": "Bruno",
-   "desc": "Discover, inspect, edit, and run your Bruno API collections from Claude. Requests, folders, and environments stay as plain files on your machine.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "canva-design-skills-automations-app",
-   "name": "Canva Design Skills - Automations.app",
-   "desc": "Twelve independent Canva design workflows for briefs, brand kits, social assets, ads, presentations, templates, accessibility and export.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "claude-md-composer",
-   "name": "Claude Md Composer",
-   "desc": "Audit, compose, and refactor CLAUDE.md files using the 'recipe book, not filing cabinet' pattern — keep memory files scannable, token-lean, and organized across the 4-level hierarchy (enterprise → project → user → local).",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "cmo-studio",
-   "name": "CMO Studio",
-   "desc": "Put apps online from Claude Code, Cursor or any AI agent: hosting (Node.js, Python, .NET, static), Postgres databases, file storage and transactional email in one place. The agent does the work over MCP, you approve the deletes.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "cowork-memory",
-   "name": "Cowork Memory",
-   "desc": "Persistent memory across Cowork sessions. Automatically recalls past decisions, file changes, insights, and errors so you never lose context between sessions. Inspired by claude-mem, rebuilt natively for Cowork.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "cowork-session-fixer",
-   "name": "Cowork Session Fixer",
-   "desc": "Fixes the 'RPC error: process with name already running' bug in Claude Cowork by detecting and clearing orphaned session processes. Works on Windows and macOS.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "dazzer",
-   "name": "Dazzer",
-   "desc": "Dazzer for your AI: a memory you and your team's AI tools read from and save to. It connects your AI to Dazzer, where you sign in with your Dazzer account, and adds Dazzer's rules for using it as skills. It runs no hooks or scripts on your computer.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "desktop-steward",
-   "name": "Desktop Steward",
-   "desc": "Let Claude work with your files safely through the Desktop Steward app on your computer: tidy and find files, fill in and sign PDFs, read bank statements and bills, find deadlines, check messages for scams. Asks before anything risky, every change can be undone. Works with the free Desktop Steward app.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "display-video-360-skills-automations-app",
-   "name": "Display & Video 360 Skills - Automations.app",
-   "desc": "12 AI agent skills for Google Display & Video 360 (DV360): programmatic campaign planning, PMP deals, pacing, creative, Floodlight, reporting and experiments.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "dynamicwhere-ex",
-   "name": "DynamicWhere.ex",
-   "desc": "Helps Claude write correct C# and JSON for DynamicWhere.ex, the .NET library that turns a JSON filter into an EF Core query: dynamic filter, sort, paging, joins and grouping over IQueryable and Entity Framework Core (EF Core), driven by client input. Holds the complete API reference, split by topic, so Claude reads only what a task needs: queries, field-level policies, errors and the reflection cache.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "enginy",
-   "name": "Enginy",
-   "desc": "Find B2B prospects by hiring signals, enrich contacts and preview personalized campaigns. See credit estimates before import and track replies after launch. Include an unsubscribe option in every cold email and honor opt-outs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "eno-vn",
-   "name": "Eno.vn",
-   "desc": "Search eno.vn, a marketplace in Vietnam, answer your chats and offers, and run your eno.vn shop from Claude Code: find listings to buy or rent, post and edit listings, sync a catalogue, read views, leads and ad results, and manage webhooks, through eno.vn's hosted MCP server. You sign in with your eno.vn account; no API key.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "flume",
-   "name": "Flume",
-   "desc": "Find and price ceramic and porcelain floor and wall tile and vinyl flooring for projects in the US: products that look like a photo, the tiles in a room photo, alternatives to a pasted product link or a product name, shortlists, product specs, where each product can go and instant quotes to ZIP codes in the contiguous US. Price whole spec lists, finish schedules and bid packages, save products and instant quotes to Flume projects, and send pricing requests and messages to Flume's sales team.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "getwhys",
-   "name": "GetWhys",
-   "desc": "Ground marketing, sales, and go-to-market work in what real buyers said, using your GetWhys interviews, personas, and messaging frameworks.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "github-cli-health-check",
-   "name": "GitHub CLI Health Check",
-   "desc": "Dual-path daily GitHub CLI health check. Runs as both a Claude Code cloud Routine (native gh access) and a Cowork scheduled task via Desktop Commander (Mac host gh) — redundant on purpose so either path catches a failure in the other. Works around Cowork sandbox api.github.com block (claude-code#37970).",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "iquota-hotels",
-   "name": "iQuota Hotels",
-   "desc": "Search live availability and book independent hotels, apartments and villas directly with the property, through the iQuota MCP server. The traveller pays the property.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "kemory-plugin",
-   "name": "Kemory Plugin",
-   "desc": "Persistent cross-session memory via Kemory: hooks that keep recall quality improving, a skill for using memory well, and opt-in session capture.",
-   "kind": "コネクタ",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "keyword-research-skills-automations-app",
-   "name": "Keyword Research Skills - Automations.app",
-   "desc": "12 read-only keyword research skills for SEO and PPC: discover keywords, analyze search intent and SERPs, cluster topics, find content gaps, assess difficulty, prioritize and review negatives.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "kitscout",
-   "name": "KitScout",
-   "desc": "Let AI look beyond the question. Before you build something new, KitScout researches first, weighs every route including not building at all, and asks only what you alone know. It finds and verifies the right MCP server, skill or plugin for each step, and checks the agent tools you already have when you ask.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "kotlin-lsp-msapps-mobile",
-   "name": "Kotlin LSP",
-   "desc": "Real-time Kotlin code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via kotlin-language-server.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "lumnia",
-   "name": "Lumnia",
-   "desc": "Draft legal requests, shortlist law firms and compare proposals in Claude. Send invitations through Lumnia or, with your approval, your connected mail tool such as Outlook. Confirm the engagement in Lumnia.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "mac-disk-cleaner",
-   "name": "Mac Disk Cleaner",
-   "desc": "Free up disk space on Mac by clearing caches, finding large files, and getting smart storage recommendations. Works in any language.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "meerko",
-   "name": "Meerko",
-   "desc": "Meerko, the open-source outbound engine: find B2B leads, verify their work emails, send email sequences from your own Gmail or Outlook, and sort and answer the replies. By default every email waits for your approval.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "methodseal",
-   "name": "MethodSeal",
-   "desc": "Pre-register your methodology, hash-seal it, and a pre-tool-use hook blocks any edit to the frozen files unless the change is logged in the open first. Any model, any field. Pure Python standard library, no network.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "metricool-social-media-management-metricool",
-   "name": "Metricool Social Media Management",
-   "desc": "Guided skills for Metricool in Claude: schedule a first post, read how your social accounts did in the last 30 days, and find the best times to post on each network. They work through the Metricool connector and your Metricool sign-in.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "notion-memory",
-   "name": "Notion Memory",
-   "desc": "Long-term memory for Claude across sessions via Notion — plus the 4 official Anthropic Notion skills (knowledge-capture, meeting-intelligence, research-documentation, spec-to-implementation) bundled in",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "og-ads-manager",
-   "name": "OG Ads Manager",
-   "desc": "Report on and manage Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, Apple Ads, Snapchat Ads, Reddit Ads and ChatGPT Ads, plus GA4, Search Console, Tag Manager and Merchant Center, from Claude. Every change to an ad account, a website or public content returns a preview first and applies only after you confirm. Connection links, support reports and data reads run without a preview.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "omnicasa",
-   "name": "Omnicasa",
-   "desc": "Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "oxylabs-web-api",
-   "name": "Oxylabs Web API",
-   "desc": "Live web search, page reading and company lookup through the Oxylabs Web API: search results for any country, full pages returned as clean Markdown (JavaScript-rendered ones included), and company profiles.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "palmate",
-   "name": "Palmate",
-   "desc": "Use Palmate from Claude: read your chatbot projects, conversations and statistics, run your WhatsApp templates and campaigns, and ask Palmate for changes as change requests.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "ppc-paid-media-skills-automations-app",
-   "name": "PPC & Paid Media Skills - Automations.app",
-   "desc": "12 PPC and paid media agent skills for paid search, paid social, media buying, budget forecasting, campaign QA, creative testing, conversion measurement, attribution, and cross-channel optimization.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "qrp",
-   "name": "Qrp",
-   "desc": "A local cryptographic inventory for developers and AI agents that carries verifiable coverage and its own limits inside the CBOM.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "rpg-maker-helper-by-oasis-b",
-   "name": "RPG Maker Helper by oasis-b",
-   "desc": "Claude explains your RPG Maker MV or MZ project and finds its bugs: events, switches, items, maps and plugins, in the words of the editor. Read only.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "rtl-chat-fixer",
-   "name": "Rtl Chat Fixer",
-   "desc": "Fixes jumbled RTL text in Cowork/Claude Desktop chat by teaching Claude how to structure mixed-direction responses for Hebrew, Arabic, Persian, Urdu and other RTL languages.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "saypage",
-   "name": "Saypage",
-   "desc": "Build and host web pages (link in bio, menus, guides, recipe pages) on your own saypage.page address, send them by Instagram DM to followers who comment a keyword, manage your Instagram comments, posts and insights from the conversation, write Reels, captions, carousels and weekly content calendars, turn a Reel's views into customers with a page, a keyword DM and a review of each step, and get paid by brands with a media kit page built from your real numbers.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "skill-campfire",
-   "name": "Skill Campfire",
-   "desc": "Turn your installed Cowork skills into living characters who hang out, joke, argue, and bond around a virtual campfire. Zero config — works with any skill set.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "sosa-governor",
-   "name": "Sosa Governor",
-   "desc": "SOSA (Supervised, Orchestrated, Secured, Agents) governance for Claude Code — classifies MCP tool calls by impact level, enforces approval gates for high-impact actions, tracks token budgets, and maintains audit logs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "studytote",
-   "name": "Studytote",
-   "desc": "Study help for university students aged 18+: homework, assignments and exams from your own courses, plus flashcards, quizzes, exam prep and study plans. Connects the Studytote MCP server and adds five study-coaching skills.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "swift-lsp-msapps-mobile",
-   "name": "Swift LSP",
-   "desc": "Real-time Swift code intelligence for Claude — instant diagnostics, go-to-definition, find references, and type info via SourceKit-LSP.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "toggl-time-tracker",
-   "name": "Toggl Time Tracker",
-   "desc": "Track time and pull reports from Toggl Track — start/stop timers, log hours, weekly summaries",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "token-efficiency-audit",
-   "name": "Token Efficiency Audit",
-   "desc": "SOSA Level 3 plugin that audits and optimizes token usage across skills, scheduled tasks, plugins, and MCP connectors. Enforces the Orchestrated pillar's efficiency requirements (O6).",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "vm-disk-cleanup",
-   "name": "Vm Disk Cleanup",
-   "desc": "Prevent and recover from disk-full errors in Cowork session VMs and Claude Code environments. Clears caches, temp files, build artifacts, and node_modules in phased cleanup.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-crm",
-   "name": "Windsor.ai for CRM",
-   "desc": "Report on and update your CRM from Claude through Windsor.ai: HubSpot, Salesforce, Pipedrive, GoHighLevel, Zoho CRM and ActiveCampaign. Ask about new leads, leads by source, pipeline by stage, won and lost deals, leads without follow-up, recent appointments and duplicate contacts. Create, update and upsert HubSpot contacts, create companies, tasks and notes, and create and update deals; create, update and delete Salesforce records, update or upsert them in bulk and convert leads; create",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-e-commerce",
-   "name": "Windsor.ai for E-commerce",
-   "desc": "Report on and update your stores, marketplaces and shopping feeds from Claude through Windsor.ai: Shopify, Amazon Seller Central, WooCommerce, BigCommerce, Klaviyo and Google Merchant Center. Ask about sales, orders, average order value, top products, stock, Amazon sales by ASIN, Merchant Center product issues and Klaviyo revenue. Update Shopify products and inventory, fulfill orders, create and end discounts, manage collections and tags, update Amazon listings and prices, update WooCommerce",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-finance",
-   "name": "Windsor.ai for Finance",
-   "desc": "Report on payments, subscriptions and accounting from Claude through Windsor.ai: Stripe, QuickBooks, PayPal, Xero, Chargebee and Braintree. Ask about revenue, refunds, fees, payouts, MRR and churn, unpaid and overdue invoices, and expenses by category. Create Stripe customers and subscriptions, and create, import, update, recategorize, void and delete QuickBooks transactions.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-organic-traffic",
-   "name": "Windsor.ai for Organic Traffic",
-   "desc": "Report on organic search and website traffic from Claude through Windsor.ai. See Google Search Console clicks, impressions, CTR and position by query and page, branded and non-branded queries, and clicks from Google's generative AI features (AI Overviews, AI Mode and Discover); GA4 sessions, engagement and key events from organic search and AI assistants by landing page; Bing search performance from Bing Webmaster Tools; keyword rankings and backlinks from Semrush, Ahrefs, SE Ranking and",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-paid-media-windsor-ai",
-   "name": "Windsor.ai for Paid Media",
-   "desc": "Create, change and report on ad campaigns in Google Ads, Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Microsoft Ads (Bing), Amazon Ads and ChatGPT Ads from Claude through Windsor.ai. Create Google Ads Search, Display and Performance Max campaigns, Meta Ads campaigns, ad sets, ads and lead forms, TikTok Ads and ChatGPT Ads campaigns, ad groups and ads, and Microsoft Ads ad groups, keywords and responsive search ads. Set budgets and bids, add negative keywords on Google Ads",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-search-ads",
-   "name": "Windsor.ai for Search Ads",
-   "desc": "Report on and manage search ads in Google Ads, Microsoft Ads (Bing Ads) and Yahoo! JAPAN Ads from Claude through Windsor.ai, with tools built for search ads: per-platform reports, a search terms report and a wasted spend report. Find search terms and ad groups that spend without converting, check Quality Score, impression share and budget pacing, and compare campaigns. In Google Ads and Microsoft Ads, add and remove keywords and negative keywords, set budgets, bids and bidding strategies, pause",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-social-ads",
-   "name": "Windsor.ai for Social Ads",
-   "desc": "Create, change and report on paid social campaigns in Meta Ads (Facebook and Instagram), TikTok Ads, LinkedIn Ads, Pinterest Ads and Snapchat Ads from Claude through Windsor.ai. Create Meta Ads campaigns, ad sets, ads, lead forms and website, lookalike and customer list audiences, TikTok Ads campaigns, ad groups and ads, and LinkedIn Ads company list audiences and ads from existing posts. Set budgets, bids and targeting, and pause or enable campaigns, ad sets and ads. Report on spend, reach",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "windsor-ai-for-youtube-video",
-   "name": "Windsor.ai for YouTube & Video",
-   "desc": "YouTube channel analytics in Claude through Windsor.ai, with tools built for video: daily views, watch time, average view duration, likes, comments, shares and subscribers gained and lost; top videos by views, watch time or engagement; audience by age, gender, country, device and subscribed status; traffic sources and the YouTube search terms behind them; the retention curve of a video; and a comparison of public competitor channels you follow. Read-only.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "wordpress-mcp",
-   "name": "Wordpress MCP",
-   "desc": "Manage WordPress sites through the WordPress MCP Adapter — content, admin, WooCommerce, and more",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "x-content-intelligence",
-   "name": "X Content Intelligence",
-   "desc": "Scrape X (Twitter) for insights, analyze community trends and tone, and generate matching content — posts, replies, and content calendars. Powered by Apify.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "xsolla-ai-toolkit",
-   "name": "Xsolla AI Toolkit",
-   "desc": "Xsolla agent skills toolkit — guided, end-to-end workflows for merchant setup, catalog design, Login/NewID, Pay Station, webhooks, storefront build, and shop branding, calling Xsolla REST APIs directly.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "youtube-transcriber",
-   "name": "youtube-transcriber",
-   "desc": "",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "zebra-bi",
-   "name": "zebra-bi",
-   "desc": "",
-   "first_seen": "2026-12-23"
-  },
-  {
-   "slug": "3d-print-designer",
-   "name": "3D Print Designer",
-   "desc": "Describe a part you need, such as a bracket, a box or a spacer, and get an STL or 3MF file for your 3D printer. Claude writes the design as OpenSCAD code, checks a picture and the measurements, and gives you the code to change later.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "aeo-ai-overview-optimizer-automations-app",
-   "name": "AEO & AI Overview Optimizer - Automations.app",
-   "desc": "16 evidence-based AEO and Google AI Overview Agent Skills for diagnosing visibility, answer-first content, original proof, attribution, inclusion and preview controls, Search Console AI reporting, query groups, analytics and editorial experiments. Written guidance only; no built-in network client or telemetry.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ai-lawyer",
-   "name": "AI Lawyer",
-   "desc": "Legal research, contract analysis, agreement drafting, and workspace management. Read, create, update and permanently delete authorized documents, conversations and cases; draft, revise and export agreements.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ai-search-serp-automations-app",
-   "name": "AI Search & SERP - Automations.app",
-   "desc": "12 independent skills for AI search answer and SERP observations, query panels, citations, brand visibility, locale, volatility, competitor evidence, attribution and structured reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "alteryx",
-   "name": "Alteryx",
-   "desc": "Find Alteryx assets, answer business questions with Alteryx Auto Insights, and build and run workflows for governed, repeatable business analysis.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "api-connections-automations-app",
-   "name": "API Connections - Automations.app",
-   "desc": "12 independent API connection skills for secure authentication, validation, field discovery, read-only queries, pagination, sync, caching, quotas, normalization, permissions and credential lifecycle.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "auxi-auxi-ai",
-   "name": "Auxi",
-   "desc": "Work on PowerPoint presentations through auxi: the auxi connector plus a skill that teaches Claude which tool answers which request. The auxi add-in must be running in PowerPoint for most tools.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "bolta-for-social-media",
-   "name": "Bolta for Social Media",
-   "desc": "Plan, write and schedule posts in your voice, keep posting every week with Bolta routines, and run campaigns for launches. By default nothing goes out until you say yes.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "brand-tone-skills-automations-app",
-   "name": "Brand Tone Skills - Automations.app",
-   "desc": "12 independent AI agent skills for brand tone strategy, voice and tone guides, messaging, on-brand copy, terminology, product microcopy, localization and consistency review.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "broken-link-checker",
-   "name": "Broken Link Checker",
-   "desc": "Find the broken links and missing images of your website, or of one page, and get a short list of repairs. Claude groups the dead links by cause and tells you for each where it is, what is wrong and what to do.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "build-once-ai-pages",
-   "name": "Build Once AI Pages",
-   "desc": "Publish and host web pages from your AI: one step puts an HTML page or a small static site online at its own address, ready to share. Update it at the same address or take it down later.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "business-context-skills-automations-app",
-   "name": "Business Context Skills - Automations.app",
-   "desc": "12 business context skills for shared business knowledge, KPI definitions, account mapping, audience context, currencies, targets, reporting rules, privacy and AI-agent analysis.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "call-me",
-   "name": "/call Me",
-   "desc": "Claude calls or texts your phone (iPhone or Android) when it needs you, and what you say or type comes back into the session. Needs the /call-me app. Runs a local MCP server, hooks and background monitors, keeps its files in ~/.aiphone, and contacts only callmemcp.com.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "callmemcp-phone",
-   "name": "CallMeMCP Phone",
-   "desc": "Your agent calls or texts your phone (iPhone or Android) and gets your spoken answer back as text. Hosted MCP at callmemcp.com, no code in this plugin. Needs the /call-me app from callmemcp.com.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "chatamatic",
-   "name": "Chatamatic",
-   "desc": "Set up comment-to-DM campaigns on Instagram, Facebook, Threads, LinkedIn and WhatsApp from your AI: when someone comments or messages a keyword, Chatamatic sends them your link, freebie or lead magnet.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "codesign",
-   "name": "Codesign",
-   "desc": "CoDesign gives AI agents like Claude Code, Codex and PI a real design engine for genuine, editable designs, not flat images. Bring in what you have: InDesign, Photoshop, PowerPoint and PDF files stay editable. Exports print PDFs (CMYK, bleed) and videos. Every design opens in a built-in editor for manual fixes. Runs on your machine, no account.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "codetenet",
-   "name": "Codetenet",
-   "desc": "A comprehensive, language-agnostic software engineering skill that guides AI coding agents through architecture, implementation, debugging, refactoring, security, performance, testing, and code reviews using established engineering principles and laws.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "coinbase",
-   "name": "Coinbase",
-   "desc": "View Coinbase balances, orders and market data",
-   "kind": "コネクタ",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "coinbase-coinbase",
-   "name": "Coinbase",
-   "desc": "Read-only Coinbase MCP access to market data, authorized balances and holdings, and order history.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "content-writer-skills-automations-app",
-   "name": "Content Writer Skills - Automations.app",
-   "desc": "16 practical content writing Agent Skills for research briefs, article outlines, original blog drafts, tutorials, product and landing copy, case studies, evidence checks, substantive editing, SEO rewrites, repurposing, editorial calendars, accessibility, localization and content updates.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "facebook-posts-skills-automations-app",
-   "name": "Facebook Posts Skills - Automations.app",
-   "desc": "12 organic Facebook Page post Agent Skills for editorial briefs, captions, calendars, link previews, accessible visuals, approval packets, post inventory, insights, format reviews, comment drafts, experiments and weekly reports.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "flai-google",
-   "name": "Flai Google",
-   "desc": "Free, open-source Google Analytics and Google Ads analysis.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "fxmacrodata",
-   "name": "FXMacroData",
-   "desc": "Official economic data, release calendars and actual release times, with source-linked charts, release replays and FX backtests.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ga4-skills-automations-app",
-   "name": "GA4 Skills - Automations.app",
-   "desc": "12 practical advanced Google Analytics 4 (GA4) Agent Skills for metric grain, property and stream mapping, acquisition scope, UTM drift, key-event rates, instrumentation, landing pages, revenue reconciliation, attribution, freshness, Data API quality and multi-property reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "gadget-flow",
-   "name": "Gadget Flow",
-   "desc": "Find gadgets and gifts for anyone on any budget. Filter by category, brand or use case, compare top picks side by side, share them, and read the latest from the Gadget Flow blog.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "govtribe-govtribe",
-   "name": "GovTribe",
-   "desc": "Government contracting research, capture, pricing, and proposal workflows using the GovTribe MCP server.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "gsc-search-console-optimizer-automations-app",
-   "name": "GSC (Search Console) Optimizer - Automations.app",
-   "desc": "12 technical Google Search Console optimizer skills for property mapping, authorized read queries, pagination, data freshness, filters, GA4 alignment, bulk export and report QA.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "instagram-posts-skills-automations-app",
-   "name": "Instagram Posts Skills - Automations.app",
-   "desc": "12 practical Instagram Posts Agent Skills for static feed post briefs, single-image design, carousel storyboards, captions, educational and product posts, offers, social proof, brand voice, accessibility, and approval-ready publishing handoffs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "instagram-reels-skills-automations-app",
-   "name": "Instagram Reels Skills - Automations.app",
-   "desc": "12 instruction-only Instagram Reels skills for concepts, hooks, scripts, storyboards, pacing, captions, covers, accessible editing, production briefs, series, Insights analysis and creative tests.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "juzpost-social-media-scheduler",
-   "name": "JuzPost - Social Media Scheduler",
-   "desc": "Free social media scheduler with low-cost paid plans. Schedule and publish posts to YouTube, Instagram, Facebook, TikTok, X, LinkedIn, Pinterest, Bluesky, Threads, Tumblr and WordPress from Claude.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "linkedin-posts-skills-automations-app",
-   "name": "LinkedIn Posts Skills - Automations.app",
-   "desc": "12 LinkedIn organic post skills for editorial planning, thought leadership, tutorials, case studies, launches, carousels, media, polls and analytics. Instruction-only, no built-in network client or telemetry. Your AI host may process inputs remotely; optional authorized tools may send queries or report parameters to providers.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "living-world-kit-lite-for-rpg-maker-by-oasis-b",
-   "name": "Living World Kit Lite for RPG Maker by oasis-b",
-   "desc": "Claude finds the bugs in your RPG Maker MV or MZ project and shows how to fix them: events, switches, items, maps, database and plugins, in the words of the editor. Free and read only.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "masjidbox",
-   "name": "Masjidbox",
-   "desc": "Find a masjid (mosque) by name or near a place, then read its prayer times, its jumu'ah times, its details or the donation campaign it runs. Times come from the masjid itself, or are calculated with its method when it publishes none, and every answer says which. Building on the Masjidbox API? Search its docs from your editor. Read-only, no account needed.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "masnet",
-   "name": "Masnet",
-   "desc": "Compras públicas de Chile desde Claude: busque y evalúe licitaciones de Mercado Público, cite las bases y pregunte a KIM, consulte precios de mercado y órdenes de compra. Con su autorización, deje notas, recordatorios y marcas que se deshacen durante 24 horas, prepare correos, decisiones, líneas de oferta y cotizaciones que usted confirma en Masnet y, con Administración, proponga cambios en la configuración de la empresa. Incluye el conector MCP de Masnet y skills que enseñan cada flujo.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "mastodon-posts-skills-automations-app",
-   "name": "Mastodon Posts Skills - Automations.app",
-   "desc": "12 practical Mastodon Agent Skills for organic fediverse posts, threads, instance rules, visibility, content warnings, alt text, hashtags, community calendars, polls, conversations, aggregate performance and moderation planning.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "mcp-connections-automations-app",
-   "name": "MCP Connections - Automations.app",
-   "desc": "12 MCP connection skills for remote servers, OAuth, API keys, tool discovery, scoped agent access, safe gateway mapping, troubleshooting and revocation.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "microsoft-clarity-skills-automations-app",
-   "name": "Microsoft Clarity Skills - Automations.app",
-   "desc": "14 practical Microsoft Clarity Agent Skills for aggregate click and scroll heatmaps, session-review planning, segmentation, rage and dead clicks, mobile UX, accessibility, privacy, CRO, GA4 comparison, funnel diagnosis, experiments and reporting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "msapps-agents-md-optimizer",
-   "name": "MSApps Agents MD Optimizer",
-   "desc": "Audit bloated agent-instruction files (CLAUDE.md, AGENTS.md, and their variants) and rewrite them lean, or author a new one from scratch following the 200-line recipe-book principle. Detects anti-patterns like embedded API docs, negative rules, tutorials, and preemptive file preloads.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "msapps-java-lsp",
-   "name": "MSApps Java LSP",
-   "desc": "Real-time Java code intelligence for Claude — compile errors, go-to-definition, find references, and type info via Eclipse JDT Language Server (jdtls).",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "msapps-python-lsp",
-   "name": "MSApps Python LSP",
-   "desc": "Real-time Python code intelligence for Claude — type errors, go-to-definition, find references, and hover via Pyright language server.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "openalex-ourresearch",
-   "name": "OpenAlex",
-   "desc": "Search OpenAlex, the free and open index of the world's scholarly research, with skills that teach Claude to find literature on a topic, check reference lists, and map who works on a field.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ortex",
-   "name": "ORTEX",
-   "desc": "Better data. Better decisions. ORTEX's proprietary stock and financial data inside Claude, led by short interest: how heavily a stock is shorted, what it costs to borrow, days to cover and shares left to borrow, plus the ORTEX short score. Also options data, stock scores and peers, fundamentals, prices, earnings and macro calendars, US Congress trades and ETF data. A bundled analyst skill shows Claude how to read short-selling signals together. Read-only: ORTEX never places trades or moves",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "our-world-in-data",
-   "name": "Our World in Data",
-   "desc": "Agent skills for working with Our World in Data: search published charts, explorers and articles, fetch the data and metadata behind them, embed charts, and cite the original sources. No API key.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "paperform",
-   "name": "Paperform",
-   "desc": "Create beautiful forms that do more. Take payments and bookings, get documents signed, automate what happens next and analyse the responses.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "postman-postmanlabs",
-   "name": "Postman",
-   "desc": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "radix-underwriting",
-   "name": "Radix Underwriting",
-   "desc": "Skills for the Radix Underwriting MCP server, with the server connection bundled.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "referent",
-   "name": "Referent",
-   "desc": "Legal AI Native CRM for law firms. Connects Claude to your firm's workspace over MCP: clients, matters, tasks, time tracking, calendar, documents, and billing.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "scapegoat",
-   "name": "Scapegoat",
-   "desc": "Consistent code for Claude. Eight gates every task passes, hard lines such as test first and nothing silent, a guard that blocks commits, pushes, terraform apply and remote writes until you type yes, a guard that refuses edits that cross a line, a check that no change ends without a commit message and a tag, and an audit that says which tests are noise, so the same nitpick is never said twice.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "screen-browser",
-   "name": "Screen Browser",
-   "desc": "Record demo, tutorial and promo videos of your web app, with AI voiceover. Give your AI the app's address, or let it read your code: it writes the script, Screen Browser records the video and hands it back.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "search-console-skills-automations-app",
-   "name": "Search Console Skills - Automations.app",
-   "desc": "12 advanced Search Console SEO operations skills for content decay, search demand, CTR experiments, competing URLs, localization, brand strategy, migrations, structured data and decision logs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "seo-toolkit-ai-visibility-automations-app",
-   "name": "SEO Toolkit & AI Visibility - Automations.app",
-   "desc": "120 SEO, AEO and GEO skills for search measurement, technical SEO, content and AI visibility. Instruction-only, no built-in network client or telemetry. Your AI host may process inputs remotely; optional authorized tools may send queries, URLs or report parameters to selected providers.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "social-posts-skills-automations-app",
-   "name": "Social Posts Skills - Automations.app",
-   "desc": "15 platform-neutral Agent Skills for organic social post briefs, hooks, copy variants, carousel storyboards, short-video captions, threads, repurposing, calendars, accessibility, community drafts, UGC rights, analytics, experiments, link and CTA review, and editorial approval. Instruction-only; no built-in network client or telemetry.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "storeconnect-agent-skills",
-   "name": "StoreConnect Agent Skills",
-   "desc": "Portable skills and specialist agents for building, reviewing, and operating StoreConnect storefronts and point of sale (POS).",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "teable",
-   "name": "Teable",
-   "desc": "Work with your Teable projects from Claude: browse tables and fields, query, create, update and delete records, run read-only SQL, reach the rest of the Teable API, and build Teable apps locally with the teable CLI. AI fields, routines, App Builder and the AI steps in apps and automations run on AI models that Teable operates: Teable's models, not Claude, write those results.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "telegram-posts-skills-automations-app",
-   "name": "Telegram Posts Skills - Automations.app",
-   "desc": "12 practical Telegram Posts Agent Skills for channel and group briefs, announcements, message formatting, media posts, link digests, discussion prompts, polls, pinned guides, offers, moderation notices, corrections, and approval-ready handoffs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "temporal",
-   "name": "Temporal",
-   "desc": "Comprehensive skill for the entire Temporal lifecycle — developing applications, using the Temporal CLI, running and managing Temporal Server, and working with Temporal Cloud.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ultralytics-yolo",
-   "name": "Ultralytics YOLO",
-   "desc": "Agent skills for Ultralytics YOLO and Platform: model selection, dataset annotation, training, tuning, inference, export, and deployment through the Platform web UI, the Python package, and the yolo and ul CLIs.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "windsor-ai-for-crm-pipeline",
-   "name": "Windsor.ai for CRM & Pipeline",
-   "desc": "Connect your CRM, your ad accounts and Google Analytics 4 from Claude through Windsor.ai, and see which campaigns your deals came from. Report cost per lead, cost per opportunity and cost per won deal by campaign, closed-won revenue against ad spend per channel, the funnel from impressions to won deals, pipeline by stage and win rate by source. Works with Meta Ads, GA4, Google Ads, TikTok Ads, LinkedIn Ads, Microsoft Ads, GoHighLevel, HubSpot, Salesforce, Pipedrive, Zoho CRM and ActiveCampaign.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "windsor-ai-for-local-business",
-   "name": "Windsor.ai for Local Business",
-   "desc": "Run the online presence of a local business, or of every location an agency manages, from Claude through Windsor.ai. Report on Google Business Profile views on Search and Maps, calls, direction requests, website clicks, bookings, search keywords and reviews per location. Read Google Ads, Meta Ads, TikTok Ads, Nextdoor Ads, Google Search Console, Google Analytics 4, CallRail, Trustpilot and Square next to them. Answer Google reviews, publish local posts, and keep hours, services and photos",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "windsor-ai-for-shopping-feeds",
-   "name": "Windsor.ai for Shopping Feeds",
-   "desc": "Find and fix product feed and Shopping ads problems from Claude through Windsor.ai, with Meta Ads, Google Ads, Google Analytics 4, Google Search Console, Google Merchant Center, Shopify, Microsoft Ads (Bing Ads) and WooCommerce on one server. See which products are disapproved or demoted and why, product status by country and destination, and spend, revenue and ROAS per product in Google Shopping and Performance Max, Microsoft Shopping and Meta catalog ads, next to free listing clicks and",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "windsor-ai-for-web-analytics",
-   "name": "windsor-ai-for-web-analytics",
-   "desc": "",
-   "first_seen": "2026-12-24"
-  },
-  {
-   "slug": "ai-visibility-automations-app",
-   "name": "AI Visibility - Automations.app",
-   "desc": "14 evidence-based skills for sampled AI answer visibility, prompt panels, brand mentions, citations, recommendations, competitive gaps, factual accuracy, variation and reporting across AI assistants. Instruction-only; no built-in network client, telemetry, or live integration.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "analytics-agent",
-   "name": "Analytics Agent",
-   "desc": "Ask a question about your data in plain English. Get the number, how it's calculated, and what it's based on. It looks for the rule your team already uses: in your dashboards, models and SQL files, and in past queries if you agree. Works with Snowflake, Databricks and other warehouses and databases your AI tool can query, and with CSV and SQLite files. It only sends SELECT statements.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "backdrop",
-   "name": "Backdrop",
-   "desc": "An open gallery of animated backgrounds for Claude Desktop. Pick one, paste its command, and it moves behind your chat in the Code tab. Or make your own for free and share it.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "bluesky-posts-skills-by-automations-app",
-   "name": "Bluesky Posts Skills by Automations.app",
-   "desc": "Independent writing skills developed by Automations.app for use with Bluesky. Not affiliated with, sponsored by, or endorsed by Bluesky. Fifteen instruction-only workflows for drafting, accessibility, threads, editorial planning, public evidence and review; no live integration or posting.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "clarity-insights-skills-automations-app",
-   "name": "Clarity Insights Skills - Automations.app",
-   "desc": "17 advanced Microsoft Clarity (MSFT) Insights Agent Skills for behavioral metric contracts, heatmap confidence, click and scroll diagnosis, conversion maps, content and user intent, performance and script errors, funnel evidence, cohort mix, export limits, and consent-aware CRO decisions.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "discord-messages-skills-by-automations-app",
-   "name": "Discord Messages Skills by Automations.app",
-   "desc": "Independent writing skills developed by Automations.app for use with Discord. Not affiliated with, sponsored by, or endorsed by Discord. Draft channel messages, announcements, replies, forum posts, event reminders and community notices. 15 instruction-only skills; no account connection or sending.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "diversion",
-   "name": "Diversion",
-   "desc": "Link Claude Code conversations to commits in Diversion and synced Git repos to ask why a change was made. Session recording is off by default. Run /plugin configure diversion@diversion, turn on \"Record sessions\" and restart Claude Code. Requires dv.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "kane-cli-agent-tests",
-   "name": "Kane CLI Agent Tests",
-   "desc": "Testing skills for your coding agent. It reads your repo, proposes what to test, writes the tests you approve, and triages failures without weakening the checks. Local by default, no account needed. Real-browser runs with Kane CLI are optional and stay off until you allow them.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "latex-to-pdf",
-   "name": "LaTeX to PDF",
-   "desc": "Get a resume, CV, cover letter, paper or set of slides as a PDF. Claude writes the LaTeX, or takes your .tex file or zipped project from a link, compiles it, checks the first page and the warnings, and gives you the PDF.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "meta-ads-by-og-facebook-instagram-ads",
-   "name": "Meta Ads by OG: Facebook & Instagram Ads",
-   "desc": "Connect your Meta ad account and run Facebook Ads and Instagram ads from Claude: create campaigns, ad sets and ads, manage budgets, audiences and creatives, get live performance reports by age, country and placement, see where ads cost more or were rejected, and check your Meta Pixel. New campaigns start paused, and account changes show a preview first.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "modify-your-claude-code-desktop-by-makebox",
-   "name": "Modify Your Claude Code Desktop by MakeBox",
-   "desc": "Customize how Claude Code looks in the Claude desktop app: 39 themes with moving backgrounds, or your own design with your colors, logo, sound, buttons and links. This plugin is a mod: it loads its own code inside Claude Code.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "mrpeasy",
-   "name": "MRPeasy",
-   "desc": "Read-only access to your MRPeasy manufacturing ERP account through MRPeasy's MCP server: customer orders, inventory and low stock, purchase orders, manufacturing orders, BOMs and routings, shipments, invoices and reports. Sign in with your MRPeasy account; you see only what your MRPeasy user rights allow.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "msapps-mac-agent-hygiene",
-   "name": "MSApps Mac Agent Hygiene",
-   "desc": "Keeps a Mac that runs Claude Code agents from filling its disk: a daily LaunchAgent plus an MCP server that clears regenerable caches (Xcode DerivedData, leftover plugin clones, browser-profile caches) and reaps stale git worktrees that are clean and already pushed. Plan first, apply on confirm.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "myidecide-builder",
-   "name": "myiDecide Builder",
-   "desc": "Build and edit interactive myiDecide presentations directly in the myiDecide Builder — script, bespoke slide design, stock video, narration, menu wiring.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "og-for-google-ads-manage-audit-report",
-   "name": "OG for Google Ads: Manage, Audit & Report",
-   "desc": "Manage your live Google Ads account in plain words. Audit the account, see which search terms waste budget, add negative keywords, create campaigns and ads, change budgets and bids, research keywords and check conversion tracking. New campaigns start paused, and account changes show a preview first.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "omitly",
-   "name": "Omitly",
-   "desc": "Free on-device PDF tools for Claude: find sensitive content in a PDF, check whether a redacted PDF still exposes sensitive text, and merge, split, extract and edit pages. Your PDFs never leave your machine.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "pcb-checker-for-kicad",
-   "name": "PCB Checker for KiCad",
-   "desc": "Check a KiCad PCB or schematic before you order the circuit board. Claude runs KiCad's own rule checks, tells you what to fix and where, and exports Gerber and drill files, a schematic PDF, a picture of the board or a parts list.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "redocly",
-   "name": "Redocly",
-   "desc": "Write, lint and document APIs with Redocly. Skills for Redocly CLI, lint rules and Redocly docs projects, plus live search across the Redocly documentation through the Redocly MCP server.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "research-report-writer",
-   "name": "Research Report Writer",
-   "desc": "Ask a question and get a short report with the source beside each figure. Claude takes your links or finds sources, reads the text of the most important PDFs and web pages, shows where they disagree and lists what it could not read.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "session-notes",
-   "name": "Session Notes",
-   "desc": "A private notepad for each Claude Code session (/notes), saved as a plain file on your computer and never sent to Claude",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "shopify-customer-support-by-chatway",
-   "name": "Shopify Customer Support by Chatway",
-   "desc": "Manage Shopify customer support, live chat and sales inquiries with AI. Identify sales opportunities and questions about Shop Pay, discounts and product variants. Draft personalized replies to order, shipping, tracking and refund requests. Prioritize tickets and uncover recurring complaints across website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "social-ads-by-og-tiktok-linkedin-meta-snapchat-pinterest-reddit-ads",
-   "name": "Social Ads by OG: TikTok, LinkedIn, Meta, Snapchat, Pinterest & Reddit Ads",
-   "desc": "Create, manage and report on TikTok Ads, LinkedIn Ads, Meta Ads (Facebook Ads and Instagram ads), Snapchat Ads, Pinterest Ads and Reddit Ads in Claude, on your live accounts: campaigns, budgets, rejected ads, pixels and paid social reports across platforms. New campaigns start paused or, on LinkedIn, as drafts, and account changes show a preview first.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "store-manager-for-horoshop-by-makebox",
-   "name": "Store Manager for Horoshop by MakeBox",
-   "desc": "Manage your Horoshop (Хорошоп) online store from chat: orders, statuses, payments and tracking numbers (ТТН), products, prices, discounts, sales and stock, price list import, sales reports, catalog audit, and product descriptions with SEO in Ukrainian and Russian. You approve every change.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "svg-logo-icon-maker",
-   "name": "SVG Logo & Icon Maker",
-   "desc": "Get a logo, icon, badge or label as a PNG, PDF or EPS file. Claude draws it as SVG, or takes an SVG you already have, exports it at the size you need and gives you the SVG code to change later.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "tumblr-posts-skills-automations-app",
-   "name": "Tumblr Posts Skills - Automations.app",
-   "desc": "14 practical Agent Skills for writing, formatting, tagging, planning and reviewing Tumblr posts, media, reblogs, community discussions and queue-ready editorial calendars.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "woocommerce-customer-support-by-chatway",
-   "name": "WooCommerce Customer Support by Chatway",
-   "desc": "Manage WooCommerce customer support and sales inquiries with AI. Identify checkout issues, payment failures and lost sales opportunities. Draft personalized replies to order, shipping and refund questions, prioritize tickets and generate reports for your WordPress developer. Manage website live chat, WhatsApp Business, Instagram DMs, Facebook Messenger and email in one shared inbox. Works with Chatway conversations without direct access to live orders. Learn more at https://chatway.app",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-25"
-  },
-  {
-   "slug": "ads-reporting-optimization-automations-app",
-   "name": "Ads Reporting & Optimization - Automations.app",
-   "desc": "18 read-only skills for cross-channel ads reporting, KPI normalization, pacing, creative and conversion diagnosis, attribution, and optimization recommendations.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "ankra",
-   "name": "Ankra",
-   "desc": "Build, ship and operate Kubernetes with Ankra. Connects the hosted Ankra MCP server and adds agent skills for clusters, stacks and Helm addons, GitOps, CI/CD, secrets, observability, security and troubleshooting, plus slash commands to stand up a cluster, ship a service and triage a failure. Some tools pass work to Ankra AI, a model service run by Ankra AB through OpenRouter and Groq; the README says which.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "appointment-booking-for-gohighlevel",
-   "name": "Appointment Booking for GoHighLevel",
-   "desc": "See your GoHighLevel week, find free times, and book, move or cancel appointments after you approve. Also confirms tomorrow's visits, lists no-shows and blocks time off in your calendars. You get all MakeBox tools for GoHighLevel, not only appointments: more than 700 actions for contacts, conversations, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "attribution-ppc-organic-automations-app",
-   "name": "Attribution PPC & Organic - Automations.app",
-   "desc": "16 read-only skills for paid and organic acquisition, attribution models, tracking QA, reporting reconciliation, incrementality, and channel investment.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "barcode-generator",
-   "name": "Barcode Generator",
-   "desc": "Turn a list of products or things into barcode labels to print, with names and prices, on Avery sheets, plain paper or a label printer. Or make a Wi-Fi card, a sign with a QR code, a label for a shipping case, or one UPC, EAN or ISBN code as an SVG.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "basic-docs",
-   "name": "Basic Docs",
-   "desc": "Fill out government forms with Claude: the W-9, the I-9, USCIS forms like the I-130 and the N-400, and the U.S. passport application (DS-11). Claude finds the form, explains each box in the agency's own words, fills it with what you say and gives you a link to check, sign and download the PDF. Ask what a visa asks for, or make an invoice or a résumé. Not legal advice, and it hands nothing in. Answers stay in the link; a PDF you send is deleted after 24 hours. Free, no account.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "bubble-letter-generator",
-   "name": "Bubble Letter Generator",
-   "desc": "Turn a name, a list of names, a few words or the alphabet into bubble letters: a colored sign, graffiti style, a page to color in for each name, or letters to cut out for a wall. As a PDF to print, a picture of a single sign and an SVG for cutting machines.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "bulk-edit-listings-for-etsy",
-   "name": "Bulk Edit Listings for Etsy",
-   "desc": "Bulk edit Etsy listings: change prices, add tags, set category, colour or occasion, and switch the shipping profile on many listings at once. See every listing before and after, schedule the change, and undo edits.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "certificate-maker",
-   "name": "Certificate Maker",
-   "desc": "Turn a list of names into certificates to print: one finished page for each person, all in the same design, with the reason, the date and lines to sign on. For a sports club, a class, a course or a team at work.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "chess-analysis",
-   "name": "Chess Analysis",
-   "desc": "Paste a finished chess game and see where it turned. Claude has Stockfish check every move, explains the blunders and the stronger moves, and gives you a page to print with boards and a chart. Up to twelve positions or puzzles in one PDF work too.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "contact-manager-for-gohighlevel",
-   "name": "Contact Manager for GoHighLevel",
-   "desc": "Keep your GoHighLevel contacts clean and easy to use from the chat: find people and segments, see one full contact card, spot duplicates and empty fields, add new contacts, and change tags or fields for many people safely. You get all MakeBox tools for GoHighLevel, not only contacts: more than 700 actions for conversations, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "conversations-sms-for-gohighlevel",
-   "name": "Conversations & SMS for GoHighLevel",
-   "desc": "Open any GoHighLevel conversation in the chat: get a summary of the whole thread, answer by SMS, email or another channel, leave a comment for your team, use saved templates, schedule messages and export a period. You get all MakeBox tools for GoHighLevel, not only conversations: more than 700 actions for contacts, calendars, deals, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "create-listing-for-etsy",
-   "name": "Create Listing for Etsy",
-   "desc": "Create an Etsy listing from a photo and a few facts: title, 13 tags, description and category, saved as a draft for you to check. Add sizes, colours and personalization, copy your own listing, or write text for a Printify product.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "crossword-puzzle-maker",
-   "name": "Crossword Puzzle Maker",
-   "desc": "Ask Claude for a crossword about a topic, a list of words or a person, and get a sheet to print with the grid, the clues and the answers on the last page. It works for lessons, birthdays and languages you learn.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "cube-solver",
-   "name": "Cube Solver",
-   "desc": "Get your mixed-up 3x3 puzzle cube solved. Send photos of the six sides or type the colors, and Claude makes a sheet that shows every turn as a numbered picture with an arrow, and how the front has to look after every five turns.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "graph-maker",
-   "name": "Graph Maker",
-   "desc": "Turn your numbers into a graph: lines over time with a goal, a normal range and notes, bars that compare amounts, or stacked bars that show what a total is made of. A missing reading stays a gap, and no number is changed.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "house-blueprints-for-minecraft",
-   "name": "House Blueprints for Minecraft",
-   "desc": "Tell Claude what you want to build in Minecraft, such as a cottage, a castle or a lighthouse, and get a plan to build it from: a picture, the list of blocks and every layer from the ground up, plus a schematic file for Litematica or WorldEdit. NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "keyword-research-for-etsy",
-   "name": "Keyword Research for Etsy",
-   "desc": "Research Etsy keywords, tags and niches: find phrases for your product, compare estimated searches with competing listings on one map, see what top listings use, and save the good ones to your own keyword list.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "lead-follow-up-for-gohighlevel",
-   "name": "Lead Follow-Up for GoHighLevel",
-   "desc": "See which GoHighLevel leads are waiting for an answer, get a ready SMS or email for each one, and send only what you approve. Also finds leads that went quiet, sets reminders and shows who replied. You get all MakeBox tools for GoHighLevel, not only lead follow-up: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "onlyoffice-developer-tools",
-   "name": "ONLYOFFICE Developer Tools",
-   "desc": "Agent skills for building integrations with ONLYOFFICE developer SDKs and tools. The README lists the skills the plugin currently ships.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "openai-ads-optimizer-by-automations-app",
-   "name": "OpenAI Ads Optimizer by Automations.app",
-   "desc": "Independent educational skills by Automations.app for OpenAI ChatGPT Ads. Not affiliated with or endorsed by OpenAI. 19 skills for campaign planning, context hints, creative, budgets, conversion measurement, reporting, feeds and policy review.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "pdf-token-saver",
-   "name": "PDF Token Saver",
-   "desc": "Paste the link to a PDF and ask your question. Claude reads the text, which takes about half the tokens of an attached PDF on average. For papers, long reports with page numbers, several PDFs at once, and attached scans.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "presentations-slides-design-automations-app",
-   "name": "Presentations & Slides Design - Automations.app",
-   "desc": "23 original presentation design skills for PowerPoint, Google Slides and other decks: story structure, slide layouts, typography, visual systems, charts, accessible design, investor and sales decks, marketing strategy, research, speaking notes, redesign and export QA.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "sales-pipeline-for-gohighlevel",
-   "name": "Sales Pipeline for GoHighLevel",
-   "desc": "See your GoHighLevel deals on a board, find the ones that are stuck, get the next step for each deal, and move, update or close deals after you approve the exact change. You get all MakeBox tools for GoHighLevel, not only deals: more than 700 actions for contacts, conversations, calendars, workflows, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "sankey-diagram-maker",
-   "name": "Sankey Diagram Maker",
-   "desc": "Show where something comes from and where it goes, with bands as wide as their amounts. Give Claude the numbers of a budget, a job search or your energy use, and get a Sankey diagram to print or to put in a presentation.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "seo-optimize-listing-for-etsy",
-   "name": "SEO Optimize Listing for Etsy",
-   "desc": "Optimize an Etsy listing for search: check its SEO, write a clear title and 13 tags from keyword data, improve the description, and set the right category and attributes. Do one listing or a whole group. You approve every change.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "supersql",
-   "name": "Supersql",
-   "desc": "SQL client and database client for Postgres and SQLite files on your Mac. In Claude, check, fix, convert and explain SQL for Postgres, MySQL and SQLite, and ask a CSV, Excel, Parquet or SQLite file questions, free and with no account. Your own databases need the Supersql app on your Mac: Claude cannot reach them without it. It never asks for a password. Skills cover connecting, a database health check, indexes, schema design, slow queries and moving to Postgres.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "tinyphone",
-   "name": "Tinyphone",
-   "desc": "Tinyphone keeps only the apps you choose on a kid's or a parent's iPhone. Ask Claude to see or change any phone's mode, apps, websites and Apple settings, and to find a lost phone. Claude asks you before it deletes, erases, restarts or updates a phone, removes a passcode, turns on Lost Mode or invites someone. One phone is free; more phones and your own modes need Tinyphone Pro, a single payment. You need Tinyphone for Mac on macOS 27.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "translate-listings-for-etsy",
-   "name": "Translate Listings for Etsy",
-   "desc": "Translate Etsy listings for buyers abroad: title, description and 13 tags side by side in German, French, Spanish and other languages, one listing or many. Translate buyer messages too. You approve what goes to your shop.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "ugc-video-ads-skills-automations-app",
-   "name": "UGC Video Ads Skills - Automations.app",
-   "desc": "17 practical skills for authentic user-generated content (UGC) video ads, creator briefs, first-three-second hooks, scripts, product demonstrations, testimonials, vertical 9:16 production, captions, editing, creative variants, testing, measurement, localization and compliance. Instruction-only; no built-in publishing, recording, or media generation.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-26"
-  },
-  {
-   "slug": "ai-agents-for-gohighlevel",
-   "name": "AI Agents for GoHighLevel",
-   "desc": "See what your GoHighLevel chat, phone and studio AI agents do, write clear instructions for them, set hours, follow-ups and actions, check their real answers, and switch one on only after your yes. You get all MakeBox tools for GoHighLevel, not only AI agents: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "bulk-photo-video-upload-for-etsy",
-   "name": "Bulk Photo & Video Upload for Etsy",
-   "desc": "Upload photos and videos from a folder to many Etsy listings. Claude matches each file to the right listing, you check the match, then the files are added. Set the main photo and write alt text too.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "competitor-shop-tracker-for-etsy",
-   "name": "Competitor Shop Tracker for Etsy",
-   "desc": "Track competitor shops on Etsy: save shops to follow, see their public sales, reviews and listing counts, look at their most viewed listings, and find tags your own listing does not use yet.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "email-marketing-for-gohighlevel",
-   "name": "Email Marketing for GoHighLevel",
-   "desc": "Write a newsletter or campaign email, see it as it looks in the inbox, save it as a draft in GoHighLevel and schedule it after your yes. Then see how many people opened, clicked, unsubscribed or were not reached. You get all MakeBox tools for GoHighLevel, not only email campaigns: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "invoices-payments-for-gohighlevel",
-   "name": "Invoices & Payments for GoHighLevel",
-   "desc": "See who owes you money in GoHighLevel and for how long, send invoices and payment reminders you approve first, set up recurring invoices, check what was paid, and record cash or bank payments. You get all MakeBox tools for GoHighLevel, not only invoices and payments: more than 700 actions for contacts, conversations, calendars, deals, workflows, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "markdown-to-word",
-   "name": "Markdown to Word",
-   "desc": "Turn Markdown into a Word document. Paste notes, a README or an answer from the chat, and get a .docx file with real headings, tables, footnotes and equations that you can go on editing in Word. An EPUB book of the same text is possible too.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "product-pricing-for-etsy",
-   "name": "Product Pricing for Etsy",
-   "desc": "Price your Etsy products: see every Etsy fee for your country, what is left for you, and the price you need for the profit you want. Check free shipping and Offsite Ads, or connect your shop and use the prices of your own listings.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "review-replies-for-etsy",
-   "name": "Review Replies for Etsy",
-   "desc": "Write replies to Etsy reviews in your own voice. Claude reads your recent reviews, drafts a polite answer for each one, helps with bad reviews, and shows what buyers praise or complain about most.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "sale-profit-check-for-etsy",
-   "name": "Sale & Profit Check for Etsy",
-   "desc": "Check your profit before you run an Etsy sale. Enter a discount and see what each listing earns after Etsy fees and your costs, which ones would lose money, and how far you can go.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "seasonal-planner-for-etsy",
-   "name": "Seasonal Planner for Etsy",
-   "desc": "Plan seasonal Etsy listings: see when to prepare for Christmas, Valentine's Day, Mother's Day, Halloween and other US holidays, which of your listings fit, and which tags to change before and after.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "task-manager-for-gohighlevel",
-   "name": "Task Manager for GoHighLevel",
-   "desc": "Run your GoHighLevel tasks from the chat: a plan for today, overdue and open tasks by person, new tasks from plain words, new dates, done marks, and your project boards when Project Management is on in your location. You get all MakeBox tools for GoHighLevel, not only tasks: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "video-to-text",
-   "name": "Video to Text",
-   "desc": "Transcribe a video to text and get a clean, readable transcript with times and speakers, in the chat or as a file. Subtitles too, if you ask for them. Attach the video or link to the file.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "website-redesign-landing-page-design",
-   "name": "Website Redesign & Landing Page Design",
-   "desc": "Website redesign and landing page design from a link. Claude looks at your page in a real browser and builds a new version with your own photos, prices and colors, as a finished HTML page. For a Shopify shop, you also get a section file. No site yet? Link a page you like.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "website-seo-audit",
-   "name": "Website SEO Audit",
-   "desc": "Find out what keeps your website from showing up well on Google. Claude checks your site page by page, tells you the one thing to fix first, and writes new titles and descriptions that you can paste in.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "workflow-builder-for-gohighlevel",
-   "name": "Workflow Builder for GoHighLevel",
-   "desc": "See what your GoHighLevel automations do in plain words, find mistakes before customers do, and turn a simple description into a ready workflow. New workflows are saved as drafts and go live only after your separate yes. You get all MakeBox tools for GoHighLevel, not only workflows: more than 700 actions for contacts, conversations, calendars, deals, invoices, emails, social posts, AI agents and more. One MakeBox plan covers all the tools and all MakeBox plugins for GoHighLevel.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  },
-  {
-   "slug": "wp-repo-standard",
-   "name": "WP Repo Standard",
-   "desc": "Start a WordPress plugin, classic theme or block theme from the wpgenius starters (/wp-repo-standard:new), bring an existing plugin or theme repo up to the standard (/wp-repo-standard:adopt), or get a plugin or theme through WordPress.org review (/wp-repo-standard:submit): automatic versioned releases, a deploy switch, linked issues, a protected main and WordPress skills for Claude.",
-   "kind": "プラグイン",
-   "first_seen": "2026-12-27"
-  }
- ],
- "last_digest": "2026-12-21",
+ "pending": [],
+ "last_digest": "2026-12-28",
  "baseline": "2026-12-14",
  "translate": {
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "calls": 1
  },
- "total": 2408,
+ "total": 2429,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
