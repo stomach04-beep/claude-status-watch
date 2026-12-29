@@ -56,6 +56,7 @@
   "adwhispr-ads",
   "adwhispr-ads-marketing-agent",
   "aeo-ai-overview-optimizer-automations-app",
+  "aeo-skills-ai-visibility-audit-and-reports",
   "affinity",
   "affinity-106b90",
   "aftership-channels-for-tiktok-shop",
@@ -130,6 +131,7 @@
   "amplitude-connector",
   "ampolletta",
   "analytics-agent",
+  "analytics-agent-atlanai",
   "analytics-search-console-skills-automations-app",
   "ancestralfire",
   "ando",
@@ -195,6 +197,7 @@
   "aura",
   "aurora",
   "auth0",
+  "auto-dev",
   "autodesk-fusion",
   "autodesk-product-help",
   "autofix-bot",
@@ -368,6 +371,7 @@
   "canva-connector",
   "canva-design-skills-automations-app",
   "capital-group",
+  "carbon-alt-delete",
   "carbonarc",
   "carbone-skill",
   "cardboard",
@@ -627,6 +631,7 @@
   "deepline",
   "defense-com-threat-analysis",
   "definely",
+  "deid",
   "delegating-to-agents",
   "delinea-secret-server",
   "delulus-director",
@@ -681,6 +686,7 @@
   "drugbank",
   "dualentry",
   "duckdb-skills",
+  "duda",
   "duende-skills",
   "duvo-mcp",
   "dx-devextreme",
@@ -761,6 +767,7 @@
   "exporter-dev",
   "extend",
   "extuitive",
+  "ezrems",
   "facebook-ads-by-markifact",
   "facebook-ads-optimizer-automations-app",
   "facebook-posts-skills-automations-app",
@@ -809,6 +816,7 @@
   "fitch-solutions",
   "fiverr-mcp",
   "flai-google",
+  "flask",
   "flexpa",
   "flexport",
   "flint",
@@ -825,6 +833,7 @@
   "form-creator",
   "form-design-copy-automations-app",
   "form-io",
+  "fountain",
   "fourthwall",
   "fragua-data-spain",
   "fragua-data-usa",
@@ -847,11 +856,13 @@
   "fundraise-up-for-donors",
   "fundraise-up-for-organizations",
   "funnel",
+  "fusionauth",
   "fxmacrodata",
   "fysigo",
   "fyxer",
   "g2",
   "ga4-audit-by-markifact",
+  "ga4-reports-by-hypd-for-google-analytics",
   "ga4-skills",
   "ga4-skills-by-automations-app",
   "gabbiere",
@@ -867,6 +878,7 @@
   "gen-sage",
   "general-legal",
   "general-translation",
+  "genius-council",
   "getsearchablepdf",
   "getsearchablepdf-connector",
   "getty-images",
@@ -892,10 +904,12 @@
   "gmail",
   "gocardless",
   "godaddy",
+  "godot-game-design",
   "gomarble",
   "gong",
   "goodmem",
   "goodnotes",
+  "google-ads-audit-management-by-hypd",
   "google-ads-by-markifact",
   "google-ads-optimizer-automations-app",
   "google-analytics-by-markifact",
@@ -950,6 +964,7 @@
   "growthx",
   "grtwo-docs",
   "gsc-search-console-optimizer-automations-app",
+  "gtm-audits-by-hypd-for-google-tag-manager",
   "guardz",
   "guide-for-sales-navigator",
   "guidepoint",
@@ -960,6 +975,7 @@
   "hanover-park",
   "harmonic",
   "harness",
+  "harness-loop-by-thinh-le",
   "harness-mcp-server",
   "harvest-mcp",
   "harvey",
@@ -981,6 +997,7 @@
   "hevy",
   "hex",
   "highspot",
+  "hillnote",
   "hireotto-marketing-skills",
   "hive",
   "honeybadger",
@@ -991,15 +1008,18 @@
   "hostinger",
   "hostinger-connector",
   "house-blueprints-for-minecraft",
+  "htmlradar",
   "hubspot",
   "hubspot-sales",
   "hubspot-skills-automations-app",
   "hubstaff",
   "hugging-face",
   "huggingface-skills",
+  "human-design",
   "human-resources",
   "humantic-ai",
   "hunter",
+  "hypd-ai-paid-ads-analytics",
   "hyperframes",
   "hyperframes-connector",
   "ibisworld",
@@ -1063,6 +1083,7 @@
   "investment-banking",
   "invezgo",
   "invoices-payments-for-gohighlevel",
+  "involve-me",
   "ionoscloud-mcp",
   "ip-author",
   "ip-legal",
@@ -1077,6 +1098,7 @@
   "itinovo-crm",
   "iubenda",
   "ivo",
+  "ivp-ai-data-explorer",
   "j-p-morgan-asset-management-55ip",
   "jam",
   "jasper",
@@ -1109,6 +1131,7 @@
   "katana-cloud-inventory",
   "kauneonga",
   "keel",
+  "keel-hyperliquid-backtesting",
   "keenable",
   "kemory-plugin",
   "kepler",
@@ -1185,6 +1208,7 @@
   "letsbot",
   "letsfg",
   "levels",
+  "lextandem",
   "lifesight",
   "light",
   "lightbringer",
@@ -1207,6 +1231,7 @@
   "litera",
   "litigation-legal",
   "litmus-mcp",
+  "live-gantt",
   "livestorm",
   "living-world-kit-lite-for-rpg-maker-by-oasis-b",
   "llamaparse",
@@ -1254,6 +1279,8 @@
   "maia",
   "mailchimp-skills-automations-app",
   "mailerlite",
+  "mailopoly",
+  "mailprobe",
   "mailtrap",
   "make",
   "make-connector",
@@ -1271,6 +1298,8 @@
   "market-researcher",
   "marketing",
   "marketing-brain-saas-ecommerce-sales",
+  "marketing-dashboards-automations-app",
+  "marketing-reports-automations-app",
   "mary",
   "maryland-compass",
   "masjidbox",
@@ -1320,6 +1349,7 @@
   "meridian-connector-for-xero",
   "mermaid-chart",
   "meshy",
+  "meta-ads-audit-management-by-hypd-for-facebook-instagram-ads",
   "meta-ads-by-markifact",
   "meta-ads-by-og-facebook-instagram-ads",
   "meta-ads-skills-automations-app",
@@ -1469,12 +1499,14 @@
   "og-ads-manager",
   "og-for-google-ads-manage-audit-report",
   "oilpriceapi-oil-gas-commodity-prices",
+  "oktio-app",
   "okx-global-atk-simple",
   "omega-point",
   "omitly",
   "omni-analytics",
   "omnicasa",
   "omnisend-mcp",
+  "onarrival-travel",
   "onchaindiligence",
   "onepay",
   "onesignal",
@@ -1485,6 +1517,7 @@
   "onlyoffice-developer-tools",
   "ontora",
   "ontra",
+  "oorbital",
   "open-targets",
   "open-targets-connector",
   "openai-ads-by-markifact",
@@ -1555,6 +1588,7 @@
   "parcel",
   "passport-id-photo",
   "pasteapp",
+  "patchstack",
   "pathmode",
   "patlytics",
   "patsnap-ip-plugin",
@@ -1611,6 +1645,7 @@
   "pixeltable",
   "placecall",
   "plaid",
+  "planable",
   "planday",
   "planetscale",
   "planetscale-connector",
@@ -1622,6 +1657,7 @@
   "playwright",
   "pliant",
   "plintify",
+  "ploten",
   "plotly-cloud",
   "ploy",
   "plugin-dev",
@@ -1630,6 +1666,7 @@
   "pmitz",
   "pocket-capture",
   "pocketsmith-complete-access",
+  "podcast-search-by-listen-notes",
   "pointone",
   "polar-analytics",
   "polly",
@@ -1756,6 +1793,7 @@
   "read-and-send-imessages",
   "read-and-write-apple-notes",
   "readwise",
+  "real-city-map-design-for-minecraft",
   "realize-plugin",
   "receipts",
   "recipe360",
@@ -1791,6 +1829,7 @@
   "resolume-wire-mcp-server",
   "restream",
   "resy",
+  "reteno",
   "retool",
   "revax",
   "revealed",
@@ -1906,8 +1945,10 @@
   "sentry-connector",
   "seo-by-markifact",
   "seo-geo-aeo-optimizer-automations-app",
+  "seo-geo-by-hypd-ai-visibility-keywords-competitors-page-audits",
   "seo-optimize-listing-for-etsy",
   "seo-pop",
+  "seo-reports-by-hypd-for-google-search-console",
   "seo-skills",
   "seo-toolkit-ai-visibility-automations-app",
   "sequencehq",
@@ -1976,6 +2017,7 @@
   "socialinsider",
   "socket",
   "softr",
+  "solidity-workbench",
   "solstone",
   "solve-intelligence",
   "sonarqube",
@@ -1993,6 +2035,7 @@
   "spark",
   "sparxx-io",
   "speakai",
+  "specsheriff",
   "specter",
   "speeda",
   "speko",
@@ -2064,6 +2107,7 @@
   "supersei-crm",
   "supersql",
   "supersurf",
+  "suprsend",
   "survey-builder",
   "surveymonkey",
   "svg-logo-icon-maker",
@@ -2102,6 +2146,7 @@
   "telegram-posts-skills-automations-app",
   "tella",
   "tella-connector",
+  "telnyx-ai",
   "temporal",
   "terminal49",
   "terraform",
@@ -2127,6 +2172,7 @@
   "tiktok-ads-optimizer-automations-app",
   "tiktok-ads-skills-by-paidsync-ai",
   "tiktok-for-business",
+  "tiktok-organic-skills-automations-app",
   "tiller",
   "timebase-atlas",
   "timebase-historian",
@@ -2157,6 +2203,7 @@
   "tournament-bracket-maker",
   "tr-highq",
   "tracy-at-qode",
+  "traderwai-charts",
   "transactional-email-deliverability-automations-app",
   "transcription-subtitles",
   "translate-listings-for-etsy",
@@ -2179,6 +2226,7 @@
   "tseha",
   "tumblr-posts-skills-automations-app",
   "turbooffice",
+  "turf",
   "turkish-airlines",
   "turo",
   "turquoise",
@@ -2200,6 +2248,7 @@
   "ui5",
   "ui5-modernization",
   "ui5-typescript-conversion",
+  "uixmap-ui-ux-design-boards",
   "ukg-bryte",
   "ukg-bryte-connector",
   "ultipa",
@@ -2225,6 +2274,7 @@
   "vaadin",
   "vaadin-skills",
   "vaisala-xweather",
+  "vakilat-research-skill",
   "validity-engage",
   "vals",
   "valtown",
@@ -2307,6 +2357,15 @@
   "weweb",
   "wflow",
   "what-if-explorer",
+  "what-if-the-detective-built-this",
+  "what-if-the-lookout-built-this",
+  "what-if-the-odds-maker-built-this",
+  "what-if-the-refiner-built-this",
+  "what-if-the-scaler-built-this",
+  "what-if-the-steward-built-this",
+  "what-if-the-stress-tester-built-this",
+  "what-if-the-tactician-built-this",
+  "what-if-the-theorist-built-this",
   "whatagraph-marketing",
   "whatsapp-business-skills-automations-app",
   "whenever",
@@ -2345,6 +2404,7 @@
   "woocommerce-sales-cro-automations-app",
   "woodstitch-human-tts-voice-ai-evals",
   "word-by-anthropic",
+  "wordguide",
   "wordpress-com",
   "wordpress-lead-generation-cro-automations-app",
   "wordpress-mcp",
@@ -2432,14 +2492,435 @@
   "zsky",
   "zyte-web-data"
  ],
- "pending": [],
+ "pending": [
+  {
+   "slug": "aeo-skills-ai-visibility-audit-and-reports",
+   "name": "AEO Skills: AI Visibility Audit and Reports",
+   "desc": "AEO audit for your own website. See whether ChatGPT, Claude, Perplexity, Gemini and Google AI Overviews can reach and read your pages, whether they cite your site or name your brand, and what to improve for your readers. Includes a page audit, a robots.txt check for AI crawlers, a citation tracker, and daily and weekly AI visibility reports. For answer engine optimization (AEO), generative engine optimization (GEO) and AI SEO. It reports and advises: it does not write or publish content. No API",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "analytics-agent-atlanai",
+   "name": "Analytics Agent",
+   "desc": "Build an agent that answers your data questions, on a demo or your own data: I extract the context in your dashboards and past queries, add detailed information to it and validate it, then you store it here or save it to Atlan Trident, ask it questions and build a dashboard. When you start a build or an accuracy check, I can run helper agents in your session, and I say so first.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "auto-dev",
+   "name": "Auto.dev",
+   "desc": "Vehicle data from Auto.dev in Claude: decode a VIN, search car listings, and get photos, specs, recalls, payment and interest-rate estimates, taxes and fees, total cost of ownership, vehicle values, manufacturer incentives and dealer search.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "carbon-alt-delete",
+   "name": "Carbon+Alt+Delete",
+   "desc": "Carbon+Alt+Delete MCP connector with skills for sustainability consultants: the CADdy companion, project diarist, support and custom-field workflows.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "deid",
+   "name": "Deid",
+   "desc": "Gives Claude the text of a document with names and other personal information replaced by placeholders, on your computer, and puts the original information back into Claude's answer there. Requires the Deid application on a Mac.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "duda",
+   "name": "Duda",
+   "desc": "Create Duda Editor websites and Vibe projects (sites and apps), manage blogs, ecommerce, bookings and collections, run marketing automation and AI search visibility (AEO), and handle client accounts and site access.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "ezrems",
+   "name": "이지램스 (ezREMS)",
+   "desc": "이지램스(ezREMS) PMS의 월간 운영 현황, 계약 만기, 미납 현황을 Claude에서 확인하고 후속 조치를 준비합니다. Review property operations, lease expirations and overdue balances with your ezREMS PMS account.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "flask",
+   "name": "Flask",
+   "desc": "Make better videos by giving better feedback. Talk and draw over the video to share what you really mean, and your agent makes the next version from it. For Flask (flask.do), the video review app, not the Python web framework.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "fountain",
+   "name": "Fountain",
+   "desc": "Set up Fountain for your podcast: your show, your channels, the look of your clips, and your preferences.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "fusionauth",
+   "name": "FusionAuth",
+   "desc": "Install FusionAuth locally with Docker, add FusionAuth login to an app with OpenID Connect, and answer FusionAuth questions from the docs through the FusionAuth Docs MCP server.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "ga4-reports-by-hypd-for-google-analytics",
+   "name": "GA4 Reports by HYPD for Google Analytics",
+   "desc": "Web analytics on your Google Analytics 4 data in plain language: GA4 traffic reports, traffic drops and spikes, tracking health checks, campaign and channel performance, landing pages, e-commerce products, funnels and realtime checks. Read-only: HYPD never changes your property, events or settings.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "genius-council",
+   "name": "Genius Council",
+   "desc": "Put a real decision to ten named problem-solving habits and get one call: only the members whose habit changes the answer are seated, each take is built on the supplied numbers, one member argues the other side, the disagreements come with what would settle them, and the answer ends with one recommendation, its first step and a tripwire. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "godot-game-design",
+   "name": "Godot Game Design",
+   "desc": "Describe a game and get it finished in Godot: a Windows program, an Android app or a web page you can send to friends.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "google-ads-audit-management-by-hypd",
+   "name": "Google Ads Audit & Management by HYPD",
+   "desc": "Audit and manage your Google Ads Accounts in plain language: Google Ads audits, wasted spend and search terms, performance reports, performance drops, conversion tracking checks, Performance Max and Shopping reviews, and keyword, negative keyword, budget, bid, ad and campaign changes. Every change waits for your approval, and HYPD logs each applied change so most can be undone from chat.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "gtm-audits-by-hypd-for-google-tag-manager",
+   "name": "GTM Audits by HYPD for Google Tag Manager",
+   "desc": "Audit and change your Google Tag Manager containers in plain language: GTM container audits, tag troubleshooting, conversion tracking checks, release reviews, server-side container audits, and tag, trigger and variable changes you approve before they are written. HYPD never deletes anything, and only a version you publish reaches your site.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "harness-loop-by-thinh-le",
+   "name": "Harness Loop by Thinh Le",
+   "desc": "A portable process for AI coding agents: UI design, technical design, write, review, verify. Five stage skills and five role agents; run `npx @thinhledev/harness init` in a project to record its facts and guardrails (also sets the project up for Codex).",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "hillnote",
+   "name": "Hillnote",
+   "desc": "Work in your synced Hillnote workspaces through Hillnote's Cloud MCP: documents, slide decks, databases and kanban boards, sheets, moodboards, libraries and HTML tools.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "htmlradar",
+   "name": "HTMLRadar",
+   "desc": "Publish the HTML you just generated as a tracked link, then ask who read it and which sections they spent time on. The tools can publish, replace and switch off pages, change who can open a link, and reply to comments. The agent is told to use these only when you ask; a read-only sign-in refuses them. HTMLRadar’s reader terms, linked on every page a reader opens, say what is recorded and that the sender sees it.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "human-design",
+   "name": "Human Design",
+   "desc": "Interfaces that look made by a person for the product, not generated: a design identity per project, colour that fits the business domain, every interaction state, real photographs, scroll motion that costs no speed or SEO, and Chrome renders that measure the result. Sites, web apps, desktop, iOS, Android and stores.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "hypd-ai-paid-ads-analytics",
+   "name": "HYPD AI - Paid Ads & Analytics",
+   "desc": "Google Ads, Meta (Facebook) Ads, Google Analytics (GA4) and Merchant Center analysis in plain language. Campaign performance, ROAS breakdowns, wasted-spend checks, creative and audience insights, funnels and attribution, Shopping feed diagnostics, keyword and competitor research, and landing-page checks. Read-only: HYPD reports on your accounts and never changes your campaigns.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "involve-me",
+   "name": "Involve.me",
+   "desc": "Save leads from your own website or app to the involve.me CRM with the headless CRM API, and manage contacts, funnels and responses from Claude.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "ivp-ai-data-explorer",
+   "name": "IVP ai Data Explorer",
+   "desc": "Ask questions of your IVP ai data from Claude, see the answers as charts and dashboards, and find out what changed and why. It can also make changes when you allow it: run Deskless tasks, start missions, change when tasks run, add and update form entries, confirm, dismiss, mute or rescan Signals, and mark task outputs as read. It only reaches what your IVP ai account can already reach, and never deletes anything.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "keel-hyperliquid-backtesting",
+   "name": "Keel: Hyperliquid backtesting",
+   "desc": "Backtesting and paper trading for the strategy you describe. Market screener, research, indicators and signals for quant and algo strategies on Hyperliquid perps: crypto, stocks, forex, gold and oil.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "lextandem",
+   "name": "LexTandem",
+   "desc": "Permet à Claude de répondre en droit français à partir des sources officielles (décisions de justice, lois, doctrine), avec des citations exactes et le lien de chaque source.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "live-gantt",
+   "name": "Live Gantt",
+   "desc": "A local, live Gantt chart of Claude Code tasks, agents, external runs, and milestone forecasts.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "mailopoly",
+   "name": "Mailopoly",
+   "desc": "Mailopoly connects all your accounts at once — Gmail, Outlook, Yahoo, iCloud and any IMAP mailbox — and gives your AI assistant every one of them through a single connection. With business channels added to your plan, that connection also covers your Slack, Teams, WhatsApp, Instagram, Messenger, TikTok and X messages. It is also where your agents meet: through the Mailopoly Switchboard an assistant can message you in your inbox and on your phone, ask a question and wait for the answer, and hand",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "mailprobe",
+   "name": "MailProbe",
+   "desc": "Verify email addresses in real time from your assistant: deliverability, disposable and role addresses, typo fixes. Nothing is sent to the address. Hosted in the EU.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "marketing-dashboards-automations-app",
+   "name": "Marketing Dashboards - Automations.app",
+   "desc": "Build decision-ready marketing dashboards with 18 AI skills for KPI scorecards, executive views, cross-channel analytics, SEO, paid media, funnels, cohorts, revenue, ecommerce, lifecycle, pacing, accessible charts, data quality and alerts.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "marketing-reports-automations-app",
+   "name": "Marketing Reports - Automations.app",
+   "desc": "Create reliable marketing reports with 19 focused skills for executive and client updates, SEO, paid media, campaigns, attribution, cohorts, ecommerce, pipeline, email, experiments, anomalies, budget pacing, benchmarking, forecasting, reporting QA and action plans. Connect eligible marketing data at https://automations.app/ or use authorized exports. Compare like metrics, explain what changed, and prioritize next steps with clear evidence and caveats.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "meta-ads-audit-management-by-hypd-for-facebook-instagram-ads",
+   "name": "Meta Ads Audit & Management by HYPD for Facebook & Instagram Ads",
+   "desc": "Audit and manage your Meta ad accounts on Facebook and Instagram in plain language: Meta Ads audits, weekly and monthly performance reports, performance drops, creative analysis and creative fatigue, audience and placement breakdowns, pixel and conversion tracking checks, and status, budget, bid, targeting, audience, ad and campaign changes. Every change waits for your approval, and HYPD logs each applied change so most can be undone from chat.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "oktio-app",
+   "name": "Oktio.app",
+   "desc": "Instagram analytics and creator tools in Claude: review your performance, price, prepare and run brand deals, build media kits and campaign reports, prove your stats with Oktio Verified, run giveaway draws, set up auto-replies, DM funnels, Comments Guard and your Bio Link from your live Oktio.app data.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "onarrival-travel",
+   "name": "OnArrival Travel",
+   "desc": "Search and book flights and hotels on your OnArrival account. Every booking ends in a payment link you pay on Razorpay's secure page.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "oorbital",
+   "name": "Oorbital",
+   "desc": "Oorbi improves your prompts inside the AI you already use, saves what works as reusable Moves, and finds and uses your Moves, your company's and Oorbital's, in the AIs you use, in Oorbi in Chrome and in the Oorbital Console.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "patchstack",
+   "name": "Patchstack",
+   "desc": "Connect a JS/Node project to Patchstack: check its packages for known vulnerabilities, add runtime protection, and get one link to connect your Patchstack account.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "planable",
+   "name": "Planable",
+   "desc": "Production-ready skills for social media managers using Planable: draft post batches, clear the approval queue, audit the calendar, build monthly performance reports, compare clients, surface content patterns, and — with SE Ranking connected — turn SEO and AI-search gaps into social campaigns, coordinate page rewrites, run local/GBP visibility, build onboarding proposals, and generate unified SEO + AI + social reports. Needs the Planable connector from the Claude directory.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "ploten",
+   "name": "Ploten",
+   "desc": "Ploten is a report MCP server for Power BI Desktop. Claude Code edits the report you have open, live, with no save and no reload. This plugin starts the Ploten that you installed on your Windows PC.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "podcast-search-by-listen-notes",
+   "name": "Podcast Search by Listen Notes",
+   "desc": "Podcast research, PR leads, media monitoring, playlist management, on-demand transcription, and API billing with Listen Notes.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "real-city-map-design-for-minecraft",
+   "name": "Real City Map Design for Minecraft",
+   "desc": "Walk down your own street in Minecraft: name a town and get a world with its real streets, houses and hills. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "reteno",
+   "name": "Reteno",
+   "desc": "Reteno email creation, editing, localization, analytics, deliverability, Business Profile updates, segments and workflows",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "seo-geo-by-hypd-ai-visibility-keywords-competitors-page-audits",
+   "name": "SEO & GEO by HYPD: AI Visibility, Keywords, Competitors & Page Audits",
+   "desc": "SEO and GEO in plain language: AI visibility checks in AI answers and Google's AI Overviews, organic traffic drops from your Search Console and GA4 data, keyword research with difficulty and intent, SERP analysis, competitor keyword gaps, backlink checks, content briefs, indexing checks and page audits with Core Web Vitals. Read-only: HYPD never changes your site, your Search Console property or your GA4 property.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "seo-reports-by-hypd-for-google-search-console",
+   "name": "SEO Reports by HYPD for Google Search Console",
+   "desc": "SEO analysis on your Google Search Console data in plain language: GSC performance reports, traffic drops, indexing checks, ranking opportunities, keyword cannibalization and sitemap health. Read-only: HYPD never requests indexing, submits sitemaps or changes your properties.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "solidity-workbench",
+   "name": "Solidity Workbench",
+   "desc": "Solidity skills for coding agents. Solidity Storage Optimizer reduces what a contract pays for storage: fewer slots per record, and freed slots reused.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "specsheriff",
+   "name": "SpecSheriff",
+   "desc": "Spec-anchored development: the skills, the SpecSheriff guidelines and the SpecSheriff tools that hold a specification, its tests and its code to one another.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "suprsend",
+   "name": "Suprsend",
+   "desc": "SuprSend for Claude: the hosted SuprSend MCP server (users, preferences, tenants, lists, workflows, templates, events, delivery data) and a skill that guides Claude through it.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "telnyx-ai",
+   "name": "Telnyx AI",
+   "desc": "Troubleshoot Telnyx messaging, numbers, voice events and AI Assistants with ten offline guides. Compare sample configurations and interpret delivery, routing and indexing results.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "tiktok-organic-skills-automations-app",
+   "name": "TikTok Organic Skills - Automations.app",
+   "desc": "Plan TikTok organic content, hooks, scripts, search discovery, retention, audience growth, community insights and creative experiments. Includes 16 draft-only and read-only agent skills by Automations.app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "traderwai-charts",
+   "name": "TraderWAI Charts",
+   "desc": "Live trading charts, exact OHLC data, charts marked with Claude's analysis and strategy backtests for forex, gold, indices, oil, futures and crypto, plus skills for top-down market analysis, honest backtests and trade plans. Read-only: no broker access, no orders.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "turf",
+   "name": "Turf",
+   "desc": "Self-hosted, autonomous infrastructure-as-code tool, built on OpenTofu. Plan, apply and destroy your Terraform-compatible configurations from Claude Code. By default Claude applies a low-risk plan itself and asks you before any other plan or a destroy; your AGENTS.md or CLAUDE.md can change that. Needs Node 18+ on macOS or Linux, and nothing else: the first start downloads Turf, and the engine starts on demand. Turf is proprietary, with a free Community Edition; terms apply.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "uixmap-ui-ux-design-boards",
+   "name": "uixmap: UI/UX Design Boards",
+   "desc": "Claude studies your product first, then designs it as boards that live in your repository as code: brand, design system, menus, pages, texts and flows. Every board is one HTML file that opens without a network, in every language, theme, size and state you chose.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "vakilat-research-skill",
+   "name": "Vakilat Research Skill",
+   "desc": "Search, read and check Supreme Court of India judgments from 1950, with the Court's own paragraph numbers, word-for-word quote checks, a check of every citation in your own draft, later citing judgments and the IPC to BNS, CrPC to BNSS and Evidence Act to BSA table. Research help for lawyers, not legal advice. Includes the Vakilat connector, so you don't need to add it separately.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-detective-built-this",
+   "name": "What If the Detective Built This",
+   "desc": "Find out what actually happened before anyone acts, and give a plain-verdict review when asked to have the Detective take a look: the evidence chain rebuilt from your own records, every party that could cause or hide the problem checked against a record it does not control (your own monitors, dashboards and vendors included), plain means you can inspect and undo instead of a black box, one small prepared check per known threat, and the standing rules held under the deadline. By Lex from",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-lookout-built-this",
+   "name": "What If the Lookout Built This",
+   "desc": "Find the early-warning signal before the damage lands and give a plain-verdict review when asked to have the Lookout take a look: the leading indicator with its lead time and a trigger that reaches a named person, the cheapest working version from what is already at hand, the first version shipped to one real person nearby, the harm of shipping carelessly weighed against the harm of waiting, and the work fitted to one person's hours. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-odds-maker-built-this",
+   "name": "What If the Odds-Maker Built This",
+   "desc": "Run the numbers before the opinion: expected value, break-even, how much the sample can tell, and the one variable that flips the decision. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-refiner-built-this",
+   "name": "What If the Refiner Built This",
+   "desc": "Make something that already works quicker, clearer and harder to get wrong for the person who uses it, and give a plain-verdict review when asked to have the Refiner take a look: the clunky path priced in your own numbers against the better option, fewer steps with a sensible default and clear feedback, each old check kept or dropped on its record, scattered tools folded into one, and a short trial with the real user. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-scaler-built-this",
+   "name": "What If the Scaler Built This",
+   "desc": "Change the scale before committing: the smallest real test, the multiple where it breaks, isolated parts rolled out in waves, and the runaway check on automation that acts alone. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-steward-built-this",
+   "name": "What If the Steward Built This",
+   "desc": "Build on what only the team has, guard the core and make the work outlive any one person, vendor or copy, and give a plain-verdict review when asked to have the Steward take a look: the asset with its numbers, what stays protected and who may touch it, the team's own past rule, a runbook a second person has performed, and a fallback for every single point of failure. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-stress-tester-built-this",
+   "name": "What If the Stress-Tester Built This",
+   "desc": "Run the worst day before trusting a plan, and give a plain-verdict review when asked to have the Stress-Tester take a look: the damage in numbers, the feedback loop that grows it and a circuit breaker with a trip point, bad-day rules written while calm, the plain honest check first, and who holds the stop. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-tactician-built-this",
+   "name": "What If the Tactician Built This",
+   "desc": "Play each real option forward to its end state, including how the other side will answer, and give a plain-verdict review when asked to have the Tactician take a look: the one narrow path that still wins with its deliberate sacrifice named, reversible steps first with the risky one rehearsed, the loop changed when a party will not move, and the exact execution with the point where a specialist takes over. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "what-if-the-theorist-built-this",
+   "name": "What If the Theorist Built This",
+   "desc": "Find the rule behind a family of results, predict the next case before building, and pick where the rule says success is possible. By Lex from SigmaStudioz.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "wordguide",
+   "name": "WordGuide",
+   "desc": "WordGuide enables Claude to answer life questions from a Christian perspective that reads the Bible literally, with Scripture quoted word for word from public-domain and openly licensed translations. It offers passage lookup, search, cross-references, word studies, a daily reading plan, and devotional, all without a WordGuide account. By signing in, you can track notes, highlights, verse memorization, and reading progress as well.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-29"
+  }
+ ],
  "last_digest": "2026-12-28",
  "baseline": "2026-12-14",
  "translate": {
   "date": "2026-12-28",
   "calls": 1
  },
- "total": 2429,
+ "total": 2489,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
