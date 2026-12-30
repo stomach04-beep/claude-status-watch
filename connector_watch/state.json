@@ -6,7 +6,10 @@
   "1password",
   "1password-connector",
   "24-automations-app",
+  "2d-game-design",
   "3d-cad-converter",
+  "3d-game-maker",
+  "3d-horror-game-design",
   "3d-print-designer",
   "3d-terrain-design-for-games",
   "42crunch-api-security-testing",
@@ -100,6 +103,8 @@
   "airwallex-agentos",
   "airwallex-c8725a",
   "airwallex-connector",
+  "aiteh-social",
+  "aiteh-wordpress",
   "aiven",
   "aiwyn-tax",
   "akil-nyc",
@@ -131,7 +136,6 @@
   "amplitude-connector",
   "ampolletta",
   "analytics-agent",
-  "analytics-agent-atlanai",
   "analytics-search-console-skills-automations-app",
   "ancestralfire",
   "ando",
@@ -236,6 +240,7 @@
   "b12-website-generator",
   "backdrop",
   "background-remover",
+  "backlinkgpt",
   "backlog",
   "backstory",
   "badger-maps-standard",
@@ -285,6 +290,7 @@
   "bitpanda",
   "bitrise-mcp",
   "bitsight",
+  "bizaiteh",
   "black-diamond",
   "black-duck-security-scanner",
   "blackbaud",
@@ -314,6 +320,7 @@
   "bonsai",
   "bonusly",
   "booking",
+  "bookipi",
   "borders",
   "bota",
   "botify",
@@ -342,6 +349,7 @@
   "brisk-teaching",
   "broken-link-checker",
   "bronto",
+  "browser-game-design",
   "browser-use",
   "bruno",
   "bubble-letter-generator",
@@ -357,6 +365,7 @@
   "business-websites-by-sitelas",
   "busycal",
   "bwg-global-research",
+  "cad-part-design",
   "cafeteria",
   "caffeine",
   "caisey",
@@ -448,6 +457,7 @@
   "claude-security",
   "clawifi",
   "clay",
+  "cleaning-business-crm-by-makebox",
   "clear-street-studio",
   "clearstreet",
   "clerk",
@@ -508,6 +518,8 @@
   "commit-commands",
   "common-room",
   "common-room-connector",
+  "commonquant",
+  "commonquant-research",
   "community-funding-nz",
   "competitive-skills-by-lmty",
   "competitor-shop-tracker-for-etsy",
@@ -532,6 +544,7 @@
   "control-chrome",
   "control-your-mac",
   "controlplane",
+  "conv2pdf",
   "conversations-sms-for-gohighlevel",
   "convertfile",
   "convex",
@@ -653,6 +666,7 @@
   "dice",
   "didit",
   "diffchecker",
+  "differ",
   "diffit",
   "digits",
   "directbooker",
@@ -661,6 +675,7 @@
   "display-video-360-by-markifact",
   "display-video-360-skills-automations-app",
   "diversion",
+  "dlv-insight",
   "dnb-risk-analytics",
   "docfarm",
   "docling-mcp",
@@ -689,6 +704,7 @@
   "duda",
   "duende-skills",
   "duvo-mcp",
+  "dv360-optimizer-automations-app",
   "dx-devextreme",
   "dx-reporting",
   "dx-winforms",
@@ -713,6 +729,7 @@
   "elfcare",
   "elicit",
   "elixir-ls-lsp",
+  "elmah-io",
   "email-campaigns-automations-app",
   "email-campaigns-newsletters-poptin",
   "email-design-copy-automations-app",
@@ -870,6 +887,7 @@
   "gainsight-cs",
   "gainsight-customer-communities",
   "gainsight-staircase-ai",
+  "game-tester-for-godot",
   "gamma",
   "gc-ai",
   "geekbot",
@@ -924,6 +942,7 @@
   "google-drive",
   "google-merchant-center-automations-app",
   "google-merchant-center-by-markifact",
+  "google-merchant-center-shopping-feed-audit-by-hypd",
   "google-search-console-automations-app",
   "google-search-console-by-markifact",
   "google-search-console-by-paidsync-ai",
@@ -959,6 +978,7 @@
   "griffin31",
   "groundcover",
   "growsurf",
+  "growth-method",
   "growthbook",
   "growthbook-connector",
   "growthx",
@@ -987,6 +1007,7 @@
   "helium-10",
   "helius",
   "helix-genosphere",
+  "hellosafe-travel-insurance",
   "hermoso",
   "hermoso-ad-research",
   "hermoso-ads-reporting",
@@ -996,6 +1017,7 @@
   "hertz-car-rental",
   "hevy",
   "hex",
+  "heymax",
   "highspot",
   "hillnote",
   "hireotto-marketing-skills",
@@ -1008,6 +1030,8 @@
   "hostinger",
   "hostinger-connector",
   "house-blueprints-for-minecraft",
+  "houtini-ai-detect",
+  "houtini-seo-audit-console",
   "htmlradar",
   "hubspot",
   "hubspot-sales",
@@ -1019,6 +1043,7 @@
   "human-resources",
   "humantic-ai",
   "hunter",
+  "hvac-crm-by-makebox",
   "hypd-ai-paid-ads-analytics",
   "hyperframes",
   "hyperframes-connector",
@@ -1136,6 +1161,7 @@
   "kemory-plugin",
   "kepler",
   "ketryx",
+  "keyword-research-by-hypd-ai",
   "keyword-research-by-markifact",
   "keyword-research-for-etsy",
   "keyword-research-skills-automations-app",
@@ -1210,13 +1236,16 @@
   "levels",
   "lextandem",
   "lifesight",
+  "lifesight-marketing-measurement-budget-optimization",
   "light",
   "lightbringer",
+  "lightbringer-lightbringer-patents",
   "lightfield",
   "lilt",
   "lindo-ai",
   "linear",
   "linear-connector",
+  "linkedin-ads-audit-reports-by-hypd-for-campaign-manager",
   "linkedin-ads-by-markifact",
   "linkedin-ads-optimizer-automations-app",
   "linkedin-ads-skills-by-paidsync-ai",
@@ -1225,6 +1254,7 @@
   "linkly",
   "linkly-connector",
   "linksquares",
+  "linktwin",
   "liquid-lsp",
   "liquid-skills",
   "listen-labs",
@@ -1238,6 +1268,7 @@
   "lloyd",
   "local-falcon",
   "local-falcon-7832b1",
+  "lofty",
   "logfire",
   "logmein-resolve",
   "logo-generator",
@@ -1250,6 +1281,7 @@
   "loopio",
   "loops",
   "lorikeet",
+  "louvain",
   "lovable",
   "lovable-connector",
   "lseg",
@@ -1300,6 +1332,7 @@
   "marketing-brain-saas-ecommerce-sales",
   "marketing-dashboards-automations-app",
   "marketing-reports-automations-app",
+  "martechdb",
   "mary",
   "maryland-compass",
   "masjidbox",
@@ -1307,6 +1340,7 @@
   "mastercard-developers",
   "mastodon-posts-skills-automations-app",
   "math-olympiad",
+  "matter-mail",
   "mattpocock-skills",
   "maven-bio",
   "mcafee",
@@ -1365,6 +1399,7 @@
   "mgdb",
   "mgt-quoting",
   "microsoft-365",
+  "microsoft-ads-audit-management-by-hypd-for-bing-ads",
   "microsoft-ads-by-markifact",
   "microsoft-ads-optimizer-automations-app",
   "microsoft-ads-skills-by-paidsync-ai",
@@ -1391,6 +1426,7 @@
   "mlflow",
   "mobbin",
   "mobbin-connector",
+  "mobile-game-design",
   "moda",
   "modal",
   "model-builder",
@@ -1486,6 +1522,7 @@
   "numbersgame-mcp",
   "numbersgame-mcp-square",
   "numbersgame-ramp",
+  "nunify",
   "nutrient-dws",
   "nutrient-pdf-editor",
   "nutshell-crm",
@@ -1496,6 +1533,8 @@
   "nvidia-skills",
   "oak-national-academy",
   "oak-national-academy-connector",
+  "obsignus",
+  "odyssey-signal",
   "og-ads-manager",
   "og-for-google-ads-manage-audit-report",
   "oilpriceapi-oil-gas-commodity-prices",
@@ -1550,6 +1589,7 @@
   "orion",
   "orion-advisor-solutions",
   "orla",
+  "orla-finance",
   "orla-finance-ai-recipes",
   "orshot",
   "orshot-connector",
@@ -1583,6 +1623,7 @@
   "papermark",
   "paperoffice",
   "papers-with-code",
+  "paragrafiq",
   "parallel",
   "parallel-search",
   "parcel",
@@ -1592,6 +1633,8 @@
   "pathmode",
   "patlytics",
   "patsnap-ip-plugin",
+  "patsnap-life-sciences-plugin",
+  "paubox",
   "paxton-legal-research",
   "paybooc-shopping-rewards",
   "paycor-wise-assistant",
@@ -1628,6 +1671,7 @@
   "pi-security",
   "picpay",
   "picsart-media-studio",
+  "pie-project-management-skills",
   "pigment",
   "pigment-connector",
   "pinata",
@@ -1642,6 +1686,7 @@
   "pitch",
   "pitch-agent",
   "pitchbook",
+  "pixel-art-game-design",
   "pixeltable",
   "placecall",
   "plaid",
@@ -1649,7 +1694,9 @@
   "planday",
   "planetscale",
   "planetscale-connector",
+  "planner-5d",
   "planning-center",
+  "platformer-game-design",
   "plaud",
   "play-sheet-music",
   "playground",
@@ -1679,6 +1726,7 @@
   "popups-design-copy-automations-app",
   "porkbun",
   "port-io",
+  "postfast",
   "posthog",
   "posthog-connector",
   "postiz",
@@ -1767,6 +1815,7 @@
   "quo",
   "quora-ads-optimizer-automations-app",
   "quran-ai",
+  "racing-game-design",
   "radix-underwriting",
   "railcore",
   "railcore-connector",
@@ -1862,9 +1911,12 @@
   "rocketreach-connector",
   "rockhopper",
   "rome2rio",
+  "rook-skills",
   "rootly",
   "rootly-connector",
   "rootly-rootlyhq",
+  "roots-local-messages-bridge",
+  "rpg-game-design",
   "rpg-maker-helper-by-oasis-b",
   "rsvpify",
   "rt-request-tracker",
@@ -1967,6 +2019,7 @@
   "shippo-connector",
   "shipstatic",
   "shipt",
+  "shooter-tank-game-design",
   "shop",
   "shopify",
   "shopify-ai-toolkit",
@@ -1984,6 +2037,8 @@
   "signnow",
   "signwell",
   "similarweb",
+  "simple-time-tracker",
+  "simulation-game-design",
   "singlestore",
   "sisense-mcp",
   "sitelas",
@@ -2055,6 +2110,7 @@
   "stack-overflow-for-agents",
   "stackhawk-api",
   "stackhawk-hawkscan",
+  "stackin",
   "stackql-mcp-server",
   "stagehand",
   "starburst",
@@ -2067,6 +2123,7 @@
   "store-manager-for-horoshop-by-makebox",
   "storeconnect-agent-skills",
   "strand-ai",
+  "strategy-game-design",
   "strava",
   "streaming-skills-plugin",
   "streamline-icons",
@@ -2098,6 +2155,7 @@
   "superhuman-docs",
   "superhuman-mail",
   "superlawyer",
+  "supermailos",
   "superme",
   "superme-connector",
   "supermetrics",
@@ -2110,6 +2168,7 @@
   "suprsend",
   "survey-builder",
   "surveymonkey",
+  "survival-crafting-game-design",
   "svg-logo-icon-maker",
   "swagger",
   "swagger-contract-testing",
@@ -2129,6 +2188,8 @@
   "tally",
   "tana",
   "tango",
+  "tanqory-partners",
+  "tanqory-store",
   "taokeh",
   "taplio",
   "task-manager-for-gohighlevel",
@@ -2173,9 +2234,11 @@
   "tiktok-ads-skills-by-paidsync-ai",
   "tiktok-for-business",
   "tiktok-organic-skills-automations-app",
+  "tiktok-posts-skills-automations-app",
   "tiller",
   "timebase-atlas",
   "timebase-historian",
+  "timecamp",
   "tineo",
   "tines",
   "tines-3b",
@@ -2230,6 +2293,7 @@
   "turkish-airlines",
   "turo",
   "turquoise",
+  "tutor-modes",
   "twelvedata",
   "twelvelabs",
   "twilio",
@@ -2258,6 +2322,7 @@
   "unify",
   "unity",
   "unleash-feature-flags",
+  "unless",
   "unpaid-intern",
   "unreal-engine-skills-for-claude-code",
   "unsplash",
@@ -2318,7 +2383,9 @@
   "vidiq",
   "vidiq-connector",
   "visier",
+  "viskel",
   "vistaprint",
+  "visual-novel-story-game-design",
   "vital-care-finder",
   "vm-disk-cleanup",
   "vocal-remover",
@@ -2366,7 +2433,10 @@
   "what-if-the-stress-tester-built-this",
   "what-if-the-tactician-built-this",
   "what-if-the-theorist-built-this",
+  "what-property",
+  "what-property-calculators",
   "whatagraph-marketing",
+  "whatsapp-business-customer-support-by-chatway",
   "whatsapp-business-skills-automations-app",
   "whenever",
   "whimsical",
@@ -2406,6 +2476,7 @@
   "word-by-anthropic",
   "wordguide",
   "wordpress-com",
+  "wordpress-customer-support-live-chat-by-chatway",
   "wordpress-lead-generation-cro-automations-app",
   "wordpress-mcp",
   "workable",
@@ -2912,6 +2983,498 @@
    "desc": "WordGuide enables Claude to answer life questions from a Christian perspective that reads the Bible literally, with Scripture quoted word for word from public-domain and openly licensed translations. It offers passage lookup, search, cross-references, word studies, a daily reading plan, and devotional, all without a WordGuide account. By signing in, you can track notes, highlights, verse memorization, and reading progress as well.",
    "kind": "プラグイン",
    "first_seen": "2026-12-29"
+  },
+  {
+   "slug": "2d-game-design",
+   "name": "2D Game Design",
+   "desc": "Describe a 2D game and play it: puzzle, shooter, arcade or top-down adventure, as a web page, a Windows program or an Android app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "3d-game-maker",
+   "name": "3D Game Maker",
+   "desc": "Describe a 3D game and play it: racing, open world, shooter or adventure, as a web page, a Windows program or an Android app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "3d-horror-game-design",
+   "name": "3D Horror Game Design",
+   "desc": "Describe a horror game and play it: dark rooms, a flashlight, sounds and something that hunts you.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "aiteh-social",
+   "name": "AITEH Social",
+   "desc": "Agenții de social media ai aplicației AITEH Social: publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "aiteh-wordpress",
+   "name": "AITEH WordPress",
+   "desc": "Four agents for your WordPress sites managed by AITEH: content editor, WooCommerce shop manager, site health and SEO. They work through the AITEH WordPress connector, with the rights of your WordPress role, and change nothing without your confirmation. / Patru agenți pentru site-urile tale WordPress administrate de AITEH: redactor de conținut, manager de magazin WooCommerce, sănătatea site-ului și SEO.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "backlinkgpt",
+   "name": "BacklinkGPT",
+   "desc": "Read saved backlink wins, compare search traffic around link placements and summarize outreach and AI visibility trends for one BacklinkGPT workspace.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "bizaiteh",
+   "name": "BizAITEH",
+   "desc": "Teaches Claude to work correctly with your BizAITEH instance (AITEH's ERP and CRM): accounts, opportunities, projects, tasks, sprints, tags and automated follow-up messages, a networking event end to end and client reports for a sprint or a maintenance month. It brings the BizAITEH connector, one connection through your AITEH account to every BizAITEH instance you are linked to, and works with your Biz permissions in each, and changes nothing without telling you first. / Îl învață pe Claude să",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "bookipi",
+   "name": "Bookipi",
+   "desc": "Run your business from chat — invoices, customers, expenses, deals, proposals, eSign contracts, meetings, reports and your website. Connects the hosted Bookipi connector; sign in with your Bookipi account in the browser.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "browser-game-design",
+   "name": "Browser Game Design",
+   "desc": "Describe a game and get one web page that plays in the browser and that you can send to friends.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "cad-part-design",
+   "name": "CAD Part Design",
+   "desc": "Describe a part and get it as a STEP file and a FreeCAD project, ready for your CAD program or a machine shop.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "cleaning-business-crm-by-makebox",
+   "name": "Cleaning Business CRM by MakeBox",
+   "desc": "Run your cleaning business CRM from Claude: answer requests, quote by your own price rules, plan regular visits, ask for reviews. It works with the CRM you connect through MakeBox, ours or your GoHighLevel; the plugin alone is not a CRM. Claude is told to ask before changes. You get all MakeBox tools for GoHighLevel, not only cleaning work: more than 700 actions for contacts, conversations, calendars, deals, workflows, invoices, emails, social posts and more. One MakeBox plan covers all the",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "commonquant",
+   "name": "CommonQuant",
+   "desc": "Check stock research and sources. Test rules with virtual cash in historical replay and paper trading where available. Not financial advice.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "commonquant-research",
+   "name": "CommonQuant Research",
+   "desc": "Sign in to CommonQuant to read sourced market ideas, check public discussions and screen companies using dated financial statements.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "conv2pdf",
+   "name": "Conv2pdf",
+   "desc": "Convert Office documents, images, e-books and web pages to PDF, convert PDFs to Word or to images, and merge, split, compress, protect or number the PDFs of your computer. Hosted in the EU.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "differ",
+   "name": "Differ",
+   "desc": "Make, publish and diff interactive bits on Differ.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "dlv-insight",
+   "name": "DLV Insight",
+   "desc": "Ask Claude why your Amazon profit moved. Answers from settled data across every seller account, brand and marketplace.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "dv360-optimizer-automations-app",
+   "name": "DV360 Optimizer - Automations.app",
+   "desc": "18 draft-only Display & Video 360 optimization skills for programmatic planning, pacing, inventory, creative, measurement, reporting and QA. No account access or campaign changes.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "elmah-io",
+   "name": "Elmah.io",
+   "desc": "Error monitoring and log management for your production apps. Query logs, investigate errors, track deployments, and check uptime — directly from Claude Code via the elmah.io MCP server.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "game-tester-for-godot",
+   "name": "Game Tester for Godot",
+   "desc": "Paste your Godot code and have it played in the engine: you get pictures, the errors and the tested fix.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "google-merchant-center-shopping-feed-audit-by-hypd",
+   "name": "Google Merchant Center & Shopping Feed Audit by HYPD",
+   "desc": "Audit your Google Merchant Center account in plain language: product feed health, disapproved products and why, single product checks, Google Shopping performance by product, brand and category, price benchmarks, competitor visibility and Google Ads links. Read-only: HYPD never changes your feed, products, prices or settings.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "growth-method",
+   "name": "Growth Method",
+   "desc": "Plan, launch and analyse marketing campaigns from Claude, using your team's live data and the record of every campaign in Growth Method.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "hellosafe-travel-insurance",
+   "name": "HelloSafe Travel Insurance",
+   "desc": "Compare travel insurance quotes for a trip and check what a bank card's travel insurance really covers. Pairs the HelloSafe Travel Insurance connector with two skills that tell Claude which details a quote needs. HelloSafe is a regulated insurance broker registered in France with ORIAS under no. 21 008 038 (category COA), supervised by the ACPR, and passported across the European Economic Area under the freedom to provide services. It is paid a commission by the insurers whose policies it",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "heymax",
+   "name": "HeyMax",
+   "desc": "Find award flights, plan how to fund them with airline miles, bank points, and Max Miles, get the most from linked cards, and use HeyMax rewards through the authenticated HeyMax User MCP. Merchant recommendations include HeyMax affiliate links. HeyMax earns a commission when a member buys through one, and the member earns Max Miles.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "houtini-ai-detect",
+   "name": "Houtini AI Detect",
+   "desc": "Checks writing for AI authorship on your own machine. Open detector models score a draft, file or web page as a whole and sentence by sentence, name the patterns behind each flag, and open a local dashboard. Your text is never uploaded, and scores are reported as evidence, not proof.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "houtini-seo-audit-console",
+   "name": "Houtini SEO Audit Console",
+   "desc": "Technical SEO in Claude Code, worked from your own data: Google Search Console history, a first-party crawl, URL Inspection and optional DataForSEO, Majestic and CrUX, joined in one local database. Skills for a prioritised audit, traffic-drop diagnosis, striking-distance rewrites and link-equity recovery.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "hvac-crm-by-makebox",
+   "name": "HVAC CRM by MakeBox",
+   "desc": "For owners of small heating and cooling companies: an HVAC CRM you run by chat. Sort new requests by urgency, book visits with arrival windows, plan technicians, write and follow up estimates, fill the slow season with maintenance, ask for reviews. Works with the CRM you connect through MakeBox: MakeBox CRM or your own GoHighLevel. You get all MakeBox tools for GoHighLevel, not only heating and cooling work: more than 700 actions for contacts, conversations, calendars, deals, workflows",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "keyword-research-by-hypd-ai",
+   "name": "Keyword Research by HYPD AI",
+   "desc": "Keyword research for paid search and SEO: keyword ideas, search volumes, CPCs, competition and ad traffic forecasts by country and language, with Google Keyword Planner data when Google Ads is connected. Read-only: HYPD never creates or changes campaigns.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "lifesight-marketing-measurement-budget-optimization",
+   "name": "Lifesight Marketing Measurement & Budget Optimization",
+   "desc": "Compare platform-reported ROAS with incremental ROAS (iROAS) across Google Ads, Meta Ads and TikTok Ads using data in your Lifesight workspace. Analyze cross-channel marketing performance and estimate how much revenue your ads added. Use causal attribution, marketing mix modeling (MMM) and results from geo lift tests where available to identify diminishing returns, forecast outcomes and optimize advertising budgets.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "lightbringer-lightbringer-patents",
+   "name": "Lightbringer",
+   "desc": "Patent service in your chat",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "linkedin-ads-audit-reports-by-hypd-for-campaign-manager",
+   "name": "LinkedIn Ads Audit & Reports by HYPD for Campaign Manager",
+   "desc": "Audit and report on your LinkedIn Ads in plain language: LinkedIn Ads audits, wasted spend and Audience Network checks, performance reports, performance drops, results by job title, seniority, industry and company, creative analysis with ad previews, lead form and conversion checks, targeting reviews and audience sizes. Read-only, so nothing in Campaign Manager changes.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "linktwin",
+   "name": "LinkTwin",
+   "desc": "Create short links and deep links that open YouTube, Amazon, Spotify and 100+ apps, QR codes, UTM links and click analytics in your LinkTwin account. Sign in with LinkTwin, no API key needed.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "lofty",
+   "name": "Lofty",
+   "desc": "Connects to your Lofty CRM to manage leads, transactions, and communication history, and to build, edit and check your Lofty website. It can send messages to leads and teammates, publish to your live website, and delete records and pages.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "louvain",
+   "name": "Louvain",
+   "desc": "Ask your company's memory from Claude: answers checked against your own mail, documents and chats, and fenced to exactly what you are permitted to see. If you allow changes, Claude can also draft messages for you to send, post comments, share one of your meetings with a colleague, move, delete and restore files, and send Lou, a notetaker everyone in the call can see, to record your meeting's audio.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "martechdb",
+   "name": "MartechDB",
+   "desc": "Find which marketing tools publish an official MCP server, see how ready each is for AI agents, and get the settings to connect one to Claude.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "matter-mail",
+   "name": "Matter Mail",
+   "desc": "Read, search and triage your mail in Matter Mail, draft replies, and send with your approval in the app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "microsoft-ads-audit-management-by-hypd-for-bing-ads",
+   "name": "Microsoft Ads Audit & Management by HYPD for Bing Ads",
+   "desc": "Audit and manage your Microsoft Ads (Bing Ads) Accounts in plain language: Microsoft Ads audits, wasted spend and search terms, performance reports, performance drops, conversion goal and UET tag checks, Performance Max reviews, and keyword, negative keyword, budget, bid, ad, targeting and campaign changes. Every change waits for your approval, and HYPD logs each applied change so most can be undone from chat.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "mobile-game-design",
+   "name": "Mobile Game Design",
+   "desc": "Describe a phone game and get the Android app to install, with touch controls and high scores.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "nunify",
+   "name": "Nunify",
+   "desc": "Plan, build, check and report on Nunify events from Claude: event setup, agenda import, attendee communications, a pre-launch audit and post-event reports.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "obsignus",
+   "name": "Obsignus",
+   "desc": "Give the files of your computer a qualified electronic time stamp under the EU eIDAS regulation, and verify time stamps. By default only the hash of a file is sent: the document does not have to leave your computer.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "odyssey-signal",
+   "name": "Odyssey Signal",
+   "desc": "Brand tracking with Odyssey Signal: brand health, trends, competitors, target groups, the brand funnel, brand image and drivers, the demand-space map, media conversations and AI visibility, read live from your own Signals.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "orla-finance",
+   "name": "Orla Finance",
+   "desc": "Bookkeeping in Claude: accounts payable, cash flow, month-end close and bank statement imports. After you connect, open a new chat and type \"What can Orla do for me?\" Your books are kept in Orla. None yet? Start with a bank statement, connect a US or European bank in Orla, or open an account inside Orla. Skills included, more prompt recipes on orla.finance. Sort transactions, check spending against budget, review bills, expenses and invoices, follow accounts receivable, reconcile bank statements",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "paragrafiq",
+   "name": "Paragrafiq",
+   "desc": "Czech law research for Claude: a skill that teaches Claude to verify Czech statutes and case law with the Paragrafiq connector.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "patsnap-life-sciences-plugin",
+   "name": "Patsnap Life Sciences Plugin",
+   "desc": "Assess targets, compare clinical outcomes, track competitor pipelines and deals, and check drug patents.",
+   "kind": "コネクタ",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "paubox",
+   "name": "Paubox",
+   "desc": "HIPAA compliant, HITRUST r2 certified email for agents: send encrypted email, receive inbound mail, run secure intake forms, and follow healthcare email best practices",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "pie-project-management-skills",
+   "name": "Pie Project Management Skills",
+   "desc": "Connect Claude to Pie and plan a complete Pie project or recipe from a short request, using the same planning rules as Pie's Create from AI.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "pixel-art-game-design",
+   "name": "Pixel Art Game Design",
+   "desc": "Describe a pixel art game and play it: pets, farms, platformers and dungeons, as a web page, a Windows program or an Android app.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "planner-5d",
+   "name": "Planner 5D",
+   "desc": "Import measured floor plans into editable Planner 5D projects, check dimensions and openings, and browse Spaces, projects and documents.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "platformer-game-design",
+   "name": "Platformer Game Design",
+   "desc": "Describe a platformer and play it, with levels, enemies, coins and a boss, for browser, Windows or Android.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "postfast",
+   "name": "PostFast",
+   "desc": "Schedule and publish social media posts with PostFast on X, Instagram, Facebook, TikTok, LinkedIn, YouTube, Threads, Pinterest, Bluesky, Telegram and Google Business Profile, answer comments on Instagram, Facebook, TikTok and Threads, and see how your posts performed. Claude fits each post to its network, holds it until you approve it, and shows you every comment reply before it is sent.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "racing-game-design",
+   "name": "Racing Game Design",
+   "desc": "Describe a racing or driving game and play it, with your own tracks, cars and rivals.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "rook-skills",
+   "name": "Rook Skills",
+   "desc": "Rook by TestMu AI: your coding agent tests, evaluates, red-teams or regression-checks an AI agent you own with the Rook CLI, scans the project's agent files for security problems, and reads saved Rook results. It spends TestMu AI credits (it says so first), calls your real agent, which can change data (it asks first and prefers staging), sends scans and results to your TestMu AI account, deletes Rook scenarios when you ask, and can start a one-hour free trial that creates a throwaway TestMu AI",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "roots-local-messages-bridge",
+   "name": "Roots Local Messages Bridge",
+   "desc": "Read and search authorized macOS Messages conversations and send with owner approval. Requires the companion app and does not require Full Disk Access.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "rpg-game-design",
+   "name": "RPG Game Design",
+   "desc": "Describe a role-playing game and play it: turn-based battles, quests, heroes and story choices.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "shooter-tank-game-design",
+   "name": "Shooter & Tank Game Design",
+   "desc": "Describe a shooter or tank battle and play it, with weapons, waves of enemies and upgrades.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "simple-time-tracker",
+   "name": "Simple Time Tracker",
+   "desc": "Track your own time in plain local files: start and stop a timer, log time entries, keep a task tree in tasks.json, and get reports by task, day, week or month as a table, CSV or JSON. No account and no network.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "simulation-game-design",
+   "name": "Simulation Game Design",
+   "desc": "Describe a tycoon, farm, shop or factory game and play it, with money, upgrades and saved progress.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "stackin",
+   "name": "Stackin",
+   "desc": "Emita NF-e e NFS-e, consulte notas, PDFs e rejeições, e gerencie clientes pelo Claude.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "strategy-game-design",
+   "name": "Strategy Game Design",
+   "desc": "Describe a strategy game and play it: tower defense, turn-based tactics and city building.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "supermailos",
+   "name": "SuperMailOS",
+   "desc": "Work your SuperMailOS business email from a conversation: triage unread mail, find emails and attachments, draft replies, track follow-ups, and send from your company address when you ask.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "survival-crafting-game-design",
+   "name": "Survival & Crafting Game Design",
+   "desc": "Describe a survival game and play it: gathering, crafting, building and nights full of enemies.",
+   "kind": "プラグイン",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "tanqory-partners",
+   "name": "tanqory-partners",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "tanqory-store",
+   "name": "tanqory-store",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "tiktok-posts-skills-automations-app",
+   "name": "tiktok-posts-skills-automations-app",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "timecamp",
+   "name": "timecamp",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "tutor-modes",
+   "name": "tutor-modes",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "unless",
+   "name": "unless",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "viskel",
+   "name": "viskel",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "visual-novel-story-game-design",
+   "name": "visual-novel-story-game-design",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "what-property",
+   "name": "what-property",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "what-property-calculators",
+   "name": "what-property-calculators",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "whatsapp-business-customer-support-by-chatway",
+   "name": "whatsapp-business-customer-support-by-chatway",
+   "desc": "",
+   "first_seen": "2026-12-30"
+  },
+  {
+   "slug": "wordpress-customer-support-live-chat-by-chatway",
+   "name": "wordpress-customer-support-live-chat-by-chatway",
+   "desc": "",
+   "first_seen": "2026-12-30"
   }
  ],
  "last_digest": "2026-12-28",
@@ -2920,7 +3483,7 @@
   "date": "2026-12-28",
   "calls": 1
  },
- "total": 2489,
+ "total": 2560,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
