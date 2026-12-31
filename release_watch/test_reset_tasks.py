@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -223,6 +224,39 @@ class TestParse(unittest.TestCase):
         self.assertFalse(g["fable"])
         g = rt.grant_from_article("You get one reset. Use the reset by January 5 at 2:00 pm PT.", now)
         self.assertEqual(g["deadlines"][0].year, 2027)                         # 年またぎ
+
+
+class TestOldResets(unittest.TestCase):
+    NOW = datetime(2026, 12, 31, 7, 25, tzinfo=timezone.utc)
+
+    def ids(self, *events):
+        cur = {"items": {e["id"]: e for e in events}}
+        return [e["id"] for e in rw.new_resets([], cur, self.NOW)]
+
+    def test_backfilled_are_silent(self):
+        """2026-12-31 の誤報：過去の告知2件が後から載った"""
+        a, b = "2003558482931597413", "2027232172810416493"
+        self.assertEqual(self.ids({"id": a, "date": "2025-12-23T20:09:01Z"}, {"id": b}), [])   # b は ID から復元
+
+    def test_late_but_recent_is_told(self):
+        self.assertEqual(self.ids({"id": "n1", "date": "2026-12-25T07:25:00Z"}), ["n1"])       # 6日前
+        self.assertEqual(self.ids({"id": "n2", "date": "2026-12-23T07:25:00Z"}), [])           # 8日前
+
+    def test_unknown_time_is_told(self):
+        self.assertEqual(self.ids({"id": "observed-1"}), ["observed-1"])
+
+    def test_year_is_shown(self):
+        self.assertIn("2025/12/24 05:09", rw.reset_lines({"date": "2025-12-23T20:09:01Z"})[0])
+
+    def test_old_banked_without_deadline(self):
+        def run(date):
+            st = {"articles": ["1"], "watch": [], "done": []}
+            e = {"id": "b1", "kind": "reset", "resetType": "banked", "date": date}
+            with mock.patch.object(rw, "fetch", return_value=None), \
+                 mock.patch.object(rw, "read_resets", return_value={"value": ["b1"], "items": {"b1": e}}):
+                return len(rt.collect(st, self.NOW, [], [])), st["done"]
+        self.assertEqual(run("2026-02-27T03:59:48Z"), (0, ["tracker:b1"]))
+        self.assertEqual(run("2026-12-30T03:59:48Z"), (1, []))
 
 
 if __name__ == "__main__":
