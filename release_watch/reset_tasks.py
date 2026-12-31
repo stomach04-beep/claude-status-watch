@@ -276,7 +276,8 @@ def collect(state: dict, now: datetime, problems: list[str], alerts: list[str]) 
             if key in state["done"]:
                 continue
             g = grant_from_event(e)
-            if g:
+            # 期限が読めない古い告知は、後から載った過去分とみなして知らせない（期限が読めるものは file_task が判定する）
+            if g and not (not g["deadlines"] and rw.is_old_reset(e, now)):
                 out.append({"key": key, "grant": g, "url": str(e.get("url") or rw.RESETS_PAGE), "official": False,
                             "scope": e.get("scope")})
             else:

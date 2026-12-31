@@ -74,6 +74,7 @@ APP_NOTES_PAGE = "https://claude.com/changelog"
 # 告知を集めて JSON で公開している追跡サイト claude-resets.com を読む（非公式。原文の X の URL を必ず添える）
 RESETS_URL = "https://claude-resets.com/data/resets.json"
 RESETS_PAGE = "https://claude-resets.com/"
+RESET_MAX_AGE_DAYS = 7                         # 告知からこれより古いリセットは知らせない（追跡サイトが過去分を後から載せるため）
 LINE_API_URL = "https://api.line.me/v2/bot/message/push"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -307,17 +308,37 @@ def _jst(iso: str | None, fmt: str = "%m/%d %H:%M") -> str:
         return ""
 
 
-def new_resets(prev_val, cur: dict) -> list[dict]:
+def reset_time(e: dict) -> datetime | None:
+    """リセットの告知日時。date が読めなければ X の投稿 ID から復元する。どちらも駄目なら None"""
+    try:
+        d = datetime.fromisoformat(str(e.get("date")).replace("Z", "+00:00"))
+        return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    except (ValueError, TypeError):
+        pass
+    i = str(e.get("id") or "")
+    if re.fullmatch(r"[0-9]{18,20}", i):
+        return datetime.fromtimestamp(((int(i) >> 22) + 1288834974657) / 1000, timezone.utc)
+    return None
+
+
+def is_old_reset(e: dict, now: datetime | None = None) -> bool:
+    """告知から RESET_MAX_AGE_DAYS 日を超えたか。日時が分からないものは False（黙らせず知らせる側に倒す）"""
+    t = reset_time(e)
+    return t is not None and (now or datetime.now(timezone.utc)) - t > timedelta(days=RESET_MAX_AGE_DAYS)
+
+
+def new_resets(prev_val, cur: dict, now: datetime | None = None) -> list[dict]:
     """前回の控えに無い「全員の枠をその場で戻す」リセットの告知を古い順に返す。
     自分で使うリセット（banked）は reset_tasks.py が起票と LINE をまとめて受け持つ（2026-12-22。両方で出すと2通になる）"""
     seen = set(prev_val or [])
-    fresh = [e for i, e in cur["items"].items() if i not in seen and e.get("resetType") != "banked"]
+    fresh = [e for i, e in cur["items"].items() if i not in seen and e.get("resetType") != "banked"
+             and not is_old_reset(e, now)]
     return sorted(fresh, key=lambda e: str(e.get("date", "")))
 
 
 def reset_lines(e: dict) -> list[str]:
     """リセットの告知1件をカードの行にする（英語の説明は要約が日本語に置き換える）"""
-    out = [f"・🔄 全員の枠をその場でリセット　告知 {_jst(e.get('date'))}"]
+    out = [f"・🔄 全員の枠をその場でリセット　告知 {_jst(e.get('date'), '%Y/%m/%d %H:%M')}"]
     if e.get("scope"):
         out.append(f"・対象：{scope_ja(e['scope'])}")
     if e.get("note"):
