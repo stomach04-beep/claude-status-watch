@@ -1,23 +1,10 @@
 {
-  "is_down": true,
-  "since": "2026-12-31T17:31:41.649000+00:00",
-  "incidents": {
-    "69zc2j27fhhf": {
-      "name": "Some purchases in the Claude iOS app failed or were delayed",
-      "impact": "minor",
-      "status": "monitoring",
-      "started": "2026-12-31T17:31:41.649Z",
-      "components": [
-        "claude.ai"
-      ],
-      "last_update": "A small share of purchases in the Claude iOS app are still delayed, and we are continuing to work on this. If you were charged and don't see your plan, please don't buy again: go to Settings > Billing > Restore purchases, and try again in a few minutes if the first attempt doesn't work."
-    }
-  },
-  "degraded": [
-    "claude.ai"
-  ],
+  "is_down": false,
+  "since": null,
+  "incidents": {},
+  "degraded": [],
   "fetch_fail": 0,
-  "checked_at": "2027-01-01T01:48:58.327517+00:00",
+  "checked_at": "2027-01-01T09:18:19.975234+00:00",
   "ai_ja": {
     "date": "2027-01-01",
     "calls": 1
