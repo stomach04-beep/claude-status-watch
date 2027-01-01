@@ -226,6 +226,76 @@ class TestParse(unittest.TestCase):
         self.assertEqual(g["deadlines"][0].year, 2027)                         # 年またぎ
 
 
+def utc(s: str) -> datetime:
+    return datetime.fromisoformat(s + ":00+00:00")
+
+
+class TestReread(Base):
+    """2027-01-01 の誤報：年の無い期限「by December 24」を年明けに読み直し、翌年の配布と取り違えた"""
+    BODY = HOLIDAY.format("December 24 at 11:59pm PT")
+    FIRST = utc("2026-12-22T00:00")
+    LATER = ("2026-12-26T00:00", "2027-01-01T07:59", "2027-01-01T08:01", "2027-01-11T00:00", "2027-03-08T00:00",
+             "2027-06-20T00:00", "2027-07-02T00:00", "2027-12-20T00:00", "2028-01-01T09:00")
+
+    def page(self, body, modified):
+        stamp = f'<script>{{"dateModified":"{modified}"}}</script>' if modified else ""
+        return stamp + art(body)
+
+    def test_same_article_rings_once_forever(self):
+        # 最初に読んだ後、更新日が：そのまま／読めない／本文は同じまま年明け・夏に直された
+        for later in ("2026-12-21T18:30:42Z", None, "2027-01-10T00:00:00Z", "2027-07-01T00:00:00Z"):
+            for first in ("2026-12-21T18:30:42Z", None):
+                with self.subTest(first=first, later=later):
+                    self.setUp()
+                    self.listed.append("200")
+                    self.pages["200"] = self.page(self.BODY, first)
+                    self.assertEqual(rt.main(self.FIRST), 0)
+                    for t in self.LATER:
+                        if later is None or utc(t) >= datetime.fromisoformat(later.replace("Z", "+00:00")):
+                            self.pages["200"] = self.page(self.BODY, later)
+                        self.assertEqual(rt.main(utc(t)), 0)
+                    self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
+                    self.assertIn("2026/12/25 16:59", self.lines[0])
+
+    def test_first_read_after_new_year_is_expired(self):
+        for stamp in ("2026-12-21T18:30:42Z", None):
+            self.setUp()
+            self.listed.append("200")
+            self.pages["200"] = self.page(self.BODY, stamp)
+            rt.main(utc("2027-01-01T11:52"))
+            self.assertEqual((self.rows, self.lines), ([], []))
+
+    def test_rewritten_article_rings_again(self):
+        """止めが効きすぎて本物の配布を黙らせないこと"""
+        cases = [("by January 20 at 11:59pm PT", "2027-01-10T00:00:00Z", "2027-01-10T05:00"),      # 新しい期限に書き換え
+                 ("by January 20 at 11:59pm PT", None, "2027-01-10T05:00"),                        # 更新日が読めなくても
+                 ("by December 24 at 11:59pm PT", "2027-12-21T00:00:00Z", "2027-12-21T05:00")]     # 翌年に同じ文で使い回し
+        for body, stamp, t in cases:
+            with self.subTest(body=body, stamp=stamp):
+                self.setUp()
+                self.listed.append("200")
+                self.pages["200"] = self.page(self.BODY, "2026-12-21T18:30:42Z")
+                rt.main(self.FIRST)
+                self.pages["200"] = self.page(self.BODY.replace("by December 24 at 11:59pm PT", body), stamp)
+                self.assertEqual([rt.main(utc(t)), rt.main(utc(t))], [0, 0])
+                self.assertEqual((len(self.rows), len(self.lines)), (2, 2))
+
+    def test_new_article_read_late_still_rings(self):
+        """見張りが10日止まった後に初めて読んだ記事でも、期限が残っていれば知らせる"""
+        self.listed.append("200")
+        self.pages["200"] = self.page(HOLIDAY.format("January 20 at 11:59pm PT"), "2026-12-21T18:30:42Z")
+        rt.main(utc("2027-01-01T11:52"))
+        self.assertEqual((len(self.rows), len(self.lines)), (1, 1))
+        self.assertIn("2027/01/21 16:59", self.lines[0])
+
+    def test_modified_formats(self):
+        want = utc("2026-12-21T18:30")
+        for s in ('"dateModified":"2026-12-21T18:30:00Z"', '{\\"lastUpdatedDate\\":\\"2026-12-21T18:30:00Z\\"}'):
+            self.assertEqual(rt.article_modified(s), want)
+        for s in ("", None, '"dateModified":"Updated over a week ago"'):
+            self.assertIsNone(rt.article_modified(s))
+
+
 class TestOldResets(unittest.TestCase):
     NOW = datetime(2026, 12, 31, 7, 25, tzinfo=timezone.utc)
 
