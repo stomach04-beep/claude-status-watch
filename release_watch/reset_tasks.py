@@ -13,6 +13,8 @@ reset_tasks.py ― Claude の「無料リセット（自分で使う・期限つ
   手で先に起票してあっても1回は知らせる。知らせた配布は控えの told に残し、2本の情報源で2通にしない
 【取りこぼし防止】起票できなかった配布・LINE に送れなかった配布・読めなかった記事は「見た」ことにしない（次の回でもう一度試す）。その回は赤にする
 【控えが無い・壊れている】初回扱いにせず赤で止める（黙って「全部見たことにする」と配布を飲み込むため）
+【同じ記事を読み直しても鳴らさない】記事の期限には年が書かれないことがある。年を「読んだ日」で補うと、年が明けた瞬間に
+  同じ記事が別の配布に見える（2027-01-01 の誤報）。年は記事の更新日で決め、さらに repeated() で独立に二重に止める
 【公開リポの注意】ログにタスクの中身・ページの URL・Notion の応答本文を出さない
 
 環境変数：NOTION_TOKEN（必須）／DRY_RUN=1（書かない・送らない・控えも変えない）／TASK_TEST=1（試験の行を1つ作ってすぐゴミ箱へ）
@@ -43,6 +45,7 @@ MAX_ARTICLES = 15            # 1回に読む新しい記事の数（残りは次
 KEEP_RATIO = 0.8             # 前に見た記事のうち、これ未満しか一覧に無ければ「ページの形が変わった」とみなす
 READ_FAIL_AT = 6             # 通信の失敗は6回続いたら知らせて赤
 SHAPE_FAIL_AT = 2            # 形が変わったのは待っても直らないので2回で知らせて赤
+REUSE_DAYS = 60              # 年なしの期限が前と同じ月日でも、更新日からこの日数以内の期限なら「翌年の新しい配布」とみなす
 PT = ZoneInfo("America/Los_Angeles")
 
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -67,33 +70,70 @@ def article_text(page: str) -> str | None:
     return re.sub(r"\s+", " ", t).strip()
 
 
-def to_deadline(m: re.Match, now: datetime) -> datetime:
-    """期限の書き方1つを日時に。年が無ければ今に近い年、時刻が無ければその日の終わり（太平洋時間）"""
+def article_modified(page: str) -> datetime | None:
+    """記事の更新日時。HTML に埋め込まれた dateModified（無ければ lastUpdatedDate）を読む。読めなければ None"""
+    for name in ("dateModified", "lastUpdatedDate"):
+        m = re.search(name + r'\\?"\s*:\s*\\?"([^"\\]+)', page or "")
+        try:
+            d = datetime.fromisoformat(m.group(1).replace("Z", "+00:00")) if m else None
+        except ValueError:
+            d = None
+        if d:
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+    return None
+
+
+def to_deadline(m: re.Match, base: datetime) -> datetime:
+    """期限の書き方1つを日時に。年が無ければ base（記事の更新日）に一番近い年、時刻が無ければその日の終わり（太平洋時間）"""
     mon = MONTHS.lower().split("|").index(m.group(1).lower()) + 1
     hour, minute = 23, 59
     if m.group(4):
         hour = int(m.group(4)) % 12 + (12 if m.group(6).lower() == "pm" else 0)
         minute = int(m.group(5) or 0)
-    year = int(m.group(3) or now.astimezone(PT).year)
-    d = datetime(year, mon, int(m.group(2)), hour, minute, tzinfo=PT)
-    if not m.group(3) and d < now - timedelta(days=60):
-        d = d.replace(year=year + 1)                   # 12月に出た「by January 5」
-    return d
+    day = int(m.group(2))
+    if m.group(3):
+        return datetime(int(m.group(3)), mon, day, hour, minute, tzinfo=PT)
+    # 前の年・同じ年・次の年のうち一番近いもの（12月に出た「by January 5」も、1月に直された「by December 24」も正しく読める）
+    y = base.astimezone(PT).year
+    near = []
+    for year in (y - 1, y, y + 1):
+        try:
+            near.append(datetime(year, mon, day, hour, minute, tzinfo=PT))
+        except ValueError:                             # 2月29日が無い年
+            pass
+    return min(near, key=lambda d: abs(d - base))      # 1つも無い（2月30日など）なら ValueError
 
 
-def grant_from_article(text: str, now: datetime) -> dict | None:
-    """記事が無料リセットの配布なら {fable, deadlines} を返す。リセットの話が無い・説明だけの記事は None"""
-    dls = set()
+def grant_from_article(text: str, base: datetime) -> dict | None:
+    """記事が無料リセットの配布なら {fable, deadlines, yearless} を返す。リセットの話が無い・説明だけの記事は None。
+    base は年の書かれていない期限の年を決める基準（記事の更新日。読めないときだけ今）"""
+    dls, yearless = set(), False
     for s in re.split(r"(?<=[.!?]) ", text):
         if re.search(r"\bresets?\b", s, re.I):
             for m in DEADLINE_RE.finditer(s):
                 try:
-                    dls.add(to_deadline(m, now))
+                    dls.add(to_deadline(m, base))
+                    yearless = yearless or not m.group(3)
                 except ValueError:
                     pass
     if not dls and not GRANT_RE.search(text):
         return None
-    return {"fable": bool(FABLE_RE.search(text)), "deadlines": sorted(dls)}
+    return {"fable": bool(FABLE_RE.search(text)), "deadlines": sorted(dls), "yearless": yearless}
+
+
+def repeated(aid: str, grant: dict, modified: datetime | None, state: dict, now: datetime) -> bool:
+    """前に知らせた記事を読み直しただけか（新しい配布ではないか）。年の読み取りが狂っても鳴らさないための独立した止め。
+    初めて読む記事には効かせない（見張りが何日か止まった後でも、本物の配布を黙らせない）"""
+    if aid not in state["watch"]:
+        return False
+    # 止め1：記事が最近書き換えられていないなら、中身は前に知らせたときのまま
+    if modified and now - modified > timedelta(days=rw.RESET_MAX_AGE_DAYS):
+        return True
+    # 止め2：年の無い期限が、前に済ませた月日と同じ。更新日の近くの期限（翌年に同じ記事を使い回した配布）だけは通す
+    told = {d[5:] for k in state["done"] if k.startswith(f"help:{aid}:") for d in k.split(":", 2)[2].split(",") if d}
+    if grant["yearless"] and {d.date().isoformat()[5:] for d in grant["deadlines"]} <= told:
+        return not (modified and grant["deadlines"][-1] - modified <= timedelta(days=REUSE_DAYS))
+    return False
 
 
 def grant_from_event(e: dict) -> dict | None:
@@ -209,7 +249,7 @@ def tell(state: dict, item: dict, result: str, now: datetime) -> bool:
             "🎁【Claude 無料リセット】", "無料リセット（無料チケット）が配られました", "",
             f"・種類：{'Fable の使用分と5時間枠だけ' if fable else '使用上限を空に戻す'}",
             *([f"・対象：{rw.scope_ja(item['scope'])}"] if item.get("scope") else []),
-            f"・使える期限：{until:%m/%d %H:%M}（日本時間）まで" if until else "・使える期限：設定画面で確認",
+            f"・使える期限：{until:%Y/%m/%d %H:%M}（日本時間）まで" if until else "・使える期限：設定画面で確認",
             "・使い方：Claude の 設定 → 使用状況 のリセットのボタン",
             f"・{task}",
             f"※ {'公式の説明' if item['official'] else '告知'} {item['url']}"])):
@@ -252,13 +292,14 @@ def collect(state: dict, now: datetime, problems: list[str], alerts: list[str]) 
         # 前に配布が載っていた記事は、期限の書き換え（次の配布の追記）を拾うため毎回読み直す
         unread = 0
         for aid in new + [w for w in state["watch"] if w not in new]:
-            text = article_text(rw.fetch(HELP_ARTICLE_URL + aid) or "")
+            body = rw.fetch(HELP_ARTICLE_URL + aid) or ""
+            text, modified = article_text(body), article_modified(body)
             if text is None:
                 unread += 1                            # 「見た」ことにしない
                 continue
-            g = grant_from_article(text, now)
+            g = grant_from_article(text, modified or now)
             key = f"help:{aid}:" + ",".join(d.date().isoformat() for d in g["deadlines"]) if g else ""
-            if g and key not in state["done"]:
+            if g and key not in state["done"] and not repeated(aid, g, modified, state, now):
                 out.append({"key": key, "article": aid, "grant": g, "url": HELP_ARTICLE_URL + aid, "official": True})
             elif aid not in seen:
                 seen.append(aid)
@@ -285,8 +326,8 @@ def collect(state: dict, now: datetime, problems: list[str], alerts: list[str]) 
     return out
 
 
-def main() -> int:
-    now = datetime.now(timezone.utc)
+def main(now: datetime | None = None) -> int:
+    now = now or datetime.now(timezone.utc)            # 試験では時計を進めた日時を渡す
     if not rw._clean_secret(os.environ.get("NOTION_TOKEN")):
         print("::error::NOTION_TOKEN が無いので生活タスクに入れられません", flush=True)
         return 1
