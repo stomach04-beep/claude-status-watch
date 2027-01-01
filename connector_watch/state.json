@@ -7,12 +7,16 @@
   "1password-connector",
   "24-automations-app",
   "2d-game-design",
+  "2d-game-map-tileset-design",
   "3d-cad-converter",
+  "3d-character-design-for-games",
   "3d-game-maker",
   "3d-home-design",
   "3d-horror-game-design",
+  "3d-html-game-design",
   "3d-level-design-for-games",
   "3d-print-designer",
+  "3d-product-configurator-design",
   "3d-terrain-design-for-games",
   "42crunch-api-security-testing",
   "8am-mycase",
@@ -143,6 +147,7 @@
   "ando",
   "android-mcp",
   "angellist",
+  "animated-website-design",
   "anju-singapore-property-search",
   "ankra",
   "anrok",
@@ -270,6 +275,7 @@
   "benevity",
   "better-stack",
   "betterstack",
+  "bi-migration",
   "bigcartel-sales-cro-skills-automations-app",
   "bigcommerce-sales-cro-automations-app",
   "bigdata",
@@ -306,6 +312,7 @@
   "blaze-sql",
   "blender",
   "bling-mcp",
+  "block-world-game-design",
   "blockchainquery",
   "blockworks",
   "bloodwork",
@@ -314,6 +321,7 @@
   "bluefish",
   "bluesky-posts-skills-by-automations-app",
   "board-game-design",
+  "board-game-insert-design-for-3d-printing",
   "boardwise",
   "boldtrail",
   "boldtrail-backoffice",
@@ -326,7 +334,9 @@
   "bonusly",
   "booking",
   "bookipi",
+  "bookshelf",
   "borders",
+  "boss-fight-enemy-ai-design",
   "bota",
   "botify",
   "botify-mcp",
@@ -494,6 +504,7 @@
   "cmo-studio",
   "cms-coverage",
   "cna-mcp",
+  "cnc-router-design",
   "cobrief",
   "cockroachdb",
   "cocounsel-legal",
@@ -556,6 +567,7 @@
   "controlplane",
   "conv2pdf",
   "conversations-sms-for-gohighlevel",
+  "conversion-tracking-skills-by-paidsync-ai",
   "convertfile",
   "convex",
   "convex-backend",
@@ -762,6 +774,7 @@
   "endform",
   "endgame",
   "energy-aspects",
+  "engine-machine-simulation-design",
   "engineering",
   "engineering-spikes",
   "enginy",
@@ -812,6 +825,7 @@
   "fakechat",
   "fantastical",
   "faraday",
+  "farming-cozy-game-design",
   "fastly-agent-toolkit",
   "fastmail",
   "fathom",
@@ -841,6 +855,7 @@
   "find-your-great",
   "fingerprint",
   "fingerprint-connector",
+  "finish-line",
   "finny",
   "firebase",
   "firecrawl",
@@ -911,9 +926,11 @@
   "gainsight-cs",
   "gainsight-customer-communities",
   "gainsight-staircase-ai",
+  "game-menu-hud-design-for-godot",
   "game-tester-for-godot",
   "gamma",
   "gc-ai",
+  "gear-mechanism-design",
   "geekbot",
   "gem",
   "gemini-mcp",
@@ -1055,6 +1072,7 @@
   "hostinger",
   "hostinger-connector",
   "house-blueprints-for-minecraft",
+  "house-plan-elevation-design",
   "houtini-ai-detect",
   "houtini-seo-audit-console",
   "html-css-to-image-api",
@@ -1117,6 +1135,7 @@
   "instagram-reels-skills-automations-app",
   "instrumentl",
   "intapp-celeste",
+  "interactive-3d-website-design",
   "interactive-brokers",
   "intercom",
   "intercom-connector",
@@ -1199,6 +1218,7 @@
   "kindora-funder-discovery",
   "kit-mcp",
   "kit-nr-tech-adv",
+  "kitchen-design",
   "kiteworks-mcp-server",
   "kitscout",
   "kiwi-com",
@@ -1287,6 +1307,7 @@
   "linktwin",
   "liquid-lsp",
   "liquid-skills",
+  "lisp-routines-for-cad",
   "listen-labs",
   "litera",
   "litigation-legal",
@@ -1676,6 +1697,7 @@
   "patlytics",
   "patsnap-ip-plugin",
   "patsnap-life-sciences-plugin",
+  "patsnap-value-engineering",
   "paubox",
   "paxton-legal-research",
   "paybooc-shopping-rewards",
@@ -1746,6 +1768,7 @@
   "playground",
   "playmcp",
   "playwright",
+  "plc-ladder-logic-design",
   "pliant",
   "plintify",
   "ploten",
@@ -1822,6 +1845,7 @@
   "pulumi",
   "pursuit",
   "pushwoosh-manymoney",
+  "puzzle-game-design",
   "pydantic-ai",
   "pylon",
   "pyright-lsp",
@@ -1893,8 +1917,10 @@
   "read-and-send-imessages",
   "read-and-write-apple-notes",
   "readwise",
+  "real-city-game-design",
   "real-city-map-design-for-minecraft",
   "realistic-3d-game-design",
+  "realistic-3d-graphics-design-for-browser-games",
   "realize-plugin",
   "receipts",
   "recipe360",
@@ -1931,6 +1957,7 @@
   "resend-connector",
   "resolume-arena-mcp-server",
   "resolume-wire-mcp-server",
+  "restaurant-layout-design",
   "restream",
   "resy",
   "reteno",
@@ -1960,12 +1987,15 @@
   "roam-research",
   "robin-powered",
   "roboflow",
+  "robot-rc-car-design-for-3d-printing",
   "robutler",
   "rocketlawyer",
   "rocketreach",
   "rocketreach-connector",
   "rockhopper",
   "roconta-romanian-accounting",
+  "roguelike-dungeon-game-design",
+  "rollie-ai-trading-portfolio",
   "rome2rio",
   "rook-skills",
   "rootly",
@@ -2032,6 +2062,7 @@
   "scriptivox",
   "seametric-mobile-analytics",
   "seamless",
+  "search-ads-by-markifact",
   "search-console-skills-automations-app",
   "search-quality-rater",
   "searchatlas-toolkit",
@@ -2069,8 +2100,11 @@
   "session-notes",
   "session-report",
   "shadcn-ui",
+  "shader-visual-effects-design-for-godot",
   "shapes",
   "shared-email-inbox-team-email-management-by-chatway",
+  "shed-deck-design",
+  "sheet-metal-design",
   "shipbob",
   "shiphero-mcp",
   "shippo",
@@ -2125,6 +2159,7 @@
   "snowflake",
   "snowflake-cortex-code",
   "snyk-security",
+  "social-ads-by-markifact",
   "social-ads-by-og-tiktok-linkedin-meta-snapchat-pinterest-reddit-ads",
   "social-media-scheduling-automations-app",
   "social-posts-skills-automations-app",
@@ -2160,6 +2195,7 @@
   "spotify-ads-api",
   "spotify-ads-by-markifact",
   "sprinto-mcp-plugins",
+  "sprite-sheet-design-for-2d-games",
   "sprites",
   "sprouts",
   "square",
@@ -2245,6 +2281,7 @@
   "synthflow-connector",
   "tableau",
   "tableau-connector",
+  "tabletop-terrain-design-for-3d-printing",
   "tabs",
   "tactiq",
   "taktile",
@@ -2331,6 +2368,7 @@
   "tournament-bracket-maker",
   "tr-highq",
   "tracy-at-qode",
+  "trade-show-booth-design",
   "traderwai-charts",
   "transactional-email-deliverability-automations-app",
   "transcription-subtitles",
@@ -2392,7 +2430,6 @@
   "unless",
   "unpaid-intern",
   "unreal-engine-skills-for-claude-code",
-  "unsplash",
   "unstructured-foundation",
   "unstructured-transform",
   "unthread",
@@ -2480,6 +2517,7 @@
   "webflow-seo-lead-generation-automations-app",
   "webmcp-evaluator",
   "website-auditor",
+  "website-customization-css-design",
   "website-generator-by-b12",
   "website-redesign-landing-page-design",
   "website-seo-audit",
@@ -2558,6 +2596,7 @@
   "workos-connector",
   "world-monitor",
   "wp-repo-standard",
+  "wp-theme-design",
   "wrike",
   "writesonic",
   "writing-skills",
@@ -4038,6 +4077,286 @@
    "name": "zeck",
    "desc": "",
    "first_seen": "2026-12-31"
+  },
+  {
+   "slug": "2d-game-map-tileset-design",
+   "name": "2D Game Map & Tileset Design",
+   "desc": "Describe a village, dungeon or island and get it as a pixel art map with its tileset, for your 2D game in Godot, Tiled or your own engine.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "3d-character-design-for-games",
+   "name": "3D Character Design for Games",
+   "desc": "Describe a character and get it in 3D for your game: with skeleton, walk, run, jump and attack in one GLB file.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "3d-html-game-design",
+   "name": "3D HTML Game Design",
+   "desc": "Describe a 3D game and get it as one HTML file made with three.js. Claude plays it before you do.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "3d-product-configurator-design",
+   "name": "3D Product Configurator Design",
+   "desc": "Your product in 3D on a web page: visitors turn it, choose colors, materials and sizes, and see the price.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "animated-website-design",
+   "name": "Animated Website Design",
+   "desc": "A website that moves as visitors scroll. Claude builds it, looks at it on a computer and a phone screen, and mends what jumps or stays blank.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "bi-migration",
+   "name": "BI Migration",
+   "desc": "Migrate, rebuild or replace your BI dashboards. You get a new page with the same tiles and charts, drawn read-only from your own data. It keeps each number's SQL and meaning in your project, compares them with the old dashboard when you want, and lists what can't be moved. Share them with your team as metrics in Atlan Trident. Reads Power BI and Tableau files, and takes any other dashboard, such as from Looker or Metabase, from its SQL. Sends anonymous usage events: the step it reached and a",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "block-world-game-design",
+   "name": "Block World Game Design",
+   "desc": "Describe a world of blocks and play it: dig, build, craft and explore caves, in the browser or on your computer.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "board-game-insert-design-for-3d-printing",
+   "name": "Board Game Insert Design for 3D Printing",
+   "desc": "Name a board game or measure its box, and get trays, card holders and token boxes for your 3D printer that fill the box and still let the lid close.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "bookshelf",
+   "name": "Bookshelf",
+   "desc": "Ask about your Kindle books, highlights and Goodreads. Claude finds where a book says something, sums up a chapter without spoilers, brings back what you underlined and picks your next read. It also updates your Goodreads: shelves, stars, reviews and progress, and asks you before each change. Goodreads connects in a minute. Kindle and Apple Books come from the Borges app for Mac. Three free classics, Moby-Dick among them, work without an account.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "boss-fight-enemy-ai-design",
+   "name": "Boss Fight & Enemy AI Design",
+   "desc": "Describe a boss or an enemy and fight it: attacks you can read, phases, and guards that search for you.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "cnc-router-design",
+   "name": "CNC Router Design",
+   "desc": "Describe a sign, a tray or a panel and get the G-code for your CNC router, cut in a simulation first.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "conversion-tracking-skills-by-paidsync-ai",
+   "name": "Conversion Tracking Skills by PaidSync.ai",
+   "desc": "Conversion tracking skills: check the leads, calls, bookings, sign-ups, app installs and orders you really had against what Google Ads, Meta and GA4 counted, follow leads to qualified and closed deals by source, then repair each fault and prove it with a test. Work from your files, or live through the bundled PaidSync connector, and the skills ask for your approval before any change.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "engine-machine-simulation-design",
+   "name": "Engine & Machine Simulation Design",
+   "desc": "See how a machine works: an engine, a gearbox, a pump or a clock in 3D that runs, can be cut open and comes apart.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "farming-cozy-game-design",
+   "name": "Farming & Cozy Game Design",
+   "desc": "Describe a cozy game and play it: a farm, a village or a small shop that grows from day to day.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "finish-line",
+   "name": "Finish Line",
+   "desc": "Shows when Claude expects to finish the current work and the minutes left, next to the model, effort and usage limits, in one line under the prompt. Finish times are corrected from how long past work really took, and time spent waiting for you is left out. /finish-line opens a panel with the details and switches. No network.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "game-menu-hud-design-for-godot",
+   "name": "Game Menu & HUD Design for Godot",
+   "desc": "Describe the menus of your game and try them: title, pause, settings, inventory, health bars, for your own Godot project.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "gear-mechanism-design",
+   "name": "Gear & Mechanism Design",
+   "desc": "Design gears, hinges, cranks and other moving parts to 3D print, tested for jams, with an STL of every part.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "house-plan-elevation-design",
+   "name": "House Plan & Elevation Design",
+   "desc": "Describe a house and get its floor plans, elevations, sections and 3D pictures in one set, as PDF, DWG and DXF.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "interactive-3d-website-design",
+   "name": "Interactive 3D Website Design",
+   "desc": "A website with a 3D scene that moves while visitors scroll, looked at on a computer and a phone screen before you get it.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "kitchen-design",
+   "name": "Kitchen Design",
+   "desc": "Describe your kitchen and get it in 3D with every cabinet to size, drawings of each wall and a list of the cabinets.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "lisp-routines-for-cad",
+   "name": "LISP Routines for CAD",
+   "desc": "Say what your CAD program should do for you and get an AutoLISP routine that has run on a test drawing.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "patsnap-value-engineering",
+   "name": "Patsnap Value Engineering",
+   "desc": "Explore new design concepts, assess feasibility and reduce product costs with TRIZ, DFMA, patent insights and engineering case studies.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "plc-ladder-logic-design",
+   "name": "PLC & Ladder Logic Design",
+   "desc": "Describe a machine and get its PLC program, tried on a simulated machine, with ladder diagram and timing.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "puzzle-game-design",
+   "name": "Puzzle Game Design",
+   "desc": "Describe a puzzle game and play it: your own rules, and a solver that checks the levels.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "real-city-game-design",
+   "name": "Real City Game Design",
+   "desc": "Name a real town and get a 3D game in it: drive, walk or race through its streets on a real map.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "realistic-3d-graphics-design-for-browser-games",
+   "name": "Realistic 3D Graphics Design for Browser Games",
+   "desc": "Make a three.js game look real, one step at a time: snow, wet roads, water, evening light. You see before and after for each step.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "restaurant-layout-design",
+   "name": "Restaurant Layout Design",
+   "desc": "Lay out a restaurant or café to scale, with seats counted and walkways measured, as a floor plan and in 3D.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "robot-rc-car-design-for-3d-printing",
+   "name": "Robot & RC Car Design for 3D Printing",
+   "desc": "Design robot arms, grippers, walking robots and RC cars to 3D print, with every joint moved to find where parts hit.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "roguelike-dungeon-game-design",
+   "name": "Roguelike & Dungeon Game Design",
+   "desc": "Describe a dungeon game and play it, with new rooms on every run, loot, upgrades and bosses.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "rollie-ai-trading-portfolio",
+   "name": "Rollie: AI Trading Portfolio",
+   "desc": "Turn your trade ideas into one sized portfolio and test it. Position sizing, risk and replays for your calls on stocks, gold, forex and crypto on Hyperliquid, with paper trading.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "search-ads-by-markifact",
+   "name": "Search Ads by Markifact",
+   "desc": "Research, build and report on search ads in Claude. Markifact's Search Ads MCP plans keywords with Keyword Planner, Microsoft Ads and Amazon search volumes, CPC and bid estimates, studies competitors' paid keywords and ads, builds search campaigns, manages keywords, negatives, bids and budgets across Google Ads, Microsoft Ads, Apple Ads and Amazon Ads, and compares them in one report. Every change waits for your approval.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "shader-visual-effects-design-for-godot",
+   "name": "Shader & Visual Effects Design for Godot",
+   "desc": "Describe water, fire, glass or magic for your Godot game and see the shader running before you copy it.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "shed-deck-design",
+   "name": "Shed & Deck Design",
+   "desc": "Design a shed, deck or pergola in 3D with every post and board, a list of the lumber to buy, and drawings.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "sheet-metal-design",
+   "name": "Sheet Metal Design",
+   "desc": "Describe a bracket, enclosure or tray and get its flat pattern as a DXF for cutting, with a bend table and the folded part.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "social-ads-by-markifact",
+   "name": "Social Ads by Markifact",
+   "desc": "Launch, manage and compare paid social ads in Claude. Markifact's Social Ads MCP launches the same creative on Meta, TikTok, LinkedIn, Snapchat, Pinterest, Reddit and X, researches competitors' ads in the ad libraries, shifts budget to the platform that performs, and reports on every network in one table. Every change waits for your approval.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "sprite-sheet-design-for-2d-games",
+   "name": "Sprite Sheet Design for 2D Games",
+   "desc": "Describe a character or animal and get its sprite sheet: idle, walk, run, jump and attack, from the side or in 4 or 8 directions.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "tabletop-terrain-design-for-3d-printing",
+   "name": "Tabletop Terrain Design for 3D Printing",
+   "desc": "Describe dungeon tiles, ruins or a tower and get pieces for your 3D printer that fit each other, with stone, brick and wood on them.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "trade-show-booth-design",
+   "name": "Trade Show Booth Design",
+   "desc": "Design a trade show booth in 3D from its size, with your name on it, drawings for the builder and a parts list.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "website-customization-css-design",
+   "name": "Website Customization & CSS Design",
+   "desc": "Change the look of the website you have. Claude tries the CSS on your live page and shows before and after, on a computer and a phone, for you to paste.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "wp-theme-design",
+   "name": "WP Theme Design",
+   "desc": "Describe your website and get a theme for WordPress as a ZIP to upload. Claude tries it on a test site and looks at its pages on a computer and a phone.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-01"
   }
  ],
  "last_digest": "2026-12-28",
@@ -4046,7 +4365,7 @@
   "date": "2026-12-28",
   "calls": 1
  },
- "total": 2631,
+ "total": 2670,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
