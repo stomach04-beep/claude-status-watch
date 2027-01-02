@@ -183,6 +183,7 @@
   "asana-connector",
   "ashby",
   "ask-analytics",
+  "ask-the-bookstm",
   "ask-vazen",
   "asospy",
   "assemble-pro",
@@ -693,6 +694,7 @@
   "differ",
   "diffit",
   "digits",
+  "dingduff-legal-skills",
   "directbooker",
   "discord",
   "discord-messages-skills-by-automations-app",
@@ -968,6 +970,7 @@
   "gong",
   "goodmem",
   "goodnotes",
+  "google-ads-and-ppc-audit-skills-by-paidsync-ai",
   "google-ads-audit-management-by-hypd",
   "google-ads-by-markifact",
   "google-ads-optimizer-automations-app",
@@ -1661,6 +1664,7 @@
   "outliner",
   "outputai",
   "outreach",
+  "ovenlight",
   "overstappen-nl",
   "owkin",
   "owkin-connector",
@@ -2163,6 +2167,7 @@
   "social-ads-by-og-tiktok-linkedin-meta-snapchat-pinterest-reddit-ads",
   "social-media-scheduling-automations-app",
   "social-posts-skills-automations-app",
+  "socialapi",
   "socialinsider",
   "socket",
   "softr",
@@ -4357,6 +4362,41 @@
    "desc": "Describe your website and get a theme for WordPress as a ZIP to upload. Claude tries it on a test site and looks at its pages on a computer and a phone.",
    "kind": "プラグイン",
    "first_seen": "2027-01-01"
+  },
+  {
+   "slug": "ask-the-bookstm",
+   "name": "Ask the Books™",
+   "desc": "Claude can now talk to QuickBooks Desktop Enterprise, just as it already talks to QuickBooks Online. We believe no QuickBooks customer should be left behind in the AI era. Ask questions in plain English like who owes you, which bills are due, how profit is running, or what is selling, then discuss the answers with Claude. Send a report to Excel. Your company file stays on your own computer or office network, and QuickBooks grants Ask the Books only read access to your financials.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "slug": "dingduff-legal-skills",
+   "name": "DingDuff Legal Skills",
+   "desc": "Legal research for lawyers using Claude: bundles the DingDuff legal-research connector together with the skills that drive it — legal research (find, read, and validate cases, statutes, and regulations), legal analysis (frame issues, synthesize rules, structure proof), case validity checking (confirm a case is still good law for the proposition it is cited for), citation verification of Markdown/Word/Google Docs memos against stored sources plus attorney-supplied documents, and",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "slug": "google-ads-and-ppc-audit-skills-by-paidsync-ai",
+   "name": "Google Ads and PPC Audit Skills by PaidSync.ai",
+   "desc": "PPC audit and campaign setup for Google Ads in Claude: find wasted ad spend, turn search terms into negative keywords, do keyword research, build a search campaign, and look into ads not showing. Also disapproved ads, target CPA, Quality Score and Performance Max. PaidSync.ai's Google Ads connector (MCP) reads your paid search reports live, or paste an export. It can create campaigns and change budgets, bids, keywords and negatives. The skills show each change first and wait for your approval.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "slug": "ovenlight",
+   "name": "Ovenlight",
+   "desc": "Bring the web apps on your computer to your phone, and share them with family and friends. Send someone an invite link, and they install Ovenlight, tap Join and open your app on their phone. Your app stays off the public internet and reaches them over a private connection built into Ovenlight. Claude Code can build each app and put it on your phone for you. You need a Tailscale account and the Ovenlight connector, a small program you install on a computer that stays on and awake. Ovenlight works",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-02"
+  },
+  {
+   "slug": "socialapi",
+   "name": "SocialAPI",
+   "desc": "Schedule and publish social media posts, answer comments, DMs and reviews, and report on results across Instagram, TikTok, LinkedIn, X and more.",
+   "kind": "プラグイン",
+   "first_seen": "2027-01-02"
   }
  ],
  "last_digest": "2026-12-28",
@@ -4365,7 +4405,7 @@
   "date": "2026-12-28",
   "calls": 1
  },
- "total": 2670,
+ "total": 2675,
  "source": "plugins",
  "rebaseline": "2026-12-20"
 }
